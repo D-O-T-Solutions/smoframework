@@ -21,7 +21,7 @@ export default defineConfig({
   ],
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'SMO / Framework',
+    siteTitle: 'Secure Mesh Operation',
     nav: [
       { text: 'Guide', link: '/development/setup' },
       { text: 'API', link: '/api/' },
