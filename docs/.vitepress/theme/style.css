@@ -102,6 +102,20 @@ body { font-size: 16px; min-width: 0; }
 .repo-document-meta p { margin: 8px 0 0; }
 .repo-document-body pre { padding: 18px 20px; border-radius: 8px; background: var(--vp-code-block-bg); overflow-x: auto; }
 .repo-document-body pre code { padding: 0; background: transparent; font-size: .9rem; }
+/* Code follows the reader width; visual wrapping never changes copied text. */
+.vp-doc [class*='language-'] pre,
+.vp-doc [class*='language-'] code,
+.vp-doc .repo-document-body pre,
+.vp-doc .repo-document-body pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.vp-doc [class*='language-'] code,
+.vp-doc .repo-document-body pre code {
+  width: 100%;
+  min-width: 0;
+}
 .repo-document-body img { max-width: 100%; height: auto; }
 .repo-document-body details { padding: 12px 16px; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
 @media (min-width: 960px) {
