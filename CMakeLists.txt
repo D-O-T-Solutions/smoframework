@@ -135,7 +135,7 @@ if(WITH_PQC)
 endif()
 
 # ── Export targets (only binaries for find_package) ───────────────────
-set(SMO_EXPORT_TARGETS smo smo-node smo-cli smo-admin)
+set(SMO_EXPORT_TARGETS smo smo-node smo-cli smo-admin smo-debug)
 
 install(TARGETS ${SMO_EXPORT_TARGETS} EXPORT SMO
     RUNTIME DESTINATION bin
@@ -158,11 +158,20 @@ install(FILES third_party/dependencies.json
     DESTINATION share/licenses/smo/third_party
 )
 
+# The deployment script's unit uses /usr/local; packages configured with /usr
+# must launch the binary they actually install.
+file(READ "${CMAKE_SOURCE_DIR}/scripts/smo-node.service" SMO_SERVICE_UNIT)
+string(REPLACE "/usr/local/bin/smo-node" "${CMAKE_INSTALL_PREFIX}/bin/smo-node"
+    SMO_SERVICE_UNIT "${SMO_SERVICE_UNIT}")
+file(WRITE "${CMAKE_BINARY_DIR}/smo-node.service" "${SMO_SERVICE_UNIT}")
 install(FILES
-    ${CMAKE_SOURCE_DIR}/scripts/smo-node.service
+    ${CMAKE_BINARY_DIR}/smo-node.service
     DESTINATION lib/systemd/system
     PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
 )
+install(DIRECTORY DESTINATION /etc/smo)
+install(DIRECTORY DESTINATION /var/lib/smo)
+install(DIRECTORY DESTINATION /var/lib/smo-mesh)
 
 include(CMakePackageConfigHelpers)
 configure_package_config_file(

@@ -14,7 +14,6 @@ BuildRequires:  openssl-devel >= 3.0
 BuildRequires:  fmt-devel
 BuildRequires:  spdlog-devel
 BuildRequires:  simdjson-devel
-BuildRequires:  liboqs-devel >= 0.9.0
 %if 0%{?fedora} >= 39 || 0%{?rhel} >= 9
 BuildRequires:  pkgconfig(yaml-cpp)
 %else
@@ -24,7 +23,6 @@ BuildRequires:  yaml-cpp-devel
 Requires:       glibc >= 2.35
 Requires:       openssl-libs >= 3.0
 Requires:       systemd
-Requires:       liboqs >= 0.9.0
 Suggests:       docker, docker-compose, openvpn
 
 %description
@@ -51,7 +49,7 @@ cd build
 DESTDIR=%{buildroot} ninja install
 
 # Install systemd service
-install -Dpm 0644 ../scripts/smo-node.service %{buildroot}%{_unitdir}/smo-node.service
+install -Dpm 0644 smo-node.service %{buildroot}%{_unitdir}/smo-node.service
 
 # Create config and data directories
 install -dm 0755 %{buildroot}%{_sysconfdir}/smo

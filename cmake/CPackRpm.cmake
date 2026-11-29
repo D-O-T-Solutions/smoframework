@@ -18,11 +18,9 @@ set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CPACK_
 # libc6 >= 2.35 -> glibc >= 2.35 (Fedora 39+ has 2.38+)
 # openssl3 -> openssl-libs
 # systemd -> systemd
-# Add crypto deps for liboqs if PQC enabled
+# liboqs is linked statically by third_party/liboqs. RPM automatically detects
+# actual ELF shared-library dependencies; do not require a second system liboqs.
 set(CPACK_RPM_PACKAGE_REQUIRES "glibc >= 2.35, openssl-libs >= 3.0, systemd")
-if(WITH_PQC)
-    set(CPACK_RPM_PACKAGE_REQUIRES "${CPACK_RPM_PACKAGE_REQUIRES}, liboqs >= 0.9.0")
-endif()
 
 # Suggests (optional deps)
 set(CPACK_RPM_PACKAGE_SUGGESTS "docker, docker-compose, openvpn")
@@ -38,7 +36,8 @@ endif()
 
 # ── Build root and spec file ───────────────────────────────────────────
 set(CPACK_RPM_BUILDROOT "%{_tmppath}/%{name}-%{version}-%{release}-buildroot")
-set(CPACK_RPM_SPEC_FILE "${CMAKE_SOURCE_DIR}/packaging/rpm/smo.spec")
+# CPack generates its binary spec from the install manifest. packaging/rpm/smo.spec
+# is the separate source-RPM recipe, not a CPack binary spec template.
 set(CPACK_RPM_SPEC_INSTALL_POST "/usr/lib/rpm/brp-compress || true")
 
 # ── Maintainer/scripts ─────────────────────────────────────────────────
@@ -62,11 +61,12 @@ set(CPACK_RPM_COMPRESSION_TYPE "zstd")
 set(CPACK_RPM_COMPRESSION_LEVEL "19")
 
 # ── File permissions and ownership ─────────────────────────────────────
-set(CPACK_RPM_DEFAULT_FILE_PERMISSIONS "0644")
-set(CPACK_RPM_DEFAULT_DIR_PERMISSIONS "0755")
+# Preserve install modes, including executable bits on CLI binaries.
 
 # ── Exclude from package ───────────────────────────────────────────────
-set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST "/usr/include;/usr/lib/cmake;/usr/share/doc")
+# Extend CPack's shared-directory exclusions instead of replacing its defaults.
+set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
+    "/usr/lib/cmake;/usr/lib64/cmake;/usr/lib/pkgconfig;/usr/lib64/pkgconfig;/usr/lib/systemd;/usr/lib/systemd/system;/usr/share/licenses;/var;/var/lib")
 
 # ── User/Group for systemd service ─────────────────────────────────────
 set(CPACK_RPM_USER "root")
