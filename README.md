@@ -8,6 +8,12 @@
 </div>
 
 <p align="center">
+  <a href="https://github.com/sponsors/dotlinux26"><img src="https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor dotlinux26 on GitHub"></a>
+  <a href="https://ko-fi.com/dotlinux26"><img src="https://img.shields.io/badge/Ko--fi-Support%20SMO-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white" alt="Support SMO on Ko-fi"></a>
+  <a href="https://d-o-t-solutions.github.io/smoframework/project/support.html"><img src="https://img.shields.io/badge/Support-Donate-4f46e5?style=for-the-badge" alt="All donation and support options"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/ci.yml"><img src="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/ci.yml/badge.svg?branch=main" alt="Runtime CI"></a>
   <a href="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/docs.yml"><img src="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/docs.yml/badge.svg?branch=main" alt="Documentation CI"></a>
   <a href="https://github.com/D-O-T-Solutions/smoframework/releases"><img src="https://img.shields.io/github/v/release/D-O-T-Solutions/smoframework?label=published%20release" alt="Latest published release"></a>
@@ -23,6 +29,13 @@
   <a href="docs/project/roadmap.md">Roadmap</a> ·
   <a href="#contributing">Contributing</a> ·
   <a href="docs/project/support.md">Donate</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/D-O-T-Solutions/smoframework/issues/new/choose">Report a bug</a> ·
+  <a href="https://github.com/D-O-T-Solutions/smoframework/discussions">Discussions</a> ·
+  <a href="SECURITY.md">Security policy</a> ·
+  <a href="https://github.com/D-O-T-Solutions/smoframework/security/advisories/new">Report a vulnerability privately</a>
 </p>
 
 ## Overview
@@ -146,7 +159,7 @@ travel through Git; libraries, credentials and build caches stay local.
 
 If SMO is useful to you, support **Nguyen Duc Canh (@dotlinux26)** through
 [GitHub Sponsors](https://github.com/sponsors/dotlinux26),
-[Ko-fi](https://ko-fi.com/dotlinux26), or [Patreon](https://www.patreon.com/dotlinux26).
+[Ko-fi](https://ko-fi.com/dotlinux26).
 See the [support guide](docs/project/support.md) for direct-support contact details and other ways to help.
 
 ## License

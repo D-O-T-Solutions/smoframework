@@ -57,6 +57,14 @@ pins the transitive graph. The build emits a toolchain attribution bundle from t
 installed packages and links it from the published site. It covers the full docs
 toolchain, not just a claim about exactly which packages were bundled into browser JS.
 
+The YAML parser is pinned to `yaml@2.8.2` (ISC) for structural validation of the
+GitHub Issue/Discussion forms. It is a documentation/maintenance tool, not a runtime
+dependency of the Linux CLI.
+
+The full-document library uses `markdown-it@15.0.3` and `sanitize-html@2.18.2`
+(both MIT) during the build. Their versions, exact installed-package license
+copies and hashes are recorded in the dependency register.
+
 The published [documentation toolchain notices](/THIRD_PARTY_NOTICES.txt) accompany
 the site build. In the source checkout, run the production build to generate them.
 

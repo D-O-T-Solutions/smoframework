@@ -29,15 +29,19 @@ npm run preview --prefix docs
 
 The site uses VitePress, a pinned lockfile, built-in local search, a custom theme,
 and the `/smoframework/` base path. New visitors start in light mode; the theme
-toggle preserves an explicit user choice. It has no runtime backend. Historical archive
-documents are linked to their GitHub source instead of compiled as current guides.
+toggle preserves an explicit user choice. It has no runtime backend. The
+[document library](../library/) discovers every repository Markdown file during
+each build, including module READMEs, RFCs and the historical archive. Imported
+documents have sanitized readers, source links and explicit historical/design
+labels. Local search indexes their contents; the catalog and sidebar group them
+into collapsible categories. Generated readers are ignored by Git.
 The source-backed API register is curated; generated Doxygen is a later task once
 supported public interfaces have been selected.
 
 ## Publishing
 
 `.github/workflows/docs.yml` checks/builds docs on Ubuntu and Windows for pull
-requests. A push to `main` publishes the Linux build through the official GitHub
+requests. Every push to `main` rebuilds the inventory and publishes the Linux build through the official GitHub
 Pages Actions. Pull requests never publish or receive Pages write permission.
 
 The repository's Pages source must be **GitHub Actions**. The expected project URL

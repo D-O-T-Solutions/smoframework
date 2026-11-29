@@ -1,6 +1,6 @@
 # Support development
 
-Secure Mesh Operation is developed by **Nguyen Duc Canh**
+Secure Mesh Operation is developed by **Nguyễn Đức Cảnh**
 ([@dotlinux26](https://github.com/dotlinux26)). Contributions help support ongoing
 development, documentation and maintenance.
 
@@ -9,8 +9,6 @@ development, documentation and maintenance.
 [GitHub Sponsors](https://github.com/sponsors/dotlinux26)
 
 [Ko-fi](https://ko-fi.com/dotlinux26)
-
-[Patreon](https://www.patreon.com/dotlinux26)
 
 </div>
 

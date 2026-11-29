@@ -1,0 +1,29 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Explore an idea before a formal RFC or implementation. An open discussion is not an accepted design or delivery commitment.
+        Vulnerabilities belong in [private GitHub reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed direction
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives, tradeoffs and affected components
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: References and possible validation

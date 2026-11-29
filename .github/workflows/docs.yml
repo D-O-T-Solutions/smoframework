@@ -3,29 +3,7 @@ name: Documentation
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/**'
-      - 'RFC/**'
-      - 'third_party/**'
-      - 'scripts/**/*.mjs'
-      - 'scripts/setup-docs.ps1'
-      - '.github/workflows/docs.yml'
-      - '*.md'
-      - 'sdk/README.md'
-      - '.gitignore'
-      - '.gitattributes'
   pull_request:
-    paths:
-      - 'docs/**'
-      - 'RFC/**'
-      - 'third_party/**'
-      - 'scripts/**/*.mjs'
-      - 'scripts/setup-docs.ps1'
-      - '.github/workflows/docs.yml'
-      - '*.md'
-      - 'sdk/README.md'
-      - '.gitignore'
-      - '.gitattributes'
   workflow_dispatch:
 
 permissions:

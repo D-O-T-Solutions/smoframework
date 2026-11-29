@@ -3,14 +3,20 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vitepress dev . --host 127.0.0.1",
-    "build": "vitepress build . && node ../scripts/collect-docs-licenses.mjs",
+    "library": "node ../scripts/build-doc-library.mjs",
+    "build": "vitepress build . && node ../scripts/collect-docs-licenses.mjs && node ../scripts/check-doc-site.mjs",
     "preview": "vitepress preview . --host 127.0.0.1",
-    "check": "node ../scripts/check-repository.mjs"
+    "check": "npm run library && node ../scripts/check-repository.mjs && node ../scripts/check-community.mjs && node ../scripts/check-doc-library.mjs"
   },
   "devDependencies": {
-    "vitepress": "1.6.4"
+    "markdown-it": "15.0.3",
+    "sanitize-html": "2.18.2",
+    "vitepress": "1.6.4",
+    "yaml": "2.8.2"
   }
 }

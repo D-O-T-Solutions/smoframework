@@ -7,7 +7,7 @@ and the [roadmap](../project/roadmap.md) for active work.
 
 The migration inventory records original paths, source Git blobs and normalized text
 hashes. It allows a reviewer to verify that archive content was preserved. These
-documents are linked to GitHub source rather than rendered as current site guides.
+documents are readable in the document library with historical labels and links to their original GitHub source.
 
 ## Architecture
 

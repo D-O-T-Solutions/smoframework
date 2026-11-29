@@ -149,3 +149,11 @@ version or integrated SDK is present. Version-specific provenance and licensing
 remain unresolved; this is a source reference rather than a declared shipped dependency.
 See the [dependency register](third_party/dependencies.json) and
 [history reconstruction](docs/project/timeline.md).
+
+## YAML parser
+
+The documentation maintenance tool uses yaml 2.8.2 under ISC. Its exact installed-package license is preserved in [third_party/licenses/yaml.txt](third_party/licenses/yaml.txt), and the npm lockfile records the package integrity.
+
+## Markdown library tools
+
+The documentation build renders repository Markdown with markdown-it 15.0.3 and sanitizes imported HTML with sanitize-html 2.18.2. Both use MIT licenses, preserved in [markdown-it.txt](third_party/licenses/markdown-it.txt) and [sanitize-html.txt](third_party/licenses/sanitize-html.txt). These are build tools; the published site needs no server or external search service.

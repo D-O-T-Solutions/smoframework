@@ -1,0 +1,26 @@
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a usage or development question. For vulnerabilities, use [private GitHub reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to understand?
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Commit or tag and environment
+      description: Include your OS/toolchain or browser if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you tried or read?
+      description: Link the relevant guide and include sanitized output where useful.
+    validations:
+      required: true

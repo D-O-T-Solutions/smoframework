@@ -11,7 +11,7 @@ const read = p => fs.readFile(path.join(root, p), 'utf8');
 const exists = async p => { try { await fs.access(p); return true; } catch { return false; } };
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }).split('\0').filter(Boolean);
 for (const p of tracked) {
-  if (/^(build[^/]*|out|_deps)\//.test(p) || /(^|\/)node_modules\//.test(p) || /^docs\/\.vitepress\/(dist|cache)\//.test(p)) {
+  if (/^(build[^/]*|out|_deps)\//.test(p) || /(^|\/)node_modules\//.test(p) || /^docs\/\.vitepress\/(dist|cache)\//.test(p) || /^docs\/library\/files\//.test(p)) {
     errors.push(`Generated artifact tracked: ${p}`);
   }
 }
@@ -20,6 +20,7 @@ const walk = async dir => {
   const result = [];
   for (const entry of await fs.readdir(path.join(root, dir), { withFileTypes: true })) {
     if (['archive', 'node_modules', '.vitepress', '.generated', 'public'].includes(entry.name)) continue;
+    if (dir === 'docs/library' && entry.name === 'files') continue;
     const p = `${dir}/${entry.name}`;
     if (entry.isDirectory()) result.push(...await walk(p));
     else if (entry.name.endsWith('.md')) result.push(p);
@@ -27,7 +28,7 @@ const walk = async dir => {
   return result;
 };
 const docs = await walk('docs');
-const pages = [...docs, 'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md', 'third_party/DEPS.md'];
+const pages = [...docs, 'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md', 'third_party/DEPS.md'];
 let links = 0;
 for (const p of pages) {
   const text = (await read(p)).replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '');

@@ -448,6 +448,60 @@
         "core/runtime/wasm/wasm_host_functions.cpp"
       ],
       "evidence": "Includes wasmtime.h in the three unintegrated WASM implementation files; no configured version, headers or dependency declaration was found. Resolve version-specific license/provenance before integration."
+    },
+    {
+      "name": "yaml",
+      "version": "2.8.2",
+      "delivery": "npm",
+      "scope": "documentation-form-validation",
+      "upstream": "https://github.com/eemeli/yaml",
+      "license": "ISC",
+      "review": "locked-toolchain",
+      "paths": [
+        "docs/package.json",
+        "docs/package-lock.json"
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/yaml.txt",
+        "sha256NormalizedLF": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869",
+        "upstream": "npm package yaml@2.8.2 LICENSE"
+      }
+    },
+    {
+      "name": "markdown-it",
+      "version": "15.0.3",
+      "delivery": "npm",
+      "scope": "documentation-library-build",
+      "upstream": "https://github.com/markdown-it/markdown-it",
+      "license": "MIT",
+      "review": "locked-toolchain",
+      "paths": [
+        "docs/package.json",
+        "docs/package-lock.json"
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/markdown-it.txt",
+        "sha256NormalizedLF": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+        "upstream": "npm package markdown-it@15.0.3 LICENSE"
+      }
+    },
+    {
+      "name": "sanitize-html",
+      "version": "2.18.2",
+      "delivery": "npm",
+      "scope": "documentation-library-build",
+      "upstream": "https://github.com/apostrophecms/sanitize-html",
+      "license": "MIT",
+      "review": "locked-toolchain",
+      "paths": [
+        "docs/package.json",
+        "docs/package-lock.json"
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/sanitize-html.txt",
+        "sha256NormalizedLF": "24526b61784870909780321dac50fcd3a33ff0bdfd507549dd63163899237bd1",
+        "upstream": "npm package sanitize-html@2.18.2 LICENSE"
+      }
     }
   ]
 }

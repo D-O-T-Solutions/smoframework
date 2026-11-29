@@ -51,6 +51,33 @@ body { font-size: 16px; }
 .vp-doc h1 { letter-spacing: -.035em; }
 .VPDocAsideOutline .outline-link, .VPSidebarItem .text { font-size: .9rem; }
 :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px; }
+.Layout footer.VPFooter.has-sidebar { display: block; }
+.VPFooter a { color: var(--vp-c-brand-1); text-underline-offset: 3px; }
+.VPFooter .message { font-size: .95rem; line-height: 1.8; }
+.VPSidebar { scrollbar-width: none; -ms-overflow-style: none; }
+.VPSidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.library-toolbar { margin: 28px 0; }
+.library-toolbar label { display: block; margin-bottom: 8px; font-weight: 600; }
+.library-toolbar input { width: 100%; padding: 12px 16px; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg); font: inherit; }
+.library-count, .library-build-note { color: var(--vp-c-text-2); font-size: .95rem; }
+.library-group { margin: 16px 0; border: 1px solid var(--vp-c-divider); border-radius: 10px; overflow: hidden; }
+.library-group summary { padding: 16px 20px; font-weight: 600; cursor: pointer; background: var(--vp-c-bg-soft); }
+.library-group summary span { float: right; color: var(--vp-c-text-2); font-weight: 400; }
+.library-group ul { margin: 0; padding: 0 20px; list-style: none; }
+.library-group li { position: relative; padding: 16px 0; border-top: 1px solid var(--vp-c-divider); }
+.library-group li a { font-weight: 600; }
+.library-source { display: block; margin-top: 4px; font-family: var(--vp-font-family-mono); font-size: .875rem; color: var(--vp-c-text-2); overflow-wrap: anywhere; }
+.library-historical { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 4px; font-size: .875rem; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); }
+.repo-document-meta { margin: 0 0 32px; padding: 16px 20px; border-left: 3px solid var(--vp-c-brand-1); background: var(--vp-c-bg-soft); border-radius: 0 8px 8px 0; overflow-wrap: anywhere; }
+.repo-document-meta > a { font-family: var(--vp-font-family-mono); font-size: .875rem; }
+.repo-document-meta p { margin: 8px 0 0; }
+.repo-document-body pre { padding: 18px 20px; border-radius: 8px; background: var(--vp-code-block-bg); overflow-x: auto; }
+.repo-document-body pre code { padding: 0; background: transparent; font-size: .9rem; }
+.repo-document-body img { max-width: 100%; height: auto; }
+.repo-document-body details { padding: 12px 16px; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+@media (min-width: 960px) {
+  .Layout footer.VPFooter.has-sidebar { padding-left: calc(var(--vp-sidebar-width) + 32px); }
+}
 @media (max-width: 639px) {
   .home-note { margin: 44px 24px 64px; padding: 28px 0; }
   .home-note h2 { font-size: 1.7rem; }

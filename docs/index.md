@@ -6,16 +6,13 @@ hero:
   name: SMO Framework
   text: A clearer path through the mesh.
   tagline: Linux CLI tooling. Capability-scoped execution. An open development map for what exists and what comes next.
-  image:
-    src: /mesh.svg
-    alt: A mesh of connected nodes surrounding the SMO anchor
   actions:
     - theme: brand
+      text: Browse all documents
+      link: /library/
+    - theme: alt
       text: Start developing
       link: /development/setup
-    - theme: alt
-      text: See project status
-      link: /project/status
 features:
   - title: Understand the system
     details: Follow the CLI, runtime, protocol, and storage boundaries from a single architecture map.

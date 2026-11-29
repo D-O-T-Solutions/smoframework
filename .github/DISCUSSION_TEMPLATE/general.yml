@@ -1,0 +1,23 @@
+title: "[Discussion] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this category for project context and coordination. Choose Q&A for questions or Ideas for proposals.
+        Report vulnerabilities [privately on GitHub](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic and context
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What outcome or feedback would help?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Relevant source, docs or commits

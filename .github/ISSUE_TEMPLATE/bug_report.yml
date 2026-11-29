@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible non-security bug.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For suspected vulnerabilities, use [GitHub private reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new), not this public form.
+        Read the [current status](https://d-o-t-solutions.github.io/smoframework/project/status.html) before reporting a known baseline issue.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Before reporting
+      options:
+        - label: This is a non-security bug and I checked existing issues.
+          required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Commit SHA or published tag
+      placeholder: "Exact output of git rev-parse HEAD, or a published tag"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Linux runtime
+        - Windows source or documentation development
+        - Documentation website
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: toolchain
+    attributes:
+      label: Platform and configuration
+      description: OS version, compiler/CMake or browser/Node version, and relevant flags.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reproducible example using non-sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or CI link
+      description: Remove tokens, private keys, credentials and personal data before posting.
+      render: text

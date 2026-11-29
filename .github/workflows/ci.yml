@@ -17,6 +17,12 @@ on:
       - 'scripts/update-rfc-register.mjs'
       - 'scripts/setup-docs.ps1'
       - '.github/FUNDING.yml'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/DISCUSSION_TEMPLATE/**'
+      - 'scripts/build-doc-library.mjs'
+      - 'scripts/check-community.mjs'
+      - 'scripts/check-doc-library.mjs'
+      - 'scripts/check-doc-site.mjs'
       - '.github/pull_request_template.md'
   pull_request:
     branches: [main]
@@ -34,6 +40,12 @@ on:
       - 'scripts/update-rfc-register.mjs'
       - 'scripts/setup-docs.ps1'
       - '.github/FUNDING.yml'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/DISCUSSION_TEMPLATE/**'
+      - 'scripts/build-doc-library.mjs'
+      - 'scripts/check-community.mjs'
+      - 'scripts/check-doc-library.mjs'
+      - 'scripts/check-doc-site.mjs'
       - '.github/pull_request_template.md'
   schedule:
     - cron: '0 2 * * 0'  # Weekly on Sunday at 02:00 UTC

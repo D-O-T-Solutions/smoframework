@@ -17,6 +17,8 @@ build-tidy/
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
 /docs/.generated/
+/docs/library/files/
+/docs/public/library-assets/
 /coverage*/
 *.exe
 *.dll

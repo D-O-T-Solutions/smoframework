@@ -1,5 +1,10 @@
 import { defineConfig } from 'vitepress';
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildDocLibrary } from '../../scripts/build-doc-library.mjs';
+
+const library = await buildDocLibrary();
 
 const pagerIcon = name => readFileSync(new URL(`../public/icons/${name}.svg`, import.meta.url), 'utf8')
   .replace('<svg', '<svg class="smo-pager-icon" aria-hidden="true" focusable="false"');
@@ -14,6 +19,30 @@ export default defineConfig({
   appearance: true,
   lastUpdated: true,
   srcExclude: ['archive/**', 'node_modules/**', 'README.md'],
+  markdown: {
+    config(md) {
+      md.core.ruler.after('inline', 'repository-document-links', state => {
+        const source = library.bySource.get(`docs/${state.env.relativePath}`);
+        if (!source) return;
+        for (const block of state.tokens) for (const token of block.children ?? []) {
+          if (token.type !== 'link_open') continue;
+          const href = token.attrGet('href');
+          if (href) token.attrSet('href', library.rewriteHref(href, source));
+        }
+      });
+    }
+  },
+  transformPageData(page) {
+    const entry = library.byPage.get(page.relativePath);
+    if (!entry || entry.native) return;
+    const headers = [];
+    for (const heading of entry.headings.filter(h => h.level === 2 || h.level === 3)) {
+      const item = { ...heading, children: [] };
+      if (item.level === 3 && headers.length) headers.at(-1).children.push(item);
+      else headers.push(item);
+    }
+    page.headers = headers;
+  },
   head: [
     // Seed only a first visit. VitePress then preserves the user's explicit toggle.
     ['script', { id: 'smo-default-light' }, `try {
@@ -27,6 +56,7 @@ export default defineConfig({
     logo: '/logo.svg',
     siteTitle: 'Secure Mesh Operation',
     nav: [
+      { text: 'Library', link: '/library/' },
       { text: 'Guide', link: '/development/setup' },
       { text: 'API', link: '/api/' },
       { text: 'Project', items: [
@@ -34,12 +64,14 @@ export default defineConfig({
         { text: 'Roadmap', link: '/project/roadmap' },
         { text: 'History & milestones', link: '/project/timeline' },
         { text: 'Versioning', link: '/project/versioning' },
+        { text: 'Community & reporting', link: '/project/community' },
         { text: 'Third-party & licenses', link: '/project/third-party' }
       ] },
       { text: 'Design', link: '/design/process' },
       { text: 'Support', link: '/project/support' }
     ],
     sidebar: [
+      { text: 'DOCUMENT LIBRARY', items: [{ text: `All documents (${library.entries.length})`, link: '/library/' }] },
       { text: 'START HERE', items: [
         { text: 'Project status', link: '/project/status' },
         { text: 'CI findings', link: '/project/ci-status' },
@@ -62,11 +94,25 @@ export default defineConfig({
         { text: 'RFC register', link: '/design/rfcs' },
         { text: 'Repository decision', link: '/decisions/0001-repository-organization' },
         { text: 'Historical archive', link: '/history/' },
+        { text: 'Community & reporting', link: '/project/community' },
         { text: 'Support development', link: '/project/support' }
-      ] }
+      ] },
+      ...library.sidebar
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/D-O-T-Solutions/smoframework' }],
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        detailedView: true,
+        miniSearch: {
+          _splitIntoSections(file) {
+            const page = path.relative(fileURLToPath(new URL('../', import.meta.url)), file).replaceAll('\\', '/');
+            return library.searchSections.get(page);
+          }
+        },
+        translations: { button: { buttonText: 'Search all docs', buttonAriaLabel: 'Search all repository documentation' } }
+      }
+    },
     docFooter: {
       prev: `<span class="smo-pager-label">${pagerIcon('arrow-left')}<span>Previous page</span></span>`,
       next: `<span class="smo-pager-label"><span>Next page</span>${pagerIcon('arrow-right')}</span>`
@@ -76,8 +122,8 @@ export default defineConfig({
       text: 'Improve this page on GitHub'
     },
     footer: {
-      message: 'SMO source: Apache-2.0. Third-party components retain their own terms.',
-      copyright: 'Copyright © 2026 SMO contributors'
+      message: '<a href="https://github.com/D-O-T-Solutions">Distributed Offensive Technology Solutions</a><br><a href="https://github.com/dotlinux26">dotlinux26</a> · canhnguyen26',
+      copyright: 'Copyright © 2026 Nguyễn Đức Cảnh. SMO: Apache-2.0. Third-party components retain their own terms.'
     },
     outline: [2, 3]
   }

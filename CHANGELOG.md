@@ -13,6 +13,12 @@ Published releases and unreleased development are kept separate. See the
 - Add GitHub Pages documentation, dependency/license records, funding information
   and a direct-on-main workflow for the maintainer's Windows/Linux machines.
 - Repair CI trigger/cancellation behavior and aggregate failure reporting.
+- Publish every repository Markdown document in a categorized, searchable library;
+  automatically rebuild and check links on every push to main.
+- Add Issue/Discussion forms and a private-GitHub-only security reporting policy
+  with no response or remediation SLA.
+- Use the original logo in an animated mesh, expand author/company credits,
+  improve donation visibility and remove the unavailable Patreon channel.
 
 ### Development since v0.0.2
 

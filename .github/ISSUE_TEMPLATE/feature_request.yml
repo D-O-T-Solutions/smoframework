@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a focused improvement with a concrete use case.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [roadmap](https://d-o-t-solutions.github.io/smoframework/project/roadmap.html) first.
+        Use Discussions for open-ended design exploration. Security reports belong in [GitHub private reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+      description: Who needs this and what is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI and developer experience
+        - Runtime and contracts
+        - Networking and protocol
+        - Windows portability
+        - Documentation and tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and compatibility
+      description: Existing workarounds and effects on APIs, protocol, data or platforms.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would we verify it?
+      description: Observable behavior, tests or examples that would establish completion.
+    validations:
+      required: true

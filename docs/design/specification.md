@@ -12,4 +12,4 @@ Future specification updates should separate protocol, contract/API, security an
 platform boundaries, link implementation/tests, and use the [RFC process](./process.md)
 to resolve disagreements explicitly. No global “frozen” claim is made by this index.
 
-[Read the historical specification on GitHub](https://github.com/D-O-T-Solutions/smoframework/blob/main/docs/archive/specification/SPEC.md).
+[Read the historical specification](https://github.com/D-O-T-Solutions/smoframework/blob/main/docs/archive/specification/SPEC.md).
