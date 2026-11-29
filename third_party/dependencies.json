@@ -406,6 +406,35 @@
         "sha256NormalizedLF": "6db2f08c2112251083b26df3117dde40c5589d337195953531e7e677d1a600e5",
         "upstream": "https://raw.githubusercontent.com/vuejs/vitepress/v1.6.4/LICENSE"
       }
+    },
+    {
+      "name": "Lucide icons",
+      "version": "0.468.0",
+      "delivery": "vendored-static-svg",
+      "scope": "documentation-assets",
+      "upstream": "https://github.com/lucide-icons/lucide",
+      "license": "ISC; upstream attribution also identifies Feather portions (MIT)",
+      "review": "verified-source",
+      "files": [
+        {
+          "path": "docs/public/icons/arrow-left.svg",
+          "url": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/arrow-left.svg",
+          "sha256NormalizedLF": "c5f4b88076108eb1a0d95336e1aa7e7bb1419a3a92af96f6247d88cd3456f933",
+          "matches": true
+        },
+        {
+          "path": "docs/public/icons/arrow-right.svg",
+          "url": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/arrow-right.svg",
+          "sha256NormalizedLF": "288397fdb73bb4f783cf9eabb726ff47357df1d4e3f1201dd748090579f108b9",
+          "matches": true
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/lucide.txt",
+        "sha256NormalizedLF": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "upstream": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/LICENSE"
+      },
+      "evidence": "Two official SVG assets, preserved unchanged; displayed inline with decorative accessibility attributes. No CDN or icon runtime required."
     }
   ]
 }

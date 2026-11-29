@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
 const lock = JSON.parse(await fs.readFile(path.join(docs, 'package-lock.json'), 'utf8'));
 const sections = ['SMO documentation toolchain attribution\n\nThis bundle lists installed packages from the pinned documentation lockfile.\nIt includes build-only packages as well as browser dependencies. Optional packages\nfor other operating systems may be absent. It is not an SMO runtime SBOM.\n'];
+sections.push('\nLucide 0.468.0 — vendored navigation icons\n' + await fs.readFile(path.join(root, 'third_party/licenses/lucide.txt'), 'utf8'));
 let count = 0;
 for (const [location, entry] of Object.entries(lock.packages)) {
   if (!location) continue;

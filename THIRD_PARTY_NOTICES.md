@@ -131,3 +131,13 @@ find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto); record exact resolved versio
 - Exact upstream license text: [third_party/licenses/vitepress.txt](third_party/licenses/vitepress.txt)
 
 Transitive versions in lockfile; installed-package license bundle generated during site build
+
+## Lucide icons
+
+- Version/ref: 0.468.0
+- Delivery / scope: two vendored SVGs for documentation navigation
+- License: ISC; preserve the upstream Feather (MIT) attribution too
+- Upstream: [Lucide](https://github.com/lucide-icons/lucide/tree/0.468.0)
+- Exact license text: [third_party/licenses/lucide.txt](third_party/licenses/lucide.txt)
+
+The published documentation attribution bundle includes this license. No CDN is used.

@@ -1,4 +1,8 @@
 import { defineConfig } from 'vitepress';
+import { readFileSync } from 'node:fs';
+
+const pagerIcon = name => readFileSync(new URL(`../public/icons/${name}.svg`, import.meta.url), 'utf8')
+  .replace('<svg', '<svg class="smo-pager-icon" aria-hidden="true" focusable="false"');
 
 export default defineConfig({
   title: 'SMO',
@@ -55,6 +59,10 @@ export default defineConfig({
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/D-O-T-Solutions/smoframework' }],
     search: { provider: 'local' },
+    docFooter: {
+      prev: `<span class="smo-pager-label">${pagerIcon('arrow-left')}<span>Previous page</span></span>`,
+      next: `<span class="smo-pager-label"><span>Next page</span>${pagerIcon('arrow-right')}</span>`
+    },
     editLink: {
       pattern: 'https://github.com/D-O-T-Solutions/smoframework/edit/main/docs/:path',
       text: 'Improve this page on GitHub'

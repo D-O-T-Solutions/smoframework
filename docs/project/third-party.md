@@ -45,6 +45,11 @@ No dependency versions are upgraded by this repository reorganization.
 
 ## Documentation tooling
 
+Previous/next page controls use two SVGs from **Lucide 0.468.0**, copied unchanged
+from the upstream tag. Its ISC license includes the upstream Feather (MIT)
+attribution. The assets are bundled locally with the site; no icon CDN or backend
+is required. Their hashes and license are in the dependency register.
+
 VitePress is pinned to `1.6.4`; its upstream license is MIT. `docs/package-lock.json`
 pins the transitive graph. The build emits a toolchain attribution bundle from the
 installed packages and links it from the published site. It covers the full docs
