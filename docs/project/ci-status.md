@@ -37,7 +37,7 @@ Linux milestone: required checks must pass together on one recorded commit.
 | Authority/certificates | Disk certificates omit signatures; rotation discards new secret; test signatures ignore keys | Persist full certificates and retain/reload the replacement secret. Real-key fixture verifies wrong-key intermediate rejection, rooted candidate paths and post-rotation signing |
 | JOIN | Fixture uses unrelated issuer; registry accessor dereferences moved ownership; second enrollment uses raw key | Use matching identities and authority-signed invitations; one registry owner and one atomic enrollment. E2E asserts canonical NodeID and no duplicate record |
 | RPM build | Release debuginfo extraction fails | Disable debuginfo for symbol-free Release builds; Fedora 39 and 40 artifact builds pass at `25e78d5` |
-| RPM install | Unnecessary system liboqs dependency; shared-directory ownership conflicts | Installation repair in progress; build success alone is insufficient |
+| RPM install | Unnecessary system liboqs dependency; shared-directory ownership conflicts | Remove spurious dependency, preserve modes/default shared-directory exclusions, install all named tools and use the configured service path; Fedora 39/40 install and uninstall pass |
 | Docker | Shell command in distroless stage; runtime jobs test a different image | Prepare directories in builder; test exact produced digest with correct entrypoint arguments. Multiarch/runtime validation remains required |
 | Benchmarks | Artifact hierarchy differs from executable paths | Stage binaries in one flat directory before upload; execution and legacy performance targets still need validation |
 
@@ -51,9 +51,27 @@ Linux milestone: required checks must pass together on one recorded commit.
   to explicit release triggers and was not exercised by this main push.
 - [RPM install at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223569377):
   fails on the dependency/ownership issues listed above.
-- [Next runtime verification at `e64a54e`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223599806):
-  includes the registry and fixture fixes. Check its completed result before
-  describing this commit as a passing baseline.
+- [Runtime verification at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950653):
+  all required jobs pass: Debug/Release with GCC 11 and Clang 14, both ASan+UBSan
+  jobs, PQC-off coverage, clang-format/clang-tidy and the aggregate Status Check.
+  This establishes the recovered Linux build/test baseline, not feature completeness.
+- [Coverage artifact](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950653/artifacts/15295292224):
+  LCOV reports 70.2% line coverage and 74.5% function coverage for the instrumented
+  PQC-off build with its configured exclusions; branch coverage was not collected.
+  These percentages do not measure the PQC implementation or end-to-end mesh safety.
+- [RPM install at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46224478027):
+  Fedora 39 and 40 pass install, supported CLI help/identity commands, service
+  path/enable checks, license files, uninstall and preservation of user data.
+  Actual systemd service startup is not tested inside these containers.
+- [Docker at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950738):
+  amd64/arm64 images build and publish, but smoke jobs cannot pull the private
+  image anonymously. The workflow now authenticates those jobs with read-only
+  package access; runtime validation must be rerun.
+- [Benchmarks at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950656):
+  all four executables run and upload results; the legacy comparison fails.
+  It classifies `elapsed_seconds` as higher-is-better, omits nonexistent benchmark
+  names, and compares against unmeasured constants. This is an open performance
+  harness task, not evidence of a measured 10% runtime regression.
 
 CTest currently enumerates 104 entries in these builds: 66 come from upstream
 Google Benchmark, and 38 from SMO registrations, including three legacy stubs.

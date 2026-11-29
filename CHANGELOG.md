@@ -51,7 +51,8 @@ governance/key handling and initial WASM files. The
 [timeline](docs/project/timeline.md) links the individual commits and separates these
 records from current integration evidence.
 
-Current runtime CI is failing. The three latest WASM `.cpp` files have missing
+Required Linux runtime CI now passes at `dc4e64b`; separate Docker/performance
+gates and cross-process integration remain open. The three latest WASM `.cpp` files have missing
 headers and no CMake integration in the audited snapshot. No new release or tag
 is declared by this changelog.
 

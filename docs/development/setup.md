@@ -4,7 +4,7 @@
 
 | Environment | Current use |
 | --- | --- |
-| Linux | Existing CLI/runtime target; current CI baseline needs recovery |
+| Linux | Existing CLI/runtime target; recovered build/test baseline linked below |
 | Windows native | Source and docs development now; runtime port is planned |
 | Windows with a Linux environment | Optional way to work on Linux runtime code; not proof of native Windows support |
 | macOS | Not established by this audit |
@@ -29,8 +29,9 @@ own account. No token belongs in a repository file.
 
 The build requests CMake 3.20+, C++20, a C compiler/assembler, Git, and OpenSSL 3
 development headers. Other dependencies are fetched by CMake. Existing CI uses
-GCC 11 / Clang 14 jobs; their baseline is currently failing, so these are observed
-CI configurations rather than a newly verified support promise.
+GCC 11 / Clang 14 jobs; Debug/Release, sanitizers, static analysis and PQC-off
+coverage pass at the [recorded baseline](../project/ci-status.md). Feature and
+cross-process integration gaps remain in the [project status](../project/status.md).
 
 For an Ubuntu environment with the required OpenSSL version:
 

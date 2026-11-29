@@ -19,6 +19,10 @@ interfaces, licenses and the next task without reading discussion history.
 
 ## Phase 1: Recover the Linux baseline
 
+Core build/test baseline recovered at `dc4e64b`: all required Linux jobs pass.
+Fedora 39/40 RPM build/install/uninstall also pass. Docker runtime authentication
+and the legacy performance harness remain open; see [CI evidence](./ci-status.md).
+
 **First executable work item.** Use the existing CI/CD, starting from the failures
 linked in [status](./status.md). Do not create a new “all tests pass” claim from old logs.
 The [CI findings](./ci-status.md) include concrete source/build paths for the first repairs.

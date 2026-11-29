@@ -5,9 +5,11 @@ Reviewed **2026-11-29** against source baseline
 This is a repository audit, not a fresh runtime certification.
 
 Recovery work after that audit is recorded in [CI evidence](./ci-status.md).
-The Linux builds now reach runtime tests, RPM artifact generation has succeeded
-on Fedora 39 and 40, and enrollment/key-handling repairs are undergoing fresh
-verification. This progress does not establish Windows support or a new release.
+The full required Linux CI passes at `dc4e64b`, including Debug/Release tests with
+GCC 11 and Clang 14, both sanitizer jobs, PQC-off coverage and static analysis.
+RPM build/install/uninstall pass on Fedora 39 and 40. Docker runtime verification
+and the legacy performance harness remain separate open gates. This progress
+does not establish Windows support or a new release.
 
 ## What SMO is today
 
@@ -41,7 +43,7 @@ has passed current CI, integration, security, or portability validation.
 
 | Area | Evidence in source | Current interpretation |
 | --- | --- | --- |
-| CLI | `cmd/smo`, `cmd/smo-node`, `cmd/smo-cli`, `cmd/smo-admin`, `cmd/smo-debug` | Linux CLI applications; start here for command behavior |
+| CLI | `cmd/smo`, `cmd/smo-node`, `cmd/smo-cli`, `cmd/smo-admin`, `cmd/smo-debug` | Linux command paths; `smo-debug` remains a placeholder entry point |
 | Runtime | `core/runtime/runtime_kernel.{hpp,cpp}`, dispatcher, contracts, plan/action executors | Implementation present; integration baseline must be recovered |
 | Protocol/session/transport | `protocol/`, `core/session/`, `core/transport/`, `core/network/` | Implementation present; several transport files directly use POSIX sockets |
 | Crypto | `providers/`, `core/crypto/`, `third_party/liboqs/CMakeLists.txt` | Classical/modern/PQC code present; not a security certification |
@@ -54,11 +56,12 @@ has passed current CI, integration, security, or portability validation.
 
 ## Known gaps to carry forward
 
-- Baseline CI is red. Recover a reproducible Linux build before calling a new
-  runtime milestone complete.
+- Linux core CI is recovered at the pinned commit above. Keep that matrix
+  passing while closing the separate Docker/performance and integration gates.
 - The duplicate `liboqs` declaration has been removed during baseline recovery.
   The wrapper remains pinned at `0.16.0`; `WITH_PQC=OFF` now bypasses it. Fresh
-  enabled/disabled Linux CI results are still required before closing this item.
+  enabled/disabled Linux build/test CI now passes at `dc4e64b`; this does not
+  establish all CLI behavior without PQC.
 - `core/transport/secure_session.cpp` contains a TODO for full certificate-chain
   verification. Historical “frozen” labels are design labels, not verification.
 - Routing/contracts delta paths in `core/runtime/sync_delta_service.cpp` contain
