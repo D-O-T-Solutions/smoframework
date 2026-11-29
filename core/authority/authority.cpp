@@ -3,6 +3,7 @@
 #include "../crypto/impl.hpp"
 #include "../crypto/recovery_crypto.hpp"
 #include "../crypto/kdf/argon2id.hpp"
+#include "../crypto/secure/zeroize.hpp"
 #include "../certificate/certificate.hpp"
 #include "../errors/error.hpp"
 #include "../identity/identity.hpp"
@@ -74,6 +75,7 @@ namespace smo::authority {
 
         // Key rotation state
         AuthorityKeyRotation rotation_state_;
+        Bytes pending_authority_secret_key_;
 
         // HSM/remote signer context (optional)
         std::unique_ptr<crypto::SignerContext> authority_signer_ctx_;
@@ -553,12 +555,12 @@ namespace smo::authority {
 
         // 5. Save root cert + authority cert
         {
-            auto root_serialized = root_cert.serialize();
+            auto root_serialized = root_cert.serialize_full();
             std::ofstream f(config.data_dir + "/root.cert", std::ios::binary);
             f.write(reinterpret_cast<const char*>(root_serialized.data()), root_serialized.size());
         }
         {
-            auto auth_serialized = auth_cert.serialize();
+            auto auth_serialized = auth_cert.serialize_full();
             std::ofstream f(config.data_dir + "/authority.cert", std::ios::binary);
             f.write(reinterpret_cast<const char*>(auth_serialized.data()), auth_serialized.size());
         }
@@ -845,6 +847,9 @@ namespace smo::authority {
         {
             return SMO_ERR_CERT(230, Error, NoRetry, None, "key rotation already in progress");
         }
+        if (config_.hsm_enabled || impl_->authority_signer_ctx_)
+            return SMO_ERR_CERT(235, Error, NoRetry, ManualIntervention,
+                                "HSM rotation requires explicit signer replacement");
         if (!impl_->crypto_ || !impl_->crypto_->signer.generate_keypair)
         {
             return SMO_ERR_CRYPTO(100, Error, NoRetry, RetryOperation, "no keygen function");
@@ -864,6 +869,7 @@ namespace smo::authority {
         impl_->rotation_state_.rotated_at = now_ms() / 1000;
         impl_->rotation_state_.rotation_reason = reason;
         impl_->rotation_state_.rotation_pending = true;
+        impl_->pending_authority_secret_key_ = std::move(new_auth_kp.value().secret_key);
 
         // Return new authority public key for out-of-band root signing
         return smo::bytes_to_hex(new_auth_kp.value().public_key);
@@ -890,6 +896,11 @@ namespace smo::authority {
         {
             return SMO_ERR_CERT(233, Error, NoRetry, None, "authority certificate subject mismatch");
         }
+        if (root_signed_auth_cert.epoch != impl_->rotation_state_.epoch ||
+            root_signed_auth_cert.role != Role::Authority ||
+            root_signed_auth_cert.mesh_id != Bytes(config_.mesh_id.begin(), config_.mesh_id.end()) ||
+            !root_signed_auth_cert.is_valid_at(now_ms() / 1000))
+            return SMO_ERR_CERT(233, Error, NoRetry, None, "authority certificate does not match pending rotation");
 
         // Verify root signature
         auto valid = root_signed_auth_cert.verify(impl_->crypto_->signer);
@@ -898,27 +909,18 @@ namespace smo::authority {
             return SMO_ERR_CERT(234, Error, NoRetry, None, "root signature verification failed");
         }
 
-        // Update epoch
-        impl_->epoch_ = impl_->rotation_state_.epoch;
-
-        // Update authority keys
-        impl_->authority_public_key_ = impl_->rotation_state_.current_authority_pubkey;
-        impl_->authority_secret_key_.clear(); // Will be re-encrypted below
-
         // Re-encrypt new authority secret key
         // Note: In production with HSM, the secret key never leaves the HSM
         // This is for software mode
         if (!config_.hsm_enabled && !impl_->authority_signer_ctx_)
         {
-            // Generate new secret key (in practice, this came from initiate_key_rotation)
-            // We need to store it - for now we keep the old one encrypted
-            // In a real implementation, the new secret key would be returned from initiate_key_rotation
-            // For now, we'll re-encrypt with new passphrase
+            if (impl_->pending_authority_secret_key_.empty())
+                return SMO_ERR_CERT(235, Error, NoRetry, None, "pending authority secret key is unavailable");
             kdf::Argon2idParams argon_params;
             BytesView aad(reinterpret_cast<const uint8_t*>(config_.mesh_id.data()), config_.mesh_id.size());
 
             auto enc_res = crypto::RecoveryCryptoProvider::seal(
-                BytesView(impl_->authority_secret_key_.data(), impl_->authority_secret_key_.size()), aad,
+                BytesView(impl_->pending_authority_secret_key_), aad,
                 BytesView(reinterpret_cast<const uint8_t*>(recovery_passphrase.data()), recovery_passphrase.size()),
                 argon_params, impl_->rng_);
 
@@ -929,7 +931,15 @@ namespace smo::authority {
 
             std::ofstream sk_file(config_.data_dir + "/authority.sec", std::ios::binary);
             sk_file.write(reinterpret_cast<const char*>(enc_res.value().data()), enc_res.value().size());
+            if (!sk_file)
+                return SMO_ERR_CERT(235, Error, NoRetry, None, "failed to persist rotated authority secret key");
         }
+
+        // Commit the matching keypair only after the replacement secret is persisted.
+        impl_->epoch_ = impl_->rotation_state_.epoch;
+        impl_->authority_public_key_ = impl_->rotation_state_.current_authority_pubkey;
+        secure::zeroize(impl_->authority_secret_key_.data(), impl_->authority_secret_key_.size());
+        impl_->authority_secret_key_ = std::move(impl_->pending_authority_secret_key_);
 
         // Update public key file
         std::ofstream pk_file(config_.data_dir + "/authority.pub", std::ios::binary);
@@ -938,7 +948,7 @@ namespace smo::authority {
 
         // Save new authority certificate
         {
-            auto auth_serialized = root_signed_auth_cert.serialize();
+            auto auth_serialized = root_signed_auth_cert.serialize_full();
             std::ofstream f(config_.data_dir + "/authority.cert", std::ios::binary);
             f.write(reinterpret_cast<const char*>(auth_serialized.data()), auth_serialized.size());
         }

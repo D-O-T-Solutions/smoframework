@@ -20,6 +20,7 @@
 #include <memory>
 #include <fstream>
 #include <chrono>
+#include <map>
 
 using namespace smo;
 using namespace smo::authority;
@@ -86,7 +87,10 @@ static Bytes hex_to_bytes(const std::string& hex)
     return out;
 }
 
-static CryptoProvider make_mock_crypto()
+// Synthetic keys owned by this test fixture; production APIs never expose root secrets.
+static std::map<std::string, Bytes> fixture_secret_keys;
+
+static CryptoProvider make_test_crypto()
 {
     CryptoProvider crypto;
     crypto.suite_id = 1;
@@ -100,27 +104,15 @@ static CryptoProvider make_mock_crypto()
         return out;
     };
     crypto.signer.generate_keypair = [](RngRef& rng) -> Result<KeypairResult> {
-        Bytes pk(32), sk(32);
-        rng.fill(pk);
-        rng.fill(sk);
-        return KeypairResult{std::move(pk), std::move(sk)};
+        auto keypair = signer::Ed25519Provider::generate_keypair(rng);
+        fixture_secret_keys[bytes_to_hex(keypair.public_key)] = keypair.secret_key;
+        return keypair;
     };
     crypto.signer.sign = [](BytesView msg, BytesView sk, RngRef& rng) -> Result<Bytes> {
-        (void)sk;
-        (void)rng;
-        Bytes sig(msg.size());
-        for (size_t i = 0; i < msg.size(); ++i)
-            sig[i] = static_cast<uint8_t>(msg[i] ^ 0x42);
-        return sig;
+        return signer::Ed25519Provider::sign(msg, sk, rng);
     };
     crypto.signer.verify = [](BytesView msg, BytesView sig, BytesView pk) -> Result<bool> {
-        (void)pk;
-        if (sig.size() != msg.size())
-            return false;
-        for (size_t i = 0; i < msg.size(); ++i)
-            if (sig[i] != static_cast<uint8_t>(msg[i] ^ 0x42))
-                return false;
-        return true;
+        return signer::Ed25519Provider::verify(msg, sig, pk);
     };
     return crypto;
 }
@@ -146,7 +138,7 @@ static bool test_root_key_never_circulates()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -189,7 +181,7 @@ static bool test_authority_sec_encrypted_at_rest()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -224,7 +216,7 @@ static bool test_authority_sec_encrypted_at_rest()
 
     auto plaintext = crypto::RecoveryCryptoProvider::open(BytesView(blob), aad, pass);
     ASSERT(plaintext);
-    ASSERT(plaintext.value().size() == 32); // Ed25519 secret key size
+    ASSERT(plaintext.value().size() == 64); // Monocypher Ed25519 expanded secret key
 
     cleanup_dir(data_dir);
     return true;
@@ -234,7 +226,7 @@ static bool test_hsm_signer_context_integration()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     // First create mesh keys normally
@@ -298,7 +290,7 @@ static bool test_authority_key_rotation_initiate()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -334,7 +326,7 @@ static bool test_authority_key_rotation_complete()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -368,8 +360,7 @@ static bool test_authority_key_rotation_complete()
     new_auth_cert.not_after = new_auth_cert.not_before + 31536000;
 
     // Sign with root key (simulating offline CA)
-    Bytes root_sk(32); // In reality, this comes from RecoveryPackage unlock
-    rng.fill(root_sk);
+    Bytes root_sk = fixture_secret_keys.at(bytes_to_hex(authority.root_public_key()));
     auto body = new_auth_cert.serialize();
     auto sig = crypto.signer.sign(body, root_sk, rng);
     ASSERT(sig);
@@ -400,7 +391,7 @@ static bool test_intermediate_ca_management()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -433,8 +424,7 @@ static bool test_intermediate_ca_management()
     inter_cert.not_after = inter_cert.not_before + 31536000;
 
     // Sign with root key (simulating offline)
-    Bytes root_sk(32);
-    rng.fill(root_sk);
+    Bytes root_sk = fixture_secret_keys.at(bytes_to_hex(authority.root_public_key()));
     auto body = inter_cert.serialize();
     auto sig = crypto.signer.sign(body, root_sk, rng);
     ASSERT(sig);
@@ -481,7 +471,7 @@ static bool test_certificate_chain_with_intermediate()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -511,8 +501,7 @@ static bool test_certificate_chain_with_intermediate()
     inter_cert.not_before = now_ms() / 1000;
     inter_cert.not_after = inter_cert.not_before + 31536000;
 
-    Bytes root_sk(32);
-    rng.fill(root_sk);
+    Bytes root_sk = fixture_secret_keys.at(bytes_to_hex(authority.root_public_key()));
     auto body = inter_cert.serialize();
     auto sig = crypto.signer.sign(body, root_sk, rng);
     ASSERT(sig);
@@ -558,7 +547,7 @@ static bool test_certificate_chain_rejection_bad_intermediate()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -614,8 +603,8 @@ static bool test_certificate_chain_rejection_bad_intermediate()
     leaf_cert.signature = std::move(sig2.value());
 
     CertificateChain chain;
-    chain.push_back(std::move(leaf_cert));
-    chain.push_back(std::move(fake_inter_cert));
+    chain.push_back(leaf_cert);
+    chain.push_back(fake_inter_cert);
 
     std::vector<Certificate> intermediates;
     intermediates.push_back(fake_inter_cert);
@@ -624,6 +613,14 @@ static bool test_certificate_chain_rejection_bad_intermediate()
     auto verify_result = chain.verify_with_intermediates(crypto, authority.root_public_key(), intermediates);
     ASSERT(!verify_result);
     ASSERT(verify_result.error().code.code == 204); // Signature invalid
+
+    // An untrusted supplied intermediate must not become a trust anchor just
+    // because the caller omitted it from the explicit leaf chain.
+    CertificateChain leaf_only;
+    leaf_only.push_back(leaf_cert);
+    auto supplied_issuer = leaf_only.verify_with_intermediates(crypto, authority.root_public_key(), intermediates);
+    ASSERT(!supplied_issuer);
+    ASSERT(supplied_issuer.error().code.code == 204);
 
     cleanup_dir(data_dir);
     return true;
@@ -637,7 +634,7 @@ static bool test_cert_chain_validation_on_join()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -705,7 +702,7 @@ static bool test_key_rotation_then_join()
 {
     std::string data_dir = make_temp_dir();
     std::string registry_path = data_dir + "/node_registry.db";
-    CryptoProvider crypto = make_mock_crypto();
+    CryptoProvider crypto = make_test_crypto();
     RngRef rng = make_test_rng();
 
     MeshAuthority authority;
@@ -735,8 +732,7 @@ static bool test_key_rotation_then_join()
     new_auth_cert.not_before = now_ms() / 1000;
     new_auth_cert.not_after = new_auth_cert.not_before + 31536000;
 
-    Bytes root_sk(32);
-    rng.fill(root_sk);
+    Bytes root_sk = fixture_secret_keys.at(bytes_to_hex(authority.root_public_key()));
     auto body = new_auth_cert.serialize();
     auto sig = crypto.signer.sign(body, root_sk, rng);
     ASSERT(sig);
@@ -767,6 +763,21 @@ static bool test_key_rotation_then_join()
     // Verify cert was issued with new epoch
     ASSERT(cert.value().epoch == 2);
     ASSERT(cert.value().issuer_pubkey == authority.authority_public_key());
+
+    // The replacement private key must match the new public key both now and
+    // when loaded from the encrypted authority file by another process.
+    const Bytes challenge = {1, 2, 3};
+    auto signature = authority.sign_data(challenge, rng);
+    ASSERT(signature);
+    auto valid = crypto.signer.verify(challenge, signature.value(), authority.authority_public_key());
+    ASSERT(valid && valid.value());
+    MeshAuthority reloaded;
+    ASSERT(reloaded.init(crypto, rng));
+    ASSERT(reloaded.open(config));
+    auto reloaded_signature = reloaded.sign_data(challenge, rng);
+    ASSERT(reloaded_signature);
+    auto reloaded_valid = crypto.signer.verify(challenge, reloaded_signature.value(), authority.authority_public_key());
+    ASSERT(reloaded_valid && reloaded_valid.value());
 
     cleanup_dir(data_dir);
     return true;

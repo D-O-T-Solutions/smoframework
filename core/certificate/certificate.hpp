@@ -116,11 +116,12 @@ namespace smo {
 
         // Verify the entire chain up to a trusted root public key.
         // For each cert: issuer_pubkey must match next cert's subject_pubkey.
-        // The last cert must be self-signed (issuer_pubkey == subject_pubkey).
+        // The last cert's issuer must equal the configured trusted root key.
         Result<void> verify(const CryptoProvider& crypto, BytesView root_pubkey) const;
 
         // Verify chain with intermediate CA support.
-        // intermediates: list of intermediate CA certificates that are trusted.
+        // intermediates: candidate CA certificates; every path must reach the
+        // configured root and every certificate signature must verify.
         Result<void> verify_with_intermediates(const CryptoProvider& crypto, BytesView root_pubkey,
                                                const std::vector<Certificate>& intermediates) const;
 

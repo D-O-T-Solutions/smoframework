@@ -6,6 +6,7 @@
 #include <cstring>
 #include <limits>
 #include <map>
+#include <set>
 
 namespace smo {
 
@@ -254,61 +255,29 @@ namespace smo {
             return SMO_ERR_CERT(203, Error, NoRetry, Reenroll, "crypto provider has no verify");
         }
 
-        // Build a map of trusted issuers: root + intermediates
-        std::map<std::string, Bytes> trusted_issuers;
-        trusted_issuers[bytes_to_hex(root_pubkey)] = Bytes(root_pubkey.begin(), root_pubkey.end());
+        if (root_pubkey.empty())
+            return SMO_ERR_CERT(218, Alert, NoRetry, ManualIntervention, "trusted root key is empty");
 
-        for (const auto& inter : intermediates)
+        // The supplied intermediates are candidates, not independent trust anchors.
+        // Extend the path to the configured root, then verify every signature.
+        CertificateChain anchored = *this;
+        const Bytes trusted_root(root_pubkey.begin(), root_pubkey.end());
+        std::set<std::string> visited;
+        while (anchored.certs.back().issuer_pubkey != trusted_root)
         {
-            // Certificate doesn't have status field; assume active if temporally valid
-            if (inter.is_valid_at(now_ms() / 1000))
-            {
-                trusted_issuers[bytes_to_hex(inter.subject_pubkey)] =
-                    Bytes(inter.subject_pubkey.begin(), inter.subject_pubkey.end());
-            }
+            const auto issuer = anchored.certs.back().issuer_pubkey;
+            if (!visited.insert(bytes_to_hex(issuer)).second)
+                return SMO_ERR_CERT(218, Alert, NoRetry, ManualIntervention, "certificate issuer cycle");
+            const auto found = std::find_if(intermediates.begin(), intermediates.end(), [&](const Certificate& inter) {
+                return inter.subject_pubkey == issuer && inter.role == Role::Authority &&
+                       inter.is_valid_at(now_ms() / 1000);
+            });
+            if (found == intermediates.end())
+                return SMO_ERR_CERT(218, Alert, NoRetry, ManualIntervention,
+                                    "certificate chain does not reach the trusted root");
+            anchored.certs.push_back(*found);
         }
-
-        // Verify each cert in the chain
-        for (size_t i = 0; i < certs.size(); ++i)
-        {
-            const auto& cert = certs[i];
-
-            // Check signature
-            auto body = cert.serialize();
-            auto ok = crypto.signer.verify(body, cert.signature, cert.issuer_pubkey);
-            if (!ok)
-                return ok.error();
-            if (!ok.value())
-            {
-                return SMO_ERR_CERT(204, Alert, NoRetry, None,
-                                    "certificate signature invalid at index " + std::to_string(i));
-            }
-
-            // Chain linkage: this cert's issuer must match next cert's subject
-            if (i + 1 < certs.size())
-            {
-                const auto& next = certs[i + 1];
-                if (cert.issuer_pubkey.size() != next.subject_pubkey.size() ||
-                    std::memcmp(cert.issuer_pubkey.data(), next.subject_pubkey.data(), cert.issuer_pubkey.size()) != 0)
-                {
-                    return SMO_ERR_CERT(217, Error, NoRetry, ManualIntervention,
-                                        "chain linkage broken at index " + std::to_string(i));
-                }
-            }
-            else
-            {
-                // Last cert in chain: issuer must be a trusted root or intermediate
-                std::string issuer_hex = bytes_to_hex(cert.issuer_pubkey);
-                auto it = trusted_issuers.find(issuer_hex);
-                if (it == trusted_issuers.end())
-                {
-                    return SMO_ERR_CERT(218, Alert, NoRetry, ManualIntervention,
-                                        "chain terminates at untrusted issuer: " + issuer_hex);
-                }
-            }
-        }
-
-        return {};
+        return anchored.verify(crypto, root_pubkey);
     }
 
     bool CertificateChain::is_valid_at(int64_t timestamp) const noexcept
