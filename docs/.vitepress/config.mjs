@@ -62,6 +62,7 @@ export default defineConfig({
       { text: 'Project', items: [
         { text: 'Status', link: '/project/status' },
         { text: 'Roadmap', link: '/project/roadmap' },
+        { text: 'Consistency audit', link: '/project/quality-audit' },
         { text: 'History & milestones', link: '/project/timeline' },
         { text: 'Versioning', link: '/project/versioning' },
         { text: 'Community & reporting', link: '/project/community' },
@@ -86,6 +87,7 @@ export default defineConfig({
       ] },
       { text: 'PLAN & REVIEW', items: [
         { text: 'Delivery roadmap', link: '/project/roadmap' },
+        { text: 'Consistency audit & gaps', link: '/project/quality-audit' },
         { text: 'History & milestones', link: '/project/timeline' },
         { text: 'Versioning & releases', link: '/project/versioning' },
         { text: 'Third-party & licenses', link: '/project/third-party' },

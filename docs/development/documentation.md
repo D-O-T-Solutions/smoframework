@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | How to use or develop SMO now | `docs/guide`, `docs/development`, `docs/api` | Current source paths and executable commands where possible |
 | Current progress and next work | `docs/project` | Baseline SHA, date and CI links; explicit limitations |
+| Unresolved conformance/provenance gap | `docs/project/quality-audit.md` | Stable gap ID, source evidence, disposition and closure condition |
 | Release history and next release | Root `CHANGELOG.md`, `docs/project/versioning.md` | Tested SHA/tag and release evidence; untagged work stays Unreleased |
 | New design proposal | `RFC/` | Unique ID and review state; use the RFC template |
 | Accepted engineering decision | `docs/decisions` | Context, decision, consequences and follow-up |
@@ -14,6 +15,10 @@
 Historical documents describe what was intended or observed at the time. They do
 not silently override current guides or prove an implementation is complete.
 When code and a design disagree, record the gap and resolve it explicitly.
+Use the [audit workflow](../project/quality-audit.md) to connect the requirement,
+decision, source/build target, behavior tests, exact CI commit and current guide.
+Keep detailed unresolved findings in its gap register; status and roadmap link
+to that record rather than maintaining competing copies of the finding.
 
 ## Site commands
 

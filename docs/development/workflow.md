@@ -31,6 +31,12 @@ still submit pull requests.
 
 ## Verification responsibilities
 
+For new behavior or a substantial repair, identify the requirement/RFC section
+and any [audit gap](../project/quality-audit.md), then link implementation, behavior
+checks and current usage documentation in the same handoff. A green build alone
+does not establish that a requirement is implemented. Close a gap only with the
+evidence and disposition required by the audit workflow.
+
 - **Linux runtime changes:** existing CI build/test/security jobs, plus targeted
   integration checks for changed behavior.
 - **Docs/repository changes:** structural checks and a production site build on

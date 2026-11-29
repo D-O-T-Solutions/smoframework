@@ -33,6 +33,12 @@ The [register](./rfcs.md) retains their filenames and reported labels without
 retroactively accepting, rejecting or renumbering them. Their implementation status
 remains unverified unless separately linked to evidence.
 
+Use the [consistency audit](../project/quality-audit.md) to trace requirements to
+build targets, behavior tests, an exact CI commit and current guides. Record
+implementation status separately from this design lifecycle. A discrepancy can
+be resolved by a code repair, a reasoned design amendment, or explicit deferral;
+do not rewrite historical acceptance labels to conceal it.
+
 The old `SPEC.md` is retained under `docs/archive/specification/` as a design baseline pending a dedicated
 conformance audit. It does not erase an implementation gap or certify compliance.
 Current user/developer guides describe observed behavior. Resolve disagreements

@@ -29,6 +29,9 @@ Before a change is ready:
 
 - Explain the user-visible problem, scope, validation, and remaining limitations.
 - Update affected guides/API documentation with the implementation.
+- Link the requirement/RFC section and any [audit gap](docs/project/quality-audit.md)
+  to the implementation, relevant behavior checks and current guide. Record a
+  reasoned design change or deferral when the intended contract changes.
 - Keep generated files, local credentials, and build output out of commits.
 - Record new dependencies in `third_party/dependencies.json`, including provenance
   and license evidence. Preserve upstream notices.
@@ -38,8 +41,9 @@ Before a change is ready:
 ## Checks
 
 The existing GitHub Actions workflows own C++ build, test, sanitizer, packaging,
-and benchmark checks. This repository reorganization does not establish a new
-runtime baseline. Linux contributors can also use the commands in the setup guide.
+and benchmark checks. See the [pinned CI evidence](docs/project/ci-status.md) for
+the recovered Linux baseline and separate integration/performance gaps. Linux
+contributors can also use the commands in the setup guide.
 
 For documentation (Node.js 22 or newer):
 
