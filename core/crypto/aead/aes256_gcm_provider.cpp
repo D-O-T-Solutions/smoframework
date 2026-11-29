@@ -44,7 +44,9 @@ namespace smo {
 
                 if (!aad.empty())
                 {
-                    if (EVP_EncryptUpdate(ctx, nullptr, &len, aad.data(), static_cast<int>(aad.size())) != 1)
+                    // AAD is authenticated, not emitted into the ciphertext buffer.
+                    int aad_len = 0;
+                    if (EVP_EncryptUpdate(ctx, nullptr, &aad_len, aad.data(), static_cast<int>(aad.size())) != 1)
                         throw std::runtime_error("AES-256-GCM: AAD update failed");
                 }
 
@@ -86,7 +88,8 @@ namespace smo {
                 throw std::runtime_error("AES-256-GCM: failed to allocate EVP context");
 
             size_t ct_len = ciphertext.size() - kMacSize;
-            Bytes result(ct_len);
+            // Keep writable finalization space even for an authenticated empty message.
+            Bytes result(ct_len + kMacSize);
             const uint8_t* tag = ciphertext.data() + ct_len;
             int len = 0, final_len = 0;
 
@@ -103,7 +106,8 @@ namespace smo {
 
                 if (!aad.empty())
                 {
-                    if (EVP_DecryptUpdate(ctx, nullptr, &len, aad.data(), static_cast<int>(aad.size())) != 1)
+                    int aad_len = 0;
+                    if (EVP_DecryptUpdate(ctx, nullptr, &aad_len, aad.data(), static_cast<int>(aad.size())) != 1)
                         throw std::runtime_error("AES-256-GCM: AAD update failed");
                 }
 

@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <stdexcept>
 
 using namespace smo;
 
@@ -449,6 +450,40 @@ static bool test_aes256_gcm_known_vector()
     return true;
 }
 
+static bool test_aes256_gcm_empty_plaintext_with_aad()
+{
+    Bytes key(32, 0), nonce(12, 0), aad(64, 0x42);
+    auto ciphertext = aead::AES256GCMProvider::encrypt({}, aad, key, nonce);
+    ASSERT(ciphertext.size() == aead::AES256GCMProvider::kMacSize);
+    ASSERT(aead::AES256GCMProvider::decrypt(ciphertext, aad, key, nonce).empty());
+
+    auto wrong_aad = aad;
+    wrong_aad[0] ^= 1;
+    bool rejected_aad = false;
+    try
+    {
+        (void)aead::AES256GCMProvider::decrypt(ciphertext, wrong_aad, key, nonce);
+    }
+    catch (const std::runtime_error&)
+    {
+        rejected_aad = true;
+    }
+    ASSERT(rejected_aad);
+
+    ciphertext.back() ^= 1;
+    bool rejected_tag = false;
+    try
+    {
+        (void)aead::AES256GCMProvider::decrypt(ciphertext, aad, key, nonce);
+    }
+    catch (const std::runtime_error&)
+    {
+        rejected_tag = true;
+    }
+    ASSERT(rejected_tag);
+    return true;
+}
+
 static bool test_argon2id_deterministic()
 {
     kdf::Argon2idParams params;
@@ -541,6 +576,8 @@ int main()
     printf("\n[RecoveryDomain (P0-EX)]\n");
     TEST("AES-256-GCM known vector (NIST CAVS)");
     END_TEST(test_aes256_gcm_known_vector());
+    TEST("AES-256-GCM empty plaintext with authenticated metadata");
+    END_TEST(test_aes256_gcm_empty_plaintext_with_aad());
     TEST("Argon2id deterministic derive");
     END_TEST(test_argon2id_deterministic());
     TEST("RecoveryCryptoProvider seal/open roundtrip");
