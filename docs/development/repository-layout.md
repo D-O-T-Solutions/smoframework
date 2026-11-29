@@ -25,7 +25,6 @@ smoframework/
   deployments/         Deployment/demo environments
   scripts/             Operational and repository-maintenance scripts
   RFC/                 Stable historical design filenames + index
-  reference/           Legacy reference source, outside the active module graph
   docs/
     guide/             Product concepts and architecture
     development/       Setup, workflow, repository and docs maintenance
@@ -34,7 +33,7 @@ smoframework/
     design/            RFC workflow and historical RFC register
     decisions/         Accepted repository/engineering decisions
     templates/         RFC and handoff templates
-    archive/           Historical plans, discussions and architecture reports
+    archive/           Historical plans, specification, discussions and reference source
     .vitepress/        Documentation site configuration and theme
   .github/workflows/   Existing runtime CI/CD + documentation checks/Pages
 ```
@@ -42,8 +41,9 @@ smoframework/
 ## Generated artifacts
 
 `build-test/` and `build-no-asan/` previously contributed 5,858 tracked files.
-They are now ignored and removed from the index. Their local contents are left
-untouched. Git history is preserved, so a full clone still contains historical
+They are now ignored and removed from the index. The inherited local build trees
+were moved to `D:\LIB\smoframework\legacy-backup` during root cleanup. Git history
+is preserved, so a full clone still contains historical
 objects; no history rewrite is part of this work.
 
 Use `build/` or `out/<platform>-<compiler>/` for local runtime output. Never share
@@ -52,11 +52,14 @@ Docs cache/output and `node_modules` are ignored too.
 
 ## Historical paths
 
-Plans and discussions moved into `docs/archive/`; an inventory at
-`docs/archive/migrations.json` records old and new locations. Root
-`ARCHITECTURE.md`, `ARCHITECTURE_SUMMARY.md` and `IMPLEMENT.md` become pointers to
-the active guides and preserved originals. `SPEC.md` and RFC filenames remain
-stable for existing design references, with their authority clarified.
+Plans, discussions, the old monolithic specification and unused reference source
+moved into `docs/archive/`; `docs/archive/migrations.json` records their provenance.
+Obsolete root `ARCHITECTURE.md`, `ARCHITECTURE_SUMMARY.md` and `IMPLEMENT.md`
+pointers were removed. Personal root test scripts are historical material under
+`docs/archive/manual/`; they are not the active test suite. RFC filenames remain
+stable. The current [specification index](../design/specification.md) explains the
+design/evidence boundary. Standard root files such as README, CHANGELOG, LICENSE,
+NOTICE and CONTRIBUTING remain easy to find.
 
 ## Future source moves
 

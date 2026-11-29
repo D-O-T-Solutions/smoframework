@@ -12,7 +12,7 @@ Design changes follow the RFC process.
 3. Update SPEC.md to reflect the accepted design.
 4. Merge.
 
-SPEC.md is a retained design baseline pending a conformance audit.
+The former root SPEC.md now lives in docs/archive/specification/ as a historical design baseline pending a conformance audit.
 RFCs record design intent and history; acceptance does not prove implementation.
 
 ---

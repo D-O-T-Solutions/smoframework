@@ -7,7 +7,8 @@ a declaration that every release artifact has completed redistribution review.
 
 The [dependency register](https://github.com/D-O-T-Solutions/smoframework/blob/main/third_party/dependencies.json)
 covers directly declared CMake dependencies, vendored components, external OpenSSL
-and direct documentation tooling. The npm lockfile records the docs toolchain's
+and direct documentation tooling, plus the unconfigured Wasmtime reference in
+the incomplete WASM source. The npm lockfile records the docs toolchain's
 transitive versions. This is not a complete binary SBOM or a vulnerability audit.
 
 ## Vendored components
@@ -38,6 +39,7 @@ domain; it is not relabeled as MIT or Apache. See
 | Google Benchmark | `v1.8.3` | Apache-2.0 text copied from that tag |
 | Catch2 | `v3.5.3` | BSL-1.0 text copied from that tag |
 | OpenSSL | System package, minimum 3 | Exact installed version/provenance depends on build environment; collect its version-specific license/notices for binary releases |
+| Wasmtime | Not configured | Incomplete WASM source includes `wasmtime.h`; no version, dependency declaration or SDK integration is present. Resolve provenance/version/license when recovering that work |
 
 Some test/benchmark libraries are currently fetched unconditionally. “Build/test”
 in the register describes intended use, not a guarantee of conditional download.

@@ -26,6 +26,9 @@ Check [Actions](https://github.com/D-O-T-Solutions/smoframework/actions) for res
 on your exact commit. The old CI's final “Status Check” job only wrote a summary;
 its success did not mean its failed dependency jobs passed.
 
+The [CI findings](./ci-status.md) identify observed linker, test-path, Docker and
+workflow-trigger failures and the next repair for each.
+
 ## Component inventory
 
 “Source present” means implementation files exist. It does not mean the component
@@ -39,7 +42,7 @@ has passed current CI, integration, security, or portability validation.
 | Crypto | `providers/`, `core/crypto/`, `third_party/liboqs/CMakeLists.txt` | Classical/modern/PQC code present; not a security certification |
 | Storage | `core/storage/`, `storage/` | SQLite-backed and domain-specific stores present |
 | Federation | `core/federation/` | Implementation present; previous discussion checkboxes are not fresh WAN evidence |
-| WASM compiler work | `compiler/wasm/wasm_emitter.cpp` | Emitter includes local-memory definition/export work; full SDK/runtime delivery not established |
+| WASM compiler work | Three `.cpp` files added by `ac67a0b` | Required headers absent and no CMake wiring; incomplete committed integration |
 | Client SDK | `sdk/client/client.h`, interface-only CMake target | `SmoClient` declarations found; no `SmoClient::` definitions found in active source |
 | Plugin SDK | `sdk/plugin/plugin.h` | Abstract plugin interface present; does not establish a packaged, versioned plugin SDK |
 | Windows native | POSIX includes, Unix assembly and GCC flags in build paths | Not supported; planned port with its own gates |
@@ -61,10 +64,13 @@ has passed current CI, integration, security, or portability validation.
 
 ## What this reorganization establishes
 
-Generated build trees are removed from the Git index, with their working files
-left on disk. Current guides, API pointers, design policy, dependency evidence,
+Generated build trees are removed from the Git index; inherited local copies were
+moved out of the checkout during root cleanup. Current guides, API pointers, design policy, dependency evidence,
 and a delivery roadmap now have explicit homes. Historical discussions and plans
 are retained in `docs/archive/`; source paths remain stable during this phase.
 
 The next runtime task is [Linux baseline recovery](./roadmap.md#phase-1-recover-the-linux-baseline),
 followed by platform boundaries and a native Windows port.
+
+The [history reconstruction](./timeline.md) traces 220 original commits and 94
+commits after v0.0.2. It identifies missing committed WASM headers and version drift.

@@ -10,18 +10,12 @@ git status
 git fetch origin
 git switch main
 git pull --ff-only
-git switch -c chore/describe-one-task
 ```
 
-If the other machine already created the branch:
-
-```sh
-git fetch origin
-git switch --track origin/chore/describe-one-task
-```
-
-If it already exists locally, switch to it and use `git pull --ff-only` after
-checking for local changes. Do not force-push over the other machine's work.
+The maintainer works directly on `main`. Check for local changes before pulling.
+Commit useful work before switching machines. Only one machine should push a work
+chunk at a time. If `pull --ff-only` cannot proceed, inspect the diverged changes
+and resolve them deliberately; do not force-push over the other machine's work.
 
 ## Handoff
 
@@ -30,9 +24,10 @@ works, what is unverified and the next concrete task using the
 [handoff template](../templates/handoff.md). A branch identifies a stream of work;
 the SHA identifies the exact source that was checked.
 
-Use separate branches for concurrent tasks. Coordinate before editing the same
-files on both machines. If a merge conflicts, inspect both changes and rerun the
-relevant checks rather than replacing one machine's work wholesale.
+Coordinate before editing the same files on both machines. Avoid simultaneous
+independent pushes to `main`. If a merge conflicts, inspect both changes and rerun
+relevant checks before publishing the combined result. External contributors may
+still submit pull requests.
 
 ## Verification responsibilities
 

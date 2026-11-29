@@ -435,6 +435,19 @@
         "upstream": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/LICENSE"
       },
       "evidence": "Two official SVG assets, preserved unchanged; displayed inline with decorative accessibility attributes. No CDN or icon runtime required."
+    },
+    {
+      "name": "Wasmtime reference",
+      "version": null,
+      "delivery": "unconfigured-source-reference",
+      "scope": "experimental-wasm",
+      "upstream": "https://github.com/bytecodealliance/wasmtime",
+      "license": null,
+      "review": "version-and-integration-unresolved",
+      "paths": [
+        "core/runtime/wasm/wasm_host_functions.cpp"
+      ],
+      "evidence": "Includes wasmtime.h in the three unintegrated WASM implementation files; no configured version, headers or dependency declaration was found. Resolve version-specific license/provenance before integration."
     }
   ]
 }

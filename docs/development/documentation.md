@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | How to use or develop SMO now | `docs/guide`, `docs/development`, `docs/api` | Current source paths and executable commands where possible |
 | Current progress and next work | `docs/project` | Baseline SHA, date and CI links; explicit limitations |
+| Release history and next release | Root `CHANGELOG.md`, `docs/project/versioning.md` | Tested SHA/tag and release evidence; untagged work stays Unreleased |
 | New design proposal | `RFC/` | Unique ID and review state; use the RFC template |
 | Accepted engineering decision | `docs/decisions` | Context, decision, consequences and follow-up |
 | Historical research/sprint notes | `docs/archive` | Original content retained, migration inventory, archive status |

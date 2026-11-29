@@ -19,7 +19,8 @@ Do not use “Frozen” as a substitute for compatibility tests or a support pol
 1. Copy [the RFC template](../templates/rfc.md) to `RFC/NNNN-short-title.md`.
 2. Choose an unused number above the highest existing number. Current historical
    documents reach `0044`; the next new RFC starts at `0045` unless another branch reserves it.
-3. Open a pull request, record alternatives, migration and acceptance criteria.
+3. Record alternatives, migration and acceptance criteria. The maintainer can work
+   directly on `main`; external contributors can propose the RFC in a pull request.
 4. Record the review decision and update the RFC register. In this single-maintainer
    project the maintainer may accept a decision explicitly; do not invent consensus.
 5. Implement separately where useful. Link source, checks and follow-up gaps.
@@ -32,7 +33,7 @@ The [register](./rfcs.md) retains their filenames and reported labels without
 retroactively accepting, rejecting or renumbering them. Their implementation status
 remains unverified unless separately linked to evidence.
 
-`SPEC.md` is retained as a historical design baseline pending a dedicated
+The old `SPEC.md` is retained under `docs/archive/specification/` as a design baseline pending a dedicated
 conformance audit. It does not erase an implementation gap or certify compliance.
 Current user/developer guides describe observed behavior. Resolve disagreements
 explicitly in a reviewed change and update both sides.

@@ -21,8 +21,14 @@ RFC filenames. Use source/CI evidence and explicit maturity labels for current c
 
 Track dependencies and provenance in a machine-readable register, preserve upstream
 license evidence, and surface unresolved questions. Publish the curated documentation
-through GitHub Pages; archive source stays accessible on GitHub. Use one branch/PR
-per task and a short handoff record between machines.
+through GitHub Pages; archive source stays accessible on GitHub. Keep focused
+commits and a short handoff record between machines.
+
+The maintainer explicitly selected direct development on `main` for both machines.
+Integrate the foundation branch, then remove it. Preserve existing tags/history
+and publish one work chunk at a time. Root cleanup moves old specifications,
+reference code and personal debug scripts into the archive and removes redundant
+root pointer files. The old local build trees move into a backup on drive D.
 
 ## Consequences
 

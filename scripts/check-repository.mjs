@@ -27,7 +27,7 @@ const walk = async dir => {
   return result;
 };
 const docs = await walk('docs');
-const pages = [...docs, 'README.md', 'CONTRIBUTING.md', 'DONATE.md', 'ARCHITECTURE.md', 'ARCHITECTURE_SUMMARY.md', 'IMPLEMENT.md', 'THIRD_PARTY_NOTICES.md', 'third_party/DEPS.md'];
+const pages = [...docs, 'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md', 'third_party/DEPS.md'];
 let links = 0;
 for (const p of pages) {
   const text = (await read(p)).replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '');
@@ -44,7 +44,10 @@ for (const p of pages) {
 
 const archive = JSON.parse(await read('docs/archive/migrations.json'));
 for (const item of archive.files) {
-  if (sha(await read(item.newPath)) !== item.sha256NormalizedLF) errors.push(`Archived text changed: ${item.newPath}`);
+  const actual = item.sha256Raw
+    ? crypto.createHash('sha256').update(await fs.readFile(path.join(root, item.newPath))).digest('hex')
+    : sha(await read(item.newPath));
+  if (actual !== (item.sha256Raw ?? item.sha256NormalizedLF)) errors.push(`Archived content changed: ${item.newPath}`);
 }
 const register = JSON.parse(await read('third_party/dependencies.json'));
 for (const dependency of register.dependencies) {

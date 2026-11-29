@@ -22,7 +22,7 @@
   <a href="docs/project/status.md">Project status</a> ·
   <a href="docs/project/roadmap.md">Roadmap</a> ·
   <a href="#contributing">Contributing</a> ·
-  <a href="DONATE.md">Donate</a>
+  <a href="docs/project/support.md">Donate</a>
 </p>
 
 ## Overview
@@ -118,6 +118,9 @@ criteria for each stage. Native Windows is planned; it is not a current runtime 
 | --- | --- |
 | [Documentation website](https://d-o-t-solutions.github.io/smoframework/) | Searchable developer guides and project reference |
 | [Status report](docs/project/status.md) | Audited baseline, component maturity and known gaps |
+| [History and milestones](docs/project/timeline.md) | Reconstructed commit/tag timeline and the incomplete WASM handoff |
+| [Changelog](CHANGELOG.md) | Published releases and unreleased work |
+| [Versioning policy](docs/project/versioning.md) | How tested commits become future releases |
 | [Developer setup](docs/development/setup.md) | Prerequisites and Windows/Linux workflows |
 | [API guide](docs/api/index.md) | Runtime/contract interfaces and experimental SDK surfaces |
 | [Repository layout](docs/development/repository-layout.md) | Where source, docs, tests and generated output belong |
@@ -130,8 +133,9 @@ Include your commit SHA, platform/toolchain, reproduction steps and relevant CI 
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), choose a task from the
-[roadmap](docs/project/roadmap.md), and open a focused pull request.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and choose a task from the
+[roadmap](docs/project/roadmap.md). The maintainer works directly on `main`;
+external contributors can open a focused pull request.
 Update affected docs with the implementation and record what was verified.
 
 For work across two machines, follow the [Git workflow](docs/development/workflow.md)
@@ -143,7 +147,7 @@ travel through Git; libraries, credentials and build caches stay local.
 If SMO is useful to you, support **Nguyen Duc Canh (@dotlinux26)** through
 [GitHub Sponsors](https://github.com/sponsors/dotlinux26),
 [Ko-fi](https://ko-fi.com/dotlinux26), or [Patreon](https://www.patreon.com/dotlinux26).
-See [DONATE.md](DONATE.md) for direct-support contact details and other ways to help.
+See the [support guide](docs/project/support.md) for direct-support contact details and other ways to help.
 
 ## License
 

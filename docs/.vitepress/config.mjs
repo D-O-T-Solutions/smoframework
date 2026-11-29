@@ -32,6 +32,8 @@ export default defineConfig({
       { text: 'Project', items: [
         { text: 'Status', link: '/project/status' },
         { text: 'Roadmap', link: '/project/roadmap' },
+        { text: 'History & milestones', link: '/project/timeline' },
+        { text: 'Versioning', link: '/project/versioning' },
         { text: 'Third-party & licenses', link: '/project/third-party' }
       ] },
       { text: 'Design', link: '/design/process' },
@@ -40,6 +42,7 @@ export default defineConfig({
     sidebar: [
       { text: 'START HERE', items: [
         { text: 'Project status', link: '/project/status' },
+        { text: 'CI findings', link: '/project/ci-status' },
         { text: 'Architecture', link: '/guide/architecture' },
         { text: 'Developer setup', link: '/development/setup' }
       ] },
@@ -51,8 +54,11 @@ export default defineConfig({
       ] },
       { text: 'PLAN & REVIEW', items: [
         { text: 'Delivery roadmap', link: '/project/roadmap' },
+        { text: 'History & milestones', link: '/project/timeline' },
+        { text: 'Versioning & releases', link: '/project/versioning' },
         { text: 'Third-party & licenses', link: '/project/third-party' },
         { text: 'RFC process', link: '/design/process' },
+        { text: 'Specification status', link: '/design/specification' },
         { text: 'RFC register', link: '/design/rfcs' },
         { text: 'Repository decision', link: '/decisions/0001-repository-organization' },
         { text: 'Historical archive', link: '/history/' },

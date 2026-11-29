@@ -64,6 +64,14 @@ documents are linked to GitHub source rather than rendered as current site guide
 
 ## Other retained history
 
-- [Historical specification](https://github.com/D-O-T-Solutions/smoframework/blob/main/SPEC.md)
+- [Historical specification](https://github.com/D-O-T-Solutions/smoframework/blob/main/docs/archive/specification/SPEC.md)
 - [RFC register](../design/rfcs.md)
-- [Legacy reference source](https://github.com/D-O-T-Solutions/smoframework/tree/main/reference)
+- [Legacy reference source](https://github.com/D-O-T-Solutions/smoframework/tree/main/docs/archive/reference)
+
+## Root cleanup additions
+
+The monolithic specification is under `docs/archive/specification/`; personal
+debug scripts are under `docs/archive/manual/`. Unused reference source is under
+`docs/archive/reference/`, outside the active CMake graph. These are retained for
+traceability and are not active setup instructions or tests. Original blobs/hashes
+are included in the migration inventory.

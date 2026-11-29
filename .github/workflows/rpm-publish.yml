@@ -4,14 +4,48 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore:
+      - 'docs/**'
+      - 'RFC/**'
+      - '**/*.md'
+      - 'NOTICE'
+      - 'AUTHORS'
+      - 'LICENSE'
+      - 'third_party/dependencies.json'
+      - 'third_party/licenses/**'
+      - 'scripts/check-repository.mjs'
+      - 'scripts/collect-docs-licenses.mjs'
+      - 'scripts/update-rfc-register.mjs'
+      - 'scripts/setup-docs.ps1'
+      - '.github/FUNDING.yml'
+      - '.github/pull_request_template.md'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'RFC/**'
+      - '**/*.md'
+      - 'NOTICE'
+      - 'AUTHORS'
+      - 'LICENSE'
+      - 'third_party/dependencies.json'
+      - 'third_party/licenses/**'
+      - 'scripts/check-repository.mjs'
+      - 'scripts/collect-docs-licenses.mjs'
+      - 'scripts/update-rfc-register.mjs'
+      - 'scripts/setup-docs.ps1'
+      - '.github/FUNDING.yml'
+      - '.github/pull_request_template.md'
   workflow_dispatch:
     inputs:
       version:
         description: 'Version tag (e.g., 0.0.5)'
         required: true
         type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   RPM_VERSION: 0.0.5

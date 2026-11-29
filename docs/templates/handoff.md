@@ -1,7 +1,7 @@
 # Development handoff
 
 - Goal:
-- Branch:
+- Branch: main
 - Commit SHA:
 - Machine / OS / toolchain:
 - Changed areas:

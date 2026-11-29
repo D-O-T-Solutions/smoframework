@@ -21,6 +21,7 @@ interfaces, licenses and the next task without reading discussion history.
 
 **First executable work item.** Use the existing CI/CD, starting from the failures
 linked in [status](./status.md). Do not create a new “all tests pass” claim from old logs.
+The [CI findings](./ci-status.md) include concrete source/build paths for the first repairs.
 
 1. Reproduce and classify CI failures for a pinned commit; separate build, lint,
    environment, and runtime-test failures.
@@ -28,7 +29,7 @@ linked in [status](./status.md). Do not create a new “all tests pass” claim 
    version. Make `WITH_PQC=OFF` avoid fetching/linking PQC libraries.
 3. Establish supported compiler versions and prerequisites, then recover configure,
    build and CTest for PQC ON/OFF. Preserve negative/security tests.
-4. Make the CI summary fail when a required job fails; document required checks.
+4. Verify the repaired CI summary propagates required-job failures; document required checks.
 5. Reconcile CMake, release notes, and tags only after a validated baseline exists.
 
 Exit evidence: CI run URL + SHA, Linux toolchain versions, PQC matrix, actual test
@@ -91,7 +92,8 @@ and provenance evidence.
 
 ## Work on two machines
 
-Use Git branches and pull requests as the shared boundary. The Linux machine can
+The maintainer develops directly on `main`, committing and pushing one completed
+work chunk at a time before switching machines. The Linux machine can
 investigate CI/runtime behavior; the Windows machine can edit all source, docs and
 port seams. Keep separate build/cache directories for each OS and compiler.
 Use `D:\LIB` for new downloads on this workstation. See [workflow](../development/workflow.md).

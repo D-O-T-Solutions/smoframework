@@ -1,0 +1,1120 @@
+{
+  "baseline": "ac67a0bcb782e149e130c3b26dcec5165fd233ae",
+  "method": "Git commit timestamps/subjects and peeled tag targets. Subjects are historical author claims, not fresh test results.",
+  "commitCount": 220,
+  "commitsAfterLastPublishedTag": 94,
+  "tags": [
+    {
+      "name": "v0.0.1-rc",
+      "commit": "edce51bc37e8dbc34da0552d44d92f23e505a292",
+      "committedAt": "2026-07-20T11:04:21+07:00"
+    },
+    {
+      "name": "v0.0.2",
+      "commit": "928aea4157aa2342ec13abff422bd1493774ccf4",
+      "committedAt": "2026-07-29T16:34:33+07:00"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "84188b0026c13988188664d86c21817738cc3342",
+      "committedAt": "2026-07-15T09:33:50+07:00",
+      "subject": "Initial architecture specification"
+    },
+    {
+      "sha": "2818ae09ddedb1741f9d97fa700374e2250b51af",
+      "committedAt": "2026-07-15T10:35:52+07:00",
+      "subject": "Add Mesh Identity, Enrollment Protocol, and full SPEC rewrite"
+    },
+    {
+      "sha": "c020034abaae741919903e6908fb6be0a3b489a0",
+      "committedAt": "2026-07-15T10:36:50+07:00",
+      "subject": "Add RFC 0006 (Identity & Certificate), RFC 0007 (Enrollment), update ARCHITECTURE.md layers"
+    },
+    {
+      "sha": "6b38732c27c6de2be1c86ab5bc7eed23e8ad3424",
+      "committedAt": "2026-07-15T10:46:50+07:00",
+      "subject": "Add section 15: Architectural gap analysis — 15 missing pillars"
+    },
+    {
+      "sha": "2dc974b938a44ed9556611c3e0fba90643b395cf",
+      "committedAt": "2026-07-15T10:53:19+07:00",
+      "subject": "Update SPEC.md with all 15 architectural pillars from gap analysis"
+    },
+    {
+      "sha": "05d41d4e3c1793842b8723b058b23c9505162fe4",
+      "committedAt": "2026-07-15T10:56:04+07:00",
+      "subject": "Refine Governance: 5-level tiered model, fail-closed conflict resolution, pragmatic M-of-N"
+    },
+    {
+      "sha": "535e5c0264e6223b5db3833d82814aac4effee0e",
+      "committedAt": "2026-07-15T22:08:31+07:00",
+      "subject": "Sprint 2.5: Contract architecture + Crypto suite freeze"
+    },
+    {
+      "sha": "488d5904ace0b85b93f8023d7e32561be020451c",
+      "committedAt": "2026-07-15T22:11:29+07:00",
+      "subject": "Update README: Sprint 2.5 status, 3 crypto suites, build flags"
+    },
+    {
+      "sha": "0f74fd5790d2feca729c0fb5f9cc8b8534bc7203",
+      "committedAt": "2026-07-15T22:12:21+07:00",
+      "subject": "chore: professional README with badges, tables, project map, and SVG logo"
+    },
+    {
+      "sha": "0a8a80eb4bbdc9102b299d33fb1bdd9732c1e199",
+      "committedAt": "2026-07-15T22:41:03+07:00",
+      "subject": "chore: minimal geometric totem-pole logo + clean README"
+    },
+    {
+      "sha": "bb4d055144a55aa4556685a9be679842ac55cfb0",
+      "committedAt": "2026-07-15T23:22:26+07:00",
+      "subject": "update SVG logo — anchor & ring totem"
+    },
+    {
+      "sha": "91286e4df2ce43e283ad69683df4b4e8b8a8ca9b",
+      "committedAt": "2026-07-15T23:26:18+07:00",
+      "subject": "update SVG: adjust anchor proportions (ring y28, shank V108, stock H52)"
+    },
+    {
+      "sha": "f06a98dca18acb2ce5dddc23de91f25c8a6e0386",
+      "committedAt": "2026-07-15T23:26:59+07:00",
+      "subject": "increase logo to 512x512"
+    },
+    {
+      "sha": "281e354dac38211920448557156915cb6edfe82e",
+      "committedAt": "2026-07-15T23:29:01+07:00",
+      "subject": "fix: tight viewBox for SVG + larger img width in README"
+    },
+    {
+      "sha": "33b2af1fb78f4a9231b3e3cccadbba572a337f87",
+      "committedAt": "2026-07-16T00:19:44+07:00",
+      "subject": "chore: update repo URL dotlinux26 → D-O-T-Solutions"
+    },
+    {
+      "sha": "fa7550a82b4f5ca086746532c9be11352eb17c23",
+      "committedAt": "2026-07-16T00:30:15+07:00",
+      "subject": "Sprint 3 plan: Contract Runtime Layer"
+    },
+    {
+      "sha": "e98c7c10c76c2f29022d98b85f394bd4b5409871",
+      "committedAt": "2026-07-16T00:45:21+07:00",
+      "subject": "Sprint 3: Contract Runtime Layer implementation"
+    },
+    {
+      "sha": "ad0c9513e5464aa534db264e6f70a02044e92cc7",
+      "committedAt": "2026-07-16T00:55:07+07:00",
+      "subject": "docs: define Unicast (1-to-1) vs Meshcast (1-to-all) dispatch scopes"
+    },
+    {
+      "sha": "86f0c0d6d65313976cdc46ea3e5f61bd28cb2f28",
+      "committedAt": "2026-07-16T01:07:48+07:00",
+      "subject": "Sprint 3 finalization: Address Book, User workflows, contract lookup by name"
+    },
+    {
+      "sha": "16c408bfa159355a7c5f3d9e43b211e422e145eb",
+      "committedAt": "2026-07-16T01:18:42+07:00",
+      "subject": "Selection Engine + NodeInfo model: name-based targeting, display_name, tags"
+    },
+    {
+      "sha": "b9cd5b8450991e1b2da2ef2a9bcabf18ed3cb80e",
+      "committedAt": "2026-07-16T01:52:46+07:00",
+      "subject": "NodeIdentity three-layer model: NodeID + display_name + aliases"
+    },
+    {
+      "sha": "235c43f8e9824e628555e42466cd6d1014323b5c",
+      "committedAt": "2026-07-16T02:31:17+07:00",
+      "subject": "Sprint 3.5: Docker demo environment + integration test + daemon wiring"
+    },
+    {
+      "sha": "d6af9a287c3e2fae8d2bc6f16a362c2a0d665a97",
+      "committedAt": "2026-07-16T02:35:43+07:00",
+      "subject": "Fix Makefile not tracked (was in .gitignore)"
+    },
+    {
+      "sha": "6bfe47b980c9ee8d8dcdb3d07c09fb571c18e85a",
+      "committedAt": "2026-07-16T02:35:55+07:00",
+      "subject": "Remove Makefile from .gitignore to track custom Makefile"
+    },
+    {
+      "sha": "5be527a386e7ce22e8b10fbf3e2412fd88cbf165",
+      "committedAt": "2026-07-16T02:36:31+07:00",
+      "subject": "Fix permissions: demo scripts executable"
+    },
+    {
+      "sha": "31393a7bf60040f224a9167710483cd8f8fd2cd5",
+      "committedAt": "2026-07-16T02:37:30+07:00",
+      "subject": "Fix docker-compose compatibility (support both v1 and v2)"
+    },
+    {
+      "sha": "b5438f33701e071fc338591a01b9c3f4c4bc08c7",
+      "committedAt": "2026-07-16T02:40:35+07:00",
+      "subject": "Fix compose detection: use which + docker --help check"
+    },
+    {
+      "sha": "ac79c6ff71da6d7be9b862a1e8204b597b6a97be",
+      "committedAt": "2026-07-16T02:57:00+07:00",
+      "subject": "fix(blake3): only build SSE/AVX on x86_64, NEON on ARM64"
+    },
+    {
+      "sha": "b75b0c9f267fd33af1ee2d9e45b4ae55e2bc6151",
+      "committedAt": "2026-07-16T03:13:43+07:00",
+      "subject": "fix(demo): change node-a host port to 27777, remove obsolete version"
+    },
+    {
+      "sha": "5884fccdb37117b58def7a035ab1467e657b2b84",
+      "committedAt": "2026-07-16T03:15:27+07:00",
+      "subject": "fix(demo): add smo -> smo-cli symlink in Docker image"
+    },
+    {
+      "sha": "b3d34819cee9e5986bbad702cf824b73dc9f1477",
+      "committedAt": "2026-07-16T03:31:13+07:00",
+      "subject": "fix(smo-node): remove spurious connect() call before listen()"
+    },
+    {
+      "sha": "f7ccac5810a803e3bfa37ef7809e4f0a51b902a2",
+      "committedAt": "2026-07-16T04:23:05+07:00",
+      "subject": "fix(sprint-3.1): implement smo-admin sign, fix CLI dry-run, update E2E tests"
+    },
+    {
+      "sha": "e010b3c24cee9ec4bf94b314a4a94e37b27b4904",
+      "committedAt": "2026-07-16T04:24:01+07:00",
+      "subject": "feat(sprint-3.1): add core/network/ skeleton, update PLAN.md"
+    },
+    {
+      "sha": "9ed226f46ddbe0d1adec21589d4adf2cbb3535d9",
+      "committedAt": "2026-07-16T05:07:06+07:00",
+      "subject": "fix(discover): read name from node.json, fix expression/nearest tests"
+    },
+    {
+      "sha": "cc1e9b37347266a751811a6e58eea6080bef16ad",
+      "committedAt": "2026-07-16T05:49:33+07:00",
+      "subject": "feat(sprint-4.1): PeerStore (SQLite) for persistent peer records"
+    },
+    {
+      "sha": "86d90470cd6f2e52981ed3d1c0e2e36f46d05a6e",
+      "committedAt": "2026-07-16T05:56:35+07:00",
+      "subject": "feat(sprint-4.2): Bootstrap integration - real seed connect, DiscoveryEngine in daemon"
+    },
+    {
+      "sha": "c9ccead4c32885d8d0a41af49781808a0d6590af",
+      "committedAt": "2026-07-16T05:58:33+07:00",
+      "subject": "feat(sprint-4.3): UDP transport + HeartbeatService skeleton"
+    },
+    {
+      "sha": "46374ebc10651bca367406d900fc9e8823ddda76",
+      "committedAt": "2026-07-16T05:59:43+07:00",
+      "subject": "feat(sprint-4.3): UDP transport + HeartbeatService"
+    },
+    {
+      "sha": "c8f636b29379d996f4f89d348eb2deb6d75070b9",
+      "committedAt": "2026-07-16T06:00:24+07:00",
+      "subject": "feat(sprint-4.4): MembershipSync event bus for membership changes"
+    },
+    {
+      "sha": "3ff5513042f4b43458e638778ef55d4883ba0bba",
+      "committedAt": "2026-07-16T06:00:52+07:00",
+      "subject": "feat(sprint-4.4/4.5): MembershipSync + GossipEngine"
+    },
+    {
+      "sha": "c0f9fbabb65e94037fbbb049d464c42ccc8ec25a",
+      "committedAt": "2026-07-16T06:04:03+07:00",
+      "subject": "feat(sprint-4.6): CLI Selector integration for exec/select"
+    },
+    {
+      "sha": "e041c2d64b03910eb1655ef940f2e543b35a10dd",
+      "committedAt": "2026-07-16T06:10:49+07:00",
+      "subject": "docs: update SPEC/ARCHITECTURE/PLAN with Sprint 4 Network Layer, add RFC 0027"
+    },
+    {
+      "sha": "c1601f67279552cd5318da42392468a0335d6e63",
+      "committedAt": "2026-07-16T08:51:35+07:00",
+      "subject": "feat: Sprint 4A Network Layer - fix compile errors and wire Network Layer"
+    },
+    {
+      "sha": "bbb6a00f2916cc41105f96b8df8c9e83c009b1e4",
+      "committedAt": "2026-07-16T09:07:46+07:00",
+      "subject": "feat: Sprint 4A Network Layer - fix compile errors and wire Network Layer"
+    },
+    {
+      "sha": "afda82dd5c1f08b7b2ba76a35c2a961c90f54537",
+      "committedAt": "2026-07-16T22:47:49+07:00",
+      "subject": "feat: Sprint 5 Runtime Core + Sprint 6 Policy/CLI - full build green"
+    },
+    {
+      "sha": "d1f5a982134a16eef5730ce4cfd6cc64ad6f30ac",
+      "committedAt": "2026-07-16T22:50:52+07:00",
+      "subject": "fix: update Docker demo scripts to match new CLI"
+    },
+    {
+      "sha": "15df01de759dabdc1a61c4c7e6b7fd7457eb77d0",
+      "committedAt": "2026-07-17T01:37:28+07:00",
+      "subject": "feat: Sprint 5B Enrollment + Clipboard + CipherSuite refactor"
+    },
+    {
+      "sha": "0dd739e6d9d5d43a72c0a10b62c053562d0ae092",
+      "committedAt": "2026-07-17T01:42:49+07:00",
+      "subject": "docs: Sprint 5C Bootstrap/Publish plan + SPEC + RFC updates"
+    },
+    {
+      "sha": "34abee50a5a8fd48d5b7dee8e1b301c373b341e4",
+      "committedAt": "2026-07-17T04:11:02+07:00",
+      "subject": "feat: Sprint 5C Bootstrap/Publish + Enrollment flow"
+    },
+    {
+      "sha": "92dbcdace8c5a20bb9f55946e7e8c67a9d6e1ea3",
+      "committedAt": "2026-07-17T05:10:23+07:00",
+      "subject": "docker: update entrypoint.sh for mesh publish + auto-enrollment flow"
+    },
+    {
+      "sha": "ddf058be7d421427ff29c800a5f7a63fa88ff62d",
+      "committedAt": "2026-07-17T05:18:07+07:00",
+      "subject": "docker: test-e2e use service name for bootstrap endpoint"
+    },
+    {
+      "sha": "7cfe4c27b3cd6a1653179cdef3bdc95d0af9b807",
+      "committedAt": "2026-07-17T05:45:38+07:00",
+      "subject": "docker: fix entrypoint.sh mesh path lookup, identity validation, enrollment flow"
+    },
+    {
+      "sha": "d72e633825f7ce5fa0881d73e343485bc2031955",
+      "committedAt": "2026-07-17T06:09:33+07:00",
+      "subject": "test: use actual mesh dir in container test"
+    },
+    {
+      "sha": "54e65796a94e82f764d2a8e16ad6db0a21338b0d",
+      "committedAt": "2026-07-17T06:55:50+07:00",
+      "subject": "test: fix test-e2e.sh to use correct mesh dir and data dir"
+    },
+    {
+      "sha": "c02cb179f07faab1f3f31ebab57f6d2329d305d3",
+      "committedAt": "2026-07-17T07:02:25+07:00",
+      "subject": "test: fix test-e2e.sh mesh dir, grep patterns, daemon listening check"
+    },
+    {
+      "sha": "4b08b092df078871b05df9c94377528df3ac61e4",
+      "committedAt": "2026-07-17T07:58:58+07:00",
+      "subject": "fix: extract port from --listen address in mesh publish"
+    },
+    {
+      "sha": "aed14ca2913756ede1740721635b8c4722336116",
+      "committedAt": "2026-07-17T11:13:10+07:00",
+      "subject": "fix: build warnings, namespace/indent bugs, create-mesh output, cli_context fields, --join stub"
+    },
+    {
+      "sha": "4ad54723e1fc0b5b52891cd65e7128c99a543a27",
+      "committedAt": "2026-07-17T11:29:19+07:00",
+      "subject": "feat: /enroll HTTP endpoint + auto-enrollment pipeline"
+    },
+    {
+      "sha": "caa067e8271eb0a3d1f68762255315b5680a6136",
+      "committedAt": "2026-07-17T11:31:03+07:00",
+      "subject": "fix: test-e2e.sh syntax (extra fi), daemon listening check use nc instead of netstat"
+    },
+    {
+      "sha": "a03c821b19b40864f899cbffc57acc324795fb54",
+      "committedAt": "2026-07-17T11:34:42+07:00",
+      "subject": "fix: smo-node --join không yêu cầu --data bắt buộc, dùng default /var/lib/smo"
+    },
+    {
+      "sha": "f335ccf9c33adeb835e17ed78e6014f9b2b11c43",
+      "committedAt": "2026-07-17T12:12:55+07:00",
+      "subject": "refactor: 3-layer mesh resolution (--mesh-dir > --mesh name > context)"
+    },
+    {
+      "sha": "caaabb44868aa026332eb745c3520ab5e51575f6",
+      "committedAt": "2026-07-17T13:34:23+07:00",
+      "subject": "docs: Sprint 5 plan — Distributed Operating Platform (8 phases)"
+    },
+    {
+      "sha": "984a5be7010de837e0004c1f5cd442f006c41f7f",
+      "committedAt": "2026-07-18T13:49:43+07:00",
+      "subject": "feat: Sprint 36C+D — Runtime kernel, contract ABI freeze, 6 native contracts"
+    },
+    {
+      "sha": "8a34735e7f6dc3b0f1163115b7d672b2b2e877b4",
+      "committedAt": "2026-07-18T13:56:35+07:00",
+      "subject": "docs: DISCUSSION 0037 — Wiring Bridge: nối Transport + RuntimeKernel + Contracts"
+    },
+    {
+      "sha": "719ba374ac92f301145e04254307dc788812fe55",
+      "committedAt": "2026-07-18T15:01:26+07:00",
+      "subject": "Sprint 37: RFC 0041-0044, SPEC.md cleanup, discussion 0037 expansion"
+    },
+    {
+      "sha": "1ecd8332e192015c01aebcd3be51219d37a6201e",
+      "committedAt": "2026-07-18T15:18:14+07:00",
+      "subject": "Sprint 37 E2E: RuntimeBridge + EchoContract + ActionExecutor"
+    },
+    {
+      "sha": "afb13ec7057e5d933ba8c02e1a30c551750855dd",
+      "committedAt": "2026-07-18T17:18:19+07:00",
+      "subject": "Sprint 37: wire all 6 contracts + AuthorizationManager + CRL + TrustManager into RuntimeBridge"
+    },
+    {
+      "sha": "d3356967b557c311c9835b1e6d56d20b4aad9fc1",
+      "committedAt": "2026-07-18T17:59:49+07:00",
+      "subject": "Sprint 37: rewrite MASTER doc with corrected architecture"
+    },
+    {
+      "sha": "0f78f40c58b2b2b99b0dc01bf6bb28225b7f72c4",
+      "committedAt": "2026-07-18T18:05:01+07:00",
+      "subject": "Sprint 37: hoàn thiện MASTER doc với kiến trúc cuối"
+    },
+    {
+      "sha": "5f8109760f216e174dace306b60e64d181516912",
+      "committedAt": "2026-07-18T18:16:36+07:00",
+      "subject": "P0: Fix bootstrap framing — add raw handler fallback to PacketDispatcher"
+    },
+    {
+      "sha": "7536518c9bb6d202815b9e7806bdaeb86f7f06c4",
+      "committedAt": "2026-07-18T21:59:56+07:00",
+      "subject": "P1-P3: Refactor auth pipeline + NodeLifecycleFSM + PolicyEngine"
+    },
+    {
+      "sha": "44adc7a84e528a8c2098b032e0fedf0229881e8b",
+      "committedAt": "2026-07-19T04:50:56+07:00",
+      "subject": "P4: Recovery→Governance→CRL flow via EventBus"
+    },
+    {
+      "sha": "6f34f6d1cd847cab816876408e3529f1347fdaad",
+      "committedAt": "2026-07-19T05:37:33+07:00",
+      "subject": "P4: Recovery→Governance→CRL flow via EventBus complete"
+    },
+    {
+      "sha": "557f21012404d66adcde31200ae1f31d2ce3ff07",
+      "committedAt": "2026-07-19T06:24:23+07:00",
+      "subject": "P5: RuntimeKernel pure — removed execute_direct, full pipeline"
+    },
+    {
+      "sha": "6bd56a78ffcdd0108070fd252a55ef50daa605e0",
+      "committedAt": "2026-07-19T07:40:10+07:00",
+      "subject": "P6: EventBus + ServiceRegistry + Telemetry complete"
+    },
+    {
+      "sha": "6bb20f84359d90e10f1797172d39bacec6f259bb",
+      "committedAt": "2026-07-19T12:11:42+07:00",
+      "subject": "Phase 2: TCP/CBOR JOIN_REQUEST thay thế HTTP POST /enroll"
+    },
+    {
+      "sha": "b61f87250461f578a448e0e2c8d86e3e26ba9c4f",
+      "committedAt": "2026-07-19T12:25:32+07:00",
+      "subject": "Phase 2: Join state machine + CERT_VERIFY + persist/resume"
+    },
+    {
+      "sha": "1fdea14e23faaeb1d63c47d00613083414aea6b3",
+      "committedAt": "2026-07-19T18:33:46+07:00",
+      "subject": "Phase 4–5: Service decomposition + PQ-secure join handshake"
+    },
+    {
+      "sha": "fe8b62c98a4b83125ba57a71fb3a76d080930d9b",
+      "committedAt": "2026-07-19T18:43:44+07:00",
+      "subject": "Phase 5 complete: CERT_VERIFY chain verification + manifest signature validation"
+    },
+    {
+      "sha": "e8e5a423e89fc52a998c8dc807146ddfce384e32",
+      "committedAt": "2026-07-19T18:56:12+07:00",
+      "subject": "Phase 6 complete: mesh catalog CLI (list/use/join integration)"
+    },
+    {
+      "sha": "7a70cf55566af2d498c23704a660ad2df837bbcb",
+      "committedAt": "2026-07-20T05:32:15+07:00",
+      "subject": "Phase 6: smo mesh create writes minimal mesh.json"
+    },
+    {
+      "sha": "261c9bb3f490839973f99f1832a6be25ec35b11d",
+      "committedAt": "2026-07-20T05:51:10+07:00",
+      "subject": "Phase 7: Mesh catalog sync via gossip (GossipEngine + MembershipSync)"
+    },
+    {
+      "sha": "cbc78752e63277f71988cc5f6f9538065009f771",
+      "committedAt": "2026-07-20T05:55:56+07:00",
+      "subject": "Update DISCUSSION_0039: Phase 7 done, add remaining gaps (Phase 8)"
+    },
+    {
+      "sha": "2e10156d3af2f2d99049c53144acf7076af14bef",
+      "committedAt": "2026-07-20T05:58:55+07:00",
+      "subject": "Update Phase 8: document DiscoveryEngine UDP vs TCP bug"
+    },
+    {
+      "sha": "d1b624f3c3fdc13b81b5760029e60e2936d6e3fe",
+      "committedAt": "2026-07-20T06:05:59+07:00",
+      "subject": "Fix DiscoveryEngine to use UDP transport (§5.20)"
+    },
+    {
+      "sha": "38693f6306814526b3d5db4e2189d5f71edf88c1",
+      "committedAt": "2026-07-20T07:06:47+07:00",
+      "subject": "Phase 8a: SyncService delta handlers (CRL/manifest/policy/routing/contracts)"
+    },
+    {
+      "sha": "495a766c716a687778dd1d256d947e3d7ce03aad",
+      "committedAt": "2026-07-20T07:22:40+07:00",
+      "subject": "Phase 8b–8c: GOSSIP_SYNC FSM fix + smo mesh create keygen"
+    },
+    {
+      "sha": "75f3976d569493febdb3a756fbf602b8532a950e",
+      "committedAt": "2026-07-20T07:45:34+07:00",
+      "subject": "DISCUSSION_0040: Release 0.0.1 plan — complete ecosystem doc"
+    },
+    {
+      "sha": "5619025c91c893202fcb49aef3a3c4002347c21b",
+      "committedAt": "2026-07-20T07:58:09+07:00",
+      "subject": "DISCUSSION_0040: complete architecture review + 6 protocol freeze fixes"
+    },
+    {
+      "sha": "75d802ca2b91e40a6311261201cef4ce48af5587",
+      "committedAt": "2026-07-20T08:26:21+07:00",
+      "subject": "Phase 8 final: protocol freeze fixes (6 items from architecture review)"
+    },
+    {
+      "sha": "edce51bc37e8dbc34da0552d44d92f23e505a292",
+      "committedAt": "2026-07-20T11:04:21+07:00",
+      "subject": "DISCUSSION_0040: phase 8 final — PCT tests + E2E smoke + legacy stub fix"
+    },
+    {
+      "sha": "7b99f5a5b78cadda9a70f5e4c5e7111b7c5d979b",
+      "committedAt": "2026-07-20T11:26:24+07:00",
+      "subject": "v0.0.2 roadmap + professional README"
+    },
+    {
+      "sha": "890f739a363e898ddafca92ddaed7e76a6cce3d9",
+      "committedAt": "2026-07-20T11:59:09+07:00",
+      "subject": "Update DISCUSSION_0041 with code review feedback"
+    },
+    {
+      "sha": "3399981a5cdb47ded5610720444d18c8164fb7c0",
+      "committedAt": "2026-07-20T12:04:11+07:00",
+      "subject": "DISCUSSION_0041: Apply 7-point code review feedback"
+    },
+    {
+      "sha": "7a9da0e934d67cfc4086c73f09848d24a6b07018",
+      "committedAt": "2026-07-20T12:12:58+07:00",
+      "subject": "DISCUSSION_0041: Apply 6-point final review"
+    },
+    {
+      "sha": "16a469916d2f425a4270a93bfc02d83d37a61737",
+      "committedAt": "2026-07-20T12:24:29+07:00",
+      "subject": "DISCUSSION_0042: v0.0.3 Internet Mesh & NAT Traversal roadmap"
+    },
+    {
+      "sha": "b19bd83cfbdb8ef102628d61eadca724492cdbd7",
+      "committedAt": "2026-07-21T16:39:58+07:00",
+      "subject": "Update README.md"
+    },
+    {
+      "sha": "680c68d9216964212d257bd4b5ca62138e2bbaba",
+      "committedAt": "2026-07-21T16:40:25+07:00",
+      "subject": "Update LICENSE"
+    },
+    {
+      "sha": "ecfe6748471dc3c59a3788c2af175903e42d497c",
+      "committedAt": "2026-07-21T16:46:52+07:00",
+      "subject": "Update NOTICE"
+    },
+    {
+      "sha": "58e9f5a78ba20411f30cdc49bb78e678d3de7e8b",
+      "committedAt": "2026-07-28T15:05:01+07:00",
+      "subject": "Add ASCII logo for SMO Framework"
+    },
+    {
+      "sha": "5944817b3c936e325c6e3ad01a24648834cb1186",
+      "committedAt": "2026-07-28T15:08:56+07:00",
+      "subject": "DISCUSSION_0043: v0.0.2 dependency-based execution plan"
+    },
+    {
+      "sha": "f5dc369c47c583c2bc95cabf298cbe154de5bc26",
+      "committedAt": "2026-07-28T16:33:36+07:00",
+      "subject": "P5: Policy Store integration"
+    },
+    {
+      "sha": "374addde4b8a26762ff1aa8eb6e0cf27be17abbd",
+      "committedAt": "2026-07-28T16:44:01+07:00",
+      "subject": "P6: Nonce dedup & JOIN_REQUEST anti-replay"
+    },
+    {
+      "sha": "fe382034d42d6cccddee8b294117736993348672",
+      "committedAt": "2026-07-28T16:53:28+07:00",
+      "subject": "P2: Gossip readiness FSM fix + DEGRADED state"
+    },
+    {
+      "sha": "be2feaaee8e43101991b1b0689c98718f946c477",
+      "committedAt": "2026-07-28T17:12:55+07:00",
+      "subject": "P10: Metrics & Observability — structured logging + telemetry"
+    },
+    {
+      "sha": "e5d3bdc852dd8b826ca0dde70be850309c2064af",
+      "committedAt": "2026-07-28T21:20:53+07:00",
+      "subject": "P1: AntiEntropy Service — Merkle trees + version vectors"
+    },
+    {
+      "sha": "cb5583948694a1edfb7a7d4574c01cb64fe9cc94",
+      "committedAt": "2026-07-28T21:24:27+07:00",
+      "subject": "P11: Fault Injection / Chaos — test AntiEntropy resilience"
+    },
+    {
+      "sha": "1cc2a861de941da1488f86778a4557fb5498eab1",
+      "committedAt": "2026-07-29T02:47:45+07:00",
+      "subject": "v0.0.2: Production readiness release"
+    },
+    {
+      "sha": "ee0f9303656d803d6ab15561ea0ec45cd524b651",
+      "committedAt": "2026-07-29T03:15:00+07:00",
+      "subject": "ci: fix runner compilers for ubuntu-22.04 (gcc-11, clang-14)"
+    },
+    {
+      "sha": "2a4428b711ef3b925da50e2f10d180451ece64f3",
+      "committedAt": "2026-07-29T03:27:26+07:00",
+      "subject": "fix: clang-14 missing <memory>, coverage test stub, g++-12->g++-11"
+    },
+    {
+      "sha": "a4a9881ac9fe232a7a369d618e53b060a64e502b",
+      "committedAt": "2026-07-29T03:52:00+07:00",
+      "subject": "style: apply clang-format-14 to all source files"
+    },
+    {
+      "sha": "224f37a297be5d4559ced4c767f34c8c9f323017",
+      "committedAt": "2026-07-29T04:00:24+07:00",
+      "subject": "fix: install libgtest-dev in coverage job"
+    },
+    {
+      "sha": "cde0db8df4a7756131e8fa4cc7994e824b5e702d",
+      "committedAt": "2026-07-29T04:08:03+07:00",
+      "subject": "fix: find_package GTest + proper GTest:: targets for test_runtime"
+    },
+    {
+      "sha": "28469071a22c7efa2037a890f414d831e3cfd2f5",
+      "committedAt": "2026-07-29T04:16:13+07:00",
+      "subject": "fix: guard smo_suite3_purepqc link with WITH_PQC for smo-cli/smo-node/smo-admin"
+    },
+    {
+      "sha": "37aa5715ba2ebfa3eb6f1642305661fd4f9106b6",
+      "committedAt": "2026-07-29T04:33:06+07:00",
+      "subject": "style: apply clang-format-14 across all source files"
+    },
+    {
+      "sha": "183dd2f484f61ca14ddabc5186eb8817fdbd4a6a",
+      "committedAt": "2026-07-29T04:43:16+07:00",
+      "subject": "fix: guard register_suite3_purepqc call with SMO_WITH_PQC"
+    },
+    {
+      "sha": "7a9a8e988cf7c1cd69682ac02c1bb0bf7089bb73",
+      "committedAt": "2026-07-29T05:13:53+07:00",
+      "subject": "fix: disable overly aggressive clang-tidy checks (trailing-return-type, nodiscard, identifier-length, padding)"
+    },
+    {
+      "sha": "b9659815940d7f3736663e40acfa1442525650d6",
+      "committedAt": "2026-07-29T05:41:46+07:00",
+      "subject": "fix: remove --warnings-as-errors='*' from clang-tidy, rely on .clang-tidy selective list"
+    },
+    {
+      "sha": "1cfb43f0c05fe950353bdd470a7da4217f1c42c2",
+      "committedAt": "2026-07-29T12:09:33+07:00",
+      "subject": "ci: exclude reference/ from clang-tidy scan"
+    },
+    {
+      "sha": "bd8cf784520a0669dc6499d5febb374a50474cc2",
+      "committedAt": "2026-07-29T13:27:30+07:00",
+      "subject": "fix: resolve clang-tidy compilation errors and warnings across core modules"
+    },
+    {
+      "sha": "e1f5675b08b1df9fd43d337f65d85a0f9c2695aa",
+      "committedAt": "2026-07-29T13:29:45+07:00",
+      "subject": "style: apply clang-format to modified files"
+    },
+    {
+      "sha": "56fb974e6b0b143dccee1878d4f3adc2064181df",
+      "committedAt": "2026-07-29T15:41:49+07:00",
+      "subject": "fix: resolve clang-tidy errors, integrate orphaned dirs, extract CLIApplication"
+    },
+    {
+      "sha": "b157bfb9e3d4b8e782c44c1902a4b211aff6db7d",
+      "committedAt": "2026-07-29T15:47:48+07:00",
+      "subject": "style: apply clang-format across the codebase"
+    },
+    {
+      "sha": "c76db299d32c689526d3932eb2321303e2d8b2bc",
+      "committedAt": "2026-07-29T16:31:08+07:00",
+      "subject": "fix: resolve 7 clang-diagnostic-error caught by CI"
+    },
+    {
+      "sha": "3ea9c8a3325470c8b1f2e6e7f3663eb72b83ebe3",
+      "committedAt": "2026-07-29T16:31:41+07:00",
+      "subject": "docs: clarify chrono false positive is toolchain issue, not code bug"
+    },
+    {
+      "sha": "928aea4157aa2342ec13abff422bd1493774ccf4",
+      "committedAt": "2026-07-29T16:34:33+07:00",
+      "subject": "style: clang-format audit_store, scheduler, history"
+    },
+    {
+      "sha": "dca9c56054d6d41fd38f1c934f9b3faca8d7c2c3",
+      "committedAt": "2026-07-29T22:12:29+07:00",
+      "subject": "docs: DISCUSSION_0045 — v0.0.3 3-node mesh scenario (1 cloud + 2 local via VPN)"
+    },
+    {
+      "sha": "0dc1f02180231ed28ebd8e1264f985938c50fd9d",
+      "committedAt": "2026-08-11T22:48:49+07:00",
+      "subject": "feat: v0.0.3 deployment kit — OpenVPN scripts, systemd unit, chaos tests, deployment guide"
+    },
+    {
+      "sha": "b9f126d919c37ce984349e53c06bf6854d148028",
+      "committedAt": "2026-08-11T22:51:08+07:00",
+      "subject": "fix: correct repo URL in deploy scripts to D-O-T-Solutions/smoframework"
+    },
+    {
+      "sha": "075f9936d3843033894b9910e71eedb9f40c9734",
+      "committedAt": "2026-08-12T12:34:12+07:00",
+      "subject": "fix: member daemon PQ-secured seed bootstrap; WelcomeMsg returns seed record"
+    },
+    {
+      "sha": "3f4474010357248ad8c0c57e6889a2a86ba95b10",
+      "committedAt": "2026-08-12T21:51:55+07:00",
+      "subject": "fix: complete v0.0.3 verification — 3-node mesh, gap report, docs"
+    },
+    {
+      "sha": "4e7e95d9d3d897a2ed4983d10fbb7ae6696b8722",
+      "committedAt": "2026-08-13T01:29:28+07:00",
+      "subject": "feat: implement file/process contract CLI handlers with network dispatch"
+    },
+    {
+      "sha": "655b12ef8a89c8464a6133911e58d39502691ce6",
+      "committedAt": "2026-08-13T08:37:11+07:00",
+      "subject": "feat: v0.0.4 — network exec/transfer/policy/discover/export/governance persistence"
+    },
+    {
+      "sha": "4aa07414093904a36ae5e6d579b1ddcd8ed86be4",
+      "committedAt": "2026-08-13T09:28:31+07:00",
+      "subject": "feat: v0.0.5 — deploy/undeploy/status/trace/sync over network (all stubs resolved)"
+    },
+    {
+      "sha": "1781658182e5b521ca76fbec874dfcdab219b845",
+      "committedAt": "2026-08-13T09:49:47+07:00",
+      "subject": "style: clang-format constructor initializer list in DeploymentContract"
+    },
+    {
+      "sha": "2da6dba7bec5b0b1f99304453cba44413d71205b",
+      "committedAt": "2026-08-13T10:01:49+07:00",
+      "subject": "style: clang-format whole repo (fix CI lint Werror)"
+    },
+    {
+      "sha": "30750b2342b998401a7a68de5b445d3edced9872",
+      "committedAt": "2026-08-13T11:15:49+07:00",
+      "subject": "feat: v0.0.6 — wire trust engine/witness into runtime, add RFC 0014 session recovery"
+    },
+    {
+      "sha": "593c27c261e16150ed4db39c983a3e99acf9cabf",
+      "committedAt": "2026-08-15T01:46:27+07:00",
+      "subject": "feat: v0.0.7 — P0-EX recovery domain (Argon2id + AES-256-GCM via OpenSSL EVP), RFC/SPEC sync"
+    },
+    {
+      "sha": "fa86122221af9a36aab1bdb2c91f23d9f3d9d0a6",
+      "committedAt": "2026-09-17T10:33:30+07:00",
+      "subject": "feat: G3 packet auth P1+P2 — canonical SessionId, session security state, SessionCryptoContext + frame-only path"
+    },
+    {
+      "sha": "dd4da379cb498679fec7e7cb901b1f4ed89d0984",
+      "committedAt": "2026-09-17T10:37:42+07:00",
+      "subject": "chore: ignore .env (keep secrets out of the repo)"
+    },
+    {
+      "sha": "36ec424f341722f5cf5b965498b16b82438db72a",
+      "committedAt": "2026-09-17T11:03:50+07:00",
+      "subject": "feat: G3 packet auth P3 — canonical 39B Packet wire format + Opcode route mapping"
+    },
+    {
+      "sha": "d4fcb7a2e5f83971f12d760c3cfa03e2ac77445f",
+      "committedAt": "2026-09-17T11:04:16+07:00",
+      "subject": "docs: pin P4 constraint — packet_crypto uses canonical header only (no opcode_id dep)"
+    },
+    {
+      "sha": "b5501b404da97820850cc7cce38da7accfb86fc1",
+      "committedAt": "2026-09-17T11:16:06+07:00",
+      "subject": "docs: correct P4 key interface — opaque PacketTxKey/PacketRxKey (not BytesView)"
+    },
+    {
+      "sha": "fa24c7bda2a689f43150fec1239a54b8955df1f9",
+      "committedAt": "2026-09-17T11:27:20+07:00",
+      "subject": "feat: G3 packet auth P4 — DATA-plane AEAD seal/open"
+    },
+    {
+      "sha": "e095fd1776912dc6f91c0b80a7a60d96c7c27a3c",
+      "committedAt": "2026-09-17T11:31:47+07:00",
+      "subject": "docs: align G3 arch with B2d/P4 boundaries (no K_session in security state, Q1=Packet-path-only, replay commit in P6)"
+    },
+    {
+      "sha": "8ce856b87007af3734d66e87bcbf9b412b32ec45",
+      "committedAt": "2026-09-17T11:57:23+07:00",
+      "subject": "feat: G3 packet auth P5 — production wiring CLI + Node + Dispatcher"
+    },
+    {
+      "sha": "edbe760eb2284ed7583b32a9722ffef4fa848806",
+      "committedAt": "2026-09-17T12:15:27+07:00",
+      "subject": "feat: G3 packet auth P6 — replay enforcement wiring"
+    },
+    {
+      "sha": "92be42f9e2f9684588e97f112171f9e4e5a27bc8",
+      "committedAt": "2026-09-17T12:23:42+07:00",
+      "subject": "feat: G3 packet auth P7 — negative tests + PCT-full"
+    },
+    {
+      "sha": "8e035e5dcc0c06f025fcb37c100ee9d0d2f1a0c0",
+      "committedAt": "2026-09-17T12:33:47+07:00",
+      "subject": "docs: G3 P8 — DISCUSSION_0046/0047 cross-links, status updates"
+    },
+    {
+      "sha": "25deaf85a01cb9df2a2122eface604fe3a90e979",
+      "committedAt": "2026-09-17T21:53:45+07:00",
+      "subject": "feat: G3 P5-P7 wiring + PQ handshake fixes"
+    },
+    {
+      "sha": "666714daa7b555592c256057addd8727839cc6f9",
+      "committedAt": "2026-09-17T21:58:42+07:00",
+      "subject": "docs: DISCUSSION_0048 — Local PQ Handshake Debug plan"
+    },
+    {
+      "sha": "5fb9f16f1434d1997e1acf46bf660f45cc08e357",
+      "committedAt": "2026-09-19T21:41:25+07:00",
+      "subject": "fix: canonical mesh_id for authority AAD + seed bootstrap client identity"
+    },
+    {
+      "sha": "9d44ce86d1a76c89647d7f43c74cef1c6e4b245d",
+      "committedAt": "2026-09-19T21:58:10+07:00",
+      "subject": "docs: DISCUSSION_0049 — Post-Refactor Modularization Audit (main.cpp still 2383-line daemon kernel, P1-P5/P14 not yet done)"
+    },
+    {
+      "sha": "8bbd8aa302ab370b1a0ae1ab884f88bc5ece23f4",
+      "committedAt": "2026-09-20T02:17:10+07:00",
+      "subject": "feat(runtime): P1 — NodeRuntime composition root; thin main.cpp daemon delegation"
+    },
+    {
+      "sha": "e3ff4ee264abd96c82b7fa410ec513440de3218f",
+      "committedAt": "2026-09-20T04:03:11+07:00",
+      "subject": "feat(runtime): P2a — ConnectionManager class extracted (compiling)"
+    },
+    {
+      "sha": "ff8249e4ced0e0cdd1de031da5c02d50cb5267b0",
+      "committedAt": "2026-09-20T04:43:42+07:00",
+      "subject": "feat(runtime): P2 — ConnectionManager accept-loop delegation wired"
+    },
+    {
+      "sha": "574dd2422b145077d5d84fa3e12bb7ffe8dc30aa",
+      "committedAt": "2026-09-20T04:44:03+07:00",
+      "subject": "docs: P2 — update DISCUSSION_0049 to ✅ DONE"
+    },
+    {
+      "sha": "7d1bc627ddd392c542d707978bc7fb29bc184021",
+      "committedAt": "2026-09-20T12:59:58+07:00",
+      "subject": "feat(runtime): P3 — UdpServer UDP datagram loop extraction"
+    },
+    {
+      "sha": "ff017b01e3131651de10cb44a6bf413de0c33ae8",
+      "committedAt": "2026-09-20T13:00:22+07:00",
+      "subject": "docs: P3 — update DISCUSSION_0049 to ✅ DONE"
+    },
+    {
+      "sha": "c0349346ced1669ab5693f0df48e2b153807704e",
+      "committedAt": "2026-09-21T00:13:18+07:00",
+      "subject": "feat(runtime): P4 — BootstrapClient wiring into NodeRuntime"
+    },
+    {
+      "sha": "cd3882bf1d7e91b72cef288db443f3669e99a8b1",
+      "committedAt": "2026-09-21T00:40:11+07:00",
+      "subject": "feat(runtime): P5 — ProtocolService raw protocol dispatch extraction"
+    },
+    {
+      "sha": "d11dbc20cb2e65fc6abbbdde32a12e9e44740556",
+      "committedAt": "2026-09-21T01:05:20+07:00",
+      "subject": "feat(runtime): P6 — SyncDeltaService delta handlers extraction"
+    },
+    {
+      "sha": "c625be1cd62d26c922192823e3a5408193a6d968",
+      "committedAt": "2026-09-21T01:45:29+07:00",
+      "subject": "feat(runtime): P7 — EventRegistryService wiring extraction"
+    },
+    {
+      "sha": "41f93ce18efbf7e6610a491a08a179bdabd61ad0",
+      "committedAt": "2026-09-21T03:24:06+07:00",
+      "subject": "feat(runtime): P8 — AuthorityMeshService + ContractRegistryService extraction"
+    },
+    {
+      "sha": "72ccd50895dd90ceb8f65e35e059d3e1f3fc9028",
+      "committedAt": "2026-09-21T03:40:37+07:00",
+      "subject": "feat(runtime): P9-13 — Telemetry/Session/Recovery/Trust/Governance/Middleware/Output/Plan extraction"
+    },
+    {
+      "sha": "7600802696fc659c2a0cc8e5b222a16898efa835",
+      "committedAt": "2026-09-21T06:04:17+07:00",
+      "subject": "feat(runtime): P14 — Final gate: main.cpp 232 lines (was 864), zero forbidden patterns"
+    },
+    {
+      "sha": "61698054ee7aefbbbf065be4b0f1368f0b617c50",
+      "committedAt": "2026-09-21T06:04:28+07:00",
+      "subject": "docs: P14 — update DISCUSSION_0049 to ✅ DONE"
+    },
+    {
+      "sha": "d6b8a6dba0893607a380d5fead8e908b9c0721dc",
+      "committedAt": "2026-09-21T09:19:11+07:00",
+      "subject": "docs: DISCUSSION_0049 — re-baseline to ground truth after P1–P14 (14/14 done)"
+    },
+    {
+      "sha": "c84daf09d3658a86b6a43ceb0cc3d0987993f4f5",
+      "committedAt": "2026-09-21T09:29:51+07:00",
+      "subject": "style(network): cosmetic — default destructor + re-indent (no logic change)"
+    },
+    {
+      "sha": "442890317b415227a428073f71b9db2019c7f213",
+      "committedAt": "2026-09-21T09:29:57+07:00",
+      "subject": "chore(runtime): remove proven-dead orphans — 5 cpp (event_store, execution_engine, history, runtime_context, scheduler) + 4 stale hpp (event_store, execution_engine, history, scheduler) — no CMake refs, zero live includes, never compiled; runtime_context.hpp kept (live canonical header)"
+    },
+    {
+      "sha": "b2531b7cd9e95e69e448c07f04d3e9602f24db1f",
+      "committedAt": "2026-09-21T16:56:58+07:00",
+      "subject": "fix(heartbeat): repair UDP PING/PONG round-trip + 3-node liveness"
+    },
+    {
+      "sha": "40d2d104a8f3c162c4f0b39c650180270d0b91b2",
+      "committedAt": "2026-09-21T17:13:53+07:00",
+      "subject": "docs(0048): tick §9.12/9.15 — heartbeat UDP round-trip FIXED by b2531b7 + 3-node liveness PASS (kill/restart B → peers mark offline → reappear Online)"
+    },
+    {
+      "sha": "2af683e4233780c2bac5d0091228c620956effd6",
+      "committedAt": "2026-09-21T18:12:44+07:00",
+      "subject": "feat(cli): implement GAP-001..GAP-012 — per-command --help, offline filesystem/process ops, stat/cd commands"
+    },
+    {
+      "sha": "b829ff7ec1fd3a31ace3c43d873f80cd64a6c86c",
+      "committedAt": "2026-09-21T18:12:47+07:00",
+      "subject": "docs: tick GAP-001..GAP-012 in DISCUSSION_0045 — 12/12 DONE"
+    },
+    {
+      "sha": "c0574b185cd7b3acfa7a489f6193d6d715823767",
+      "committedAt": "2026-09-21T18:34:45+07:00",
+      "subject": "docs: add DISCUSSION_0050 v0.0.4 NAT Traversal Plan (baseline N1-N5 from 0042/0045)"
+    },
+    {
+      "sha": "b0ae4efd2c919edec60f038de354cab39c38ab47",
+      "committedAt": "2026-09-21T20:42:02+07:00",
+      "subject": "feat: N1 STUN client (RFC 5389) — binding request/response, daemon integration, mapped address in membership"
+    },
+    {
+      "sha": "f96583884a3b5f91aa3438cd0854781de6527af7",
+      "committedAt": "2026-09-21T20:42:51+07:00",
+      "subject": "docs: tick N1 tasks DONE in DISCUSSION_0050"
+    },
+    {
+      "sha": "b1d9c68754dc6a700706d3a808989e640eec483f",
+      "committedAt": "2026-09-22T03:48:53+07:00",
+      "subject": "feat: N2 UDP hole punch (predictable port pairs, heartbeat/gossip wiring, metrics)"
+    },
+    {
+      "sha": "33712ee2ff14f4d221bdddafcb96d1bd63ba7d6e",
+      "committedAt": "2026-09-22T03:48:56+07:00",
+      "subject": "docs: tick DISCUSSION_0050 N2 done"
+    },
+    {
+      "sha": "0ca0c0ef60374ee7bbe6cc0b3cf511d50af9979c",
+      "committedAt": "2026-09-22T04:53:20+07:00",
+      "subject": "feat: N3 Relay Service (TURN-Lite)"
+    },
+    {
+      "sha": "f44e06ef9e801faaa7b9b959208877fbac90d00d",
+      "committedAt": "2026-09-22T06:47:05+07:00",
+      "subject": "feat: N4 ICE-Lite candidate gathering & connectivity checks"
+    },
+    {
+      "sha": "ead1095bab1274a4fd8dfe044bf77a4dff5c3832",
+      "committedAt": "2026-09-22T06:47:14+07:00",
+      "subject": "test: add PCT-028 for ICE-Lite candidate exchange"
+    },
+    {
+      "sha": "dadcc1720f270574ff6b7b57d2bac571a7d59e70",
+      "committedAt": "2026-09-22T08:07:06+07:00",
+      "subject": "feat: N5 3-Node WAN Test Suite (NAT Traversal)"
+    },
+    {
+      "sha": "26954cf86b58b106afbe36e33298f18e11249299",
+      "committedAt": "2026-09-22T08:07:12+07:00",
+      "subject": "docs: tick DISCUSSION_0050 N5 tasks as DONE"
+    },
+    {
+      "sha": "74f59a0a7dda42f9c3c0e42f1c8737eef0dcaa47",
+      "committedAt": "2026-09-22T09:08:35+07:00",
+      "subject": "docs: DISCUSSION_0052 v0.0.5 Implementation Plan (Observability + Packaging + Benchmarks + Shamir SSS)"
+    },
+    {
+      "sha": "0da79109c85bf3aa61b5ff2eaa1bf5217b0a533a",
+      "committedAt": "2026-09-22T15:59:03+07:00",
+      "subject": "feat: C1 Observability — Prometheus /metrics, core path instrumentation, OTLP exporter"
+    },
+    {
+      "sha": "10e305d62616e0b0bbec385c1a6fc1ef27fc3009",
+      "committedAt": "2026-09-22T16:01:21+07:00",
+      "subject": "docs: tick DISCUSSION_0052 C1.1, C1.2, C1.4 as DONE"
+    },
+    {
+      "sha": "5c2feffc389dcac0975de2224e6561275dad6e9c",
+      "committedAt": "2026-09-22T19:27:32+07:00",
+      "subject": "feat(C7): multi-stage Dockerfile, multi-arch build, GHCR publish, runtime test, 3-node compose"
+    },
+    {
+      "sha": "f845f776eb156f31d2bfa81e8d9b46a857841747",
+      "committedAt": "2026-09-22T19:27:46+07:00",
+      "subject": "docs: tick DISCUSSION_0052 C7 tasks as DONE"
+    },
+    {
+      "sha": "7cd867fa9f1d5778b233cf87f85b3d2de2cf4d87",
+      "committedAt": "2026-09-22T20:45:03+07:00",
+      "subject": "feat: C6 RPM Package - CPack config, spec file, CI publish, install test"
+    },
+    {
+      "sha": "2972b3aa1829eb0836348232bfd17ec817afb42d",
+      "committedAt": "2026-09-23T00:06:09+07:00",
+      "subject": "feat: C5 Benchmarks CI Gates"
+    },
+    {
+      "sha": "7513d87288aeb9d1690e2c49dc1c0b6f93e10b43",
+      "committedAt": "2026-09-23T00:06:23+07:00",
+      "subject": "docs: tick 0052 C5 tasks"
+    },
+    {
+      "sha": "76113af0730d594348072c7ee4943d6bb390dd13",
+      "committedAt": "2026-09-23T06:04:06+07:00",
+      "subject": "feat: C8 Shamir SSS Recovery (DISCUSSION_0052)"
+    },
+    {
+      "sha": "4b7ea627eb0a813eab13e99ebb7a1e7e2818ae2b",
+      "committedAt": "2026-09-23T06:06:04+07:00",
+      "subject": "docs: tick DISCUSSION_0052 C8 Shamir SSS Recovery complete"
+    },
+    {
+      "sha": "ac8f826062c34ceaad3e5790968184ff14ef6929",
+      "committedAt": "2026-09-23T06:24:26+07:00",
+      "subject": "docs: add DISCUSSION_0054 v0.0.6 Implementation Plan (baselined from 0053)"
+    },
+    {
+      "sha": "3fba54bbeba381b038d738cf1bbb185ce7d2b037",
+      "committedAt": "2026-09-23T07:03:44+07:00",
+      "subject": "feat: P0-S6 Session Crypto Handshake + Mesh Auth Separation"
+    },
+    {
+      "sha": "eb434fe896441d5c5808bbf1d67c62efb639b8f5",
+      "committedAt": "2026-09-23T07:04:22+07:00",
+      "subject": "docs: tick DISCUSSION_0054 C1 tasks complete"
+    },
+    {
+      "sha": "82439eb844177e343ed88090092464d3bf20d4cc",
+      "committedAt": "2026-09-23T07:52:49+07:00",
+      "subject": "feat: P0-EX RecoveryEngine verify_recovery_package() + circular dep resolution"
+    },
+    {
+      "sha": "9abb5a627966272a3048dabc0cd0c3309f4d553e",
+      "committedAt": "2026-09-23T07:54:20+07:00",
+      "subject": "docs: tick DISCUSSION_0054 C2 items (P0-EX RecoveryEngine)"
+    },
+    {
+      "sha": "5910ada0ad064fc24423d00c7870614251df753a",
+      "committedAt": "2026-09-23T09:04:34+07:00",
+      "subject": "feat: R2 PolicyEngine + PolicyMiddleware wiring"
+    },
+    {
+      "sha": "a71870ea94aa638e4fa3b1e34d297f48dbd630b4",
+      "committedAt": "2026-09-23T09:07:29+07:00",
+      "subject": "docs: tick DISCUSSION_0054 C3.1-C3.4 complete"
+    },
+    {
+      "sha": "33fcb9e008a74920364ca56d94622fe18fa63222",
+      "committedAt": "2026-09-23T11:26:26+07:00",
+      "subject": "feat: R3 Runtime Services Wiring (DISCUSSION_0054 C4)"
+    },
+    {
+      "sha": "17632288d9a2b6f85b238a5a67d0e4e5229c8d18",
+      "committedAt": "2026-09-23T11:28:39+07:00",
+      "subject": "docs: tick DISCUSSION_0054 C4 items complete"
+    },
+    {
+      "sha": "81740443b52d50a2079c67a5ab091582f58905fe",
+      "committedAt": "2026-09-24T00:39:32+07:00",
+      "subject": "feat: G1 SESSION_OPEN handler (DISCUSSION_0054 C5.1-C5.4)"
+    },
+    {
+      "sha": "df58ed3873ca0c6d855065cf81e299c38a828482",
+      "committedAt": "2026-09-24T00:39:43+07:00",
+      "subject": "docs: tick DISCUSSION_0054 C5 items complete"
+    },
+    {
+      "sha": "dd52d81b2ffa1113dc67301f73b466750b25ff20",
+      "committedAt": "2026-09-24T05:18:16+07:00",
+      "subject": "feat: RFC Compliance Sprint - RFC 0020 + 0022 + 0043"
+    },
+    {
+      "sha": "146307df63966444603394e6d2944333d83955f3",
+      "committedAt": "2026-09-24T05:19:19+07:00",
+      "subject": "docs: tick DISCUSSION_0054 C7 RFC Compliance Sprint complete"
+    },
+    {
+      "sha": "1ec08f1bbf178c37469b7e52b6853cd3694ce4b1",
+      "committedAt": "2026-09-24T08:11:10+07:00",
+      "subject": "docs: add DISCUSSION_0056 v0.0.7 Implementation Plan baselined from 0055"
+    },
+    {
+      "sha": "1c9b2d144a78a9fd360907c64c7daccffd85c725",
+      "committedAt": "2026-09-26T22:01:24+07:00",
+      "subject": "feat: C1 Full ICE + TURN (RFC 8445/8656) implementation"
+    },
+    {
+      "sha": "4115db8c0755cf409eee3597a1d9ba2ae43a1605",
+      "committedAt": "2026-09-27T01:56:40+07:00",
+      "subject": "feat: C2 Mesh Federation (Tier 0) implementation"
+    },
+    {
+      "sha": "f928c70c7de21cf71bd8a432affb288e0fb9053e",
+      "committedAt": "2026-09-27T06:34:59+07:00",
+      "subject": "feat: C3 Channel Model (RFC 0042) implementation"
+    },
+    {
+      "sha": "6271871ef898a738d01416cc03d912d93d5dc73e",
+      "committedAt": "2026-09-27T08:04:13+07:00",
+      "subject": "feat: C4 NextAction 7 Remaining Actions (RFC 0039)"
+    },
+    {
+      "sha": "d5b63a3b628d286018de530645c3c946e939f6f1",
+      "committedAt": "2026-09-27T08:04:16+07:00",
+      "subject": "docs: tick C4 items in DISCUSSION_0056 (RFC 0039)"
+    },
+    {
+      "sha": "17776c97ad57a4f36d045b8496c23e8d437afbf9",
+      "committedAt": "2026-09-27T08:44:06+07:00",
+      "subject": "feat(C5): RuntimeKernel Async + PlanResolver"
+    },
+    {
+      "sha": "dd9b043710c3d87ea3263e3510b6664c336ca077",
+      "committedAt": "2026-09-27T08:46:08+07:00",
+      "subject": "docs: tick 0056 C5 items complete"
+    },
+    {
+      "sha": "96366e11ef8f5be95faf16e04d952902fd1a353e",
+      "committedAt": "2026-09-27T13:16:08+07:00",
+      "subject": "feat: C6 Governance FSM Complete (Tier 2)"
+    },
+    {
+      "sha": "c6b5f5ccb9990a1113ad142ddaf0ab0a248f6e66",
+      "committedAt": "2026-09-27T17:57:57+07:00",
+      "subject": "feat: C7 Authority Key Handling"
+    },
+    {
+      "sha": "f96a2b46856ce809be6ac49c979d79f5405e92bd",
+      "committedAt": "2026-09-27T17:59:01+07:00",
+      "subject": "docs: tick C7 tasks in DISCUSSION_0056"
+    },
+    {
+      "sha": "dba1c87367eb11d64ccb78a5f90e531ccd166cf3",
+      "committedAt": "2026-09-27T18:11:36+07:00",
+      "subject": "feat: C7 Authority Key Handling (Tier 2)"
+    },
+    {
+      "sha": "ac67a0bcb782e149e130c3b26dcec5165fd233ae",
+      "committedAt": "2026-10-01T11:12:49+07:00",
+      "subject": "feat(v0.0.8-W4): Solution 1 - Local Memory Definition & Export"
+    }
+  ]
+}

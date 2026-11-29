@@ -49,6 +49,6 @@ Windows CI and interoperability gates.
 
 ## Design history
 
-`SPEC.md` and the [RFC register](../design/rfcs.md) preserve design intent.
+The [specification index](../design/specification.md) and [RFC register](../design/rfcs.md) preserve design intent.
 Historical architecture reports are in the [archive](../history/index.md).
 Use [project status](../project/status.md) for implementation evidence and known gaps.

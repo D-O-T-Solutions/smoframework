@@ -68,6 +68,10 @@ ABI/version compatibility, error translation and test coverage.
 
 ## What comes next
 
+The latest WASM `.cpp` files are not wired into CMake and their required headers
+are missing from the repository. See the [history reconstruction](../project/timeline.md)
+before treating that work as an available SDK.
+
 Select supported interfaces, add compiled examples, verify package exports and
 generate reference documentation from that boundary. This is phase 4 of the
 [roadmap](../project/roadmap.md); the [status report](../project/status.md) remains

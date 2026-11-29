@@ -79,4 +79,4 @@ npm run preview --prefix docs
 
 Read [architecture](../guide/architecture.md), [API maturity](../api/index.md) and
 [status](../project/status.md). Pick one item from the [roadmap](../project/roadmap.md),
-create a branch, and record its evidence in the pull request.
+update `main`, and record validation evidence in the commit/handoff.
