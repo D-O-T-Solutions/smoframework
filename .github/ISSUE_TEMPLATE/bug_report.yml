@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        For suspected vulnerabilities, use [GitHub private reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new), not this public form.
-        Read the [current status](https://d-o-t-solutions.github.io/smoframework/project/status.html) before reporting a known baseline issue.
+        For suspected vulnerabilities, use [GitHub private reporting](https://github.com/diofteso/smoframework/security/advisories/new), not this public form.
+        Read the [current status](https://diofteso.github.io/smoframework/project/status.html) before reporting a known baseline issue.
   - type: checkboxes
     id: scope
     attributes:

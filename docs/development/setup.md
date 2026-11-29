@@ -17,7 +17,7 @@ silently installed by these instructions.
 
 ```sh
 gh auth status
-gh repo clone D-O-T-Solutions/smoframework
+gh repo clone diofteso/smoframework
 cd smoframework
 ```
 

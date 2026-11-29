@@ -9,8 +9,8 @@ their provenance/licensing evidence are separate questions.
 
 | Helper | Introduction | What the commit establishes |
 | --- | --- | --- |
-| Clipboard source/header/CMake | [`15df01d`](https://github.com/D-O-T-Solutions/smoframework/commit/15df01de759dabdc1a61c4c7e6b7fd7457eb77d0), 2026-07-17 01:37:28 +07 | A clipboard provider with native/fallback backends was added; its MIT SPDX line was already present |
-| Readline-compatible source/two headers | [`afda82d`](https://github.com/D-O-T-Solutions/smoframework/commit/afda82dd5c1f08b7b2ba76a35c2a961c90f54537), 2026-07-16 22:47:49 +07 | A minimal readline stub was added to avoid requiring system readline headers |
+| Clipboard source/header/CMake | [`15df01d`](https://github.com/diofteso/smoframework/commit/15df01de759dabdc1a61c4c7e6b7fd7457eb77d0), 2026-07-17 01:37:28 +07 | A clipboard provider with native/fallback backends was added; its MIT SPDX line was already present |
+| Readline-compatible source/two headers | [`afda82d`](https://github.com/diofteso/smoframework/commit/afda82dd5c1f08b7b2ba76a35c2a961c90f54537), 2026-07-16 22:47:49 +07 | A minimal readline stub was added to avoid requiring system readline headers |
 
 All six inspected current Git blobs match their introduction blobs. The commits
 record the maintainer as Git author/committer; that does not independently

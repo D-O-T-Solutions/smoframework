@@ -4,7 +4,7 @@ body:
     attributes:
       value: |
         Use this category for project context and coordination. Choose Q&A for questions or Ideas for proposals.
-        Report vulnerabilities [privately on GitHub](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+        Report vulnerabilities [privately on GitHub](https://github.com/diofteso/smoframework/security/advisories/new).
   - type: textarea
     id: topic
     attributes:

@@ -4,10 +4,10 @@ SMO is currently a Linux CLI project with experimental mesh/runtime components.
 Native Windows support is planned. Start with the [project status](docs/project/status.md)
 and [developer setup](docs/development/setup.md).
 
-Use the [issue forms](https://github.com/D-O-T-Solutions/smoframework/issues/new/choose)
-for non-security bugs/features and [Discussions](https://github.com/D-O-T-Solutions/smoframework/discussions)
+Use the [issue forms](https://github.com/diofteso/smoframework/issues/new/choose)
+for non-security bugs/features and [Discussions](https://github.com/diofteso/smoframework/discussions)
 for questions or open-ended ideas. Security reports must use
-[GitHub private reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new)
+[GitHub private reporting](https://github.com/diofteso/smoframework/security/advisories/new)
 only; see [SECURITY.md](SECURITY.md). No security-response SLA is promised.
 
 ## Work on main

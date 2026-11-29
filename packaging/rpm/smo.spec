@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Secure Mesh Operation runtime
 
 License:        Apache-2.0
-URL:            https://github.com/D-O-T-Solutions/smoframework
+URL:            https://github.com/diofteso/smoframework
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.20

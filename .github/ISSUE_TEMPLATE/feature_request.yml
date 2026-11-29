@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check the [roadmap](https://d-o-t-solutions.github.io/smoframework/project/roadmap.html) first.
-        Use Discussions for open-ended design exploration. Security reports belong in [GitHub private reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+        Check the [roadmap](https://diofteso.github.io/smoframework/project/roadmap.html) first.
+        Use Discussions for open-ended design exploration. Security reports belong in [GitHub private reporting](https://github.com/diofteso/smoframework/security/advisories/new).
   - type: textarea
     id: problem
     attributes:

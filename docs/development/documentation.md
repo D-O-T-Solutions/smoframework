@@ -50,7 +50,7 @@ requests. Every push to `main` rebuilds the inventory and publishes the Linux bu
 Pages Actions. Pull requests never publish or receive Pages write permission.
 
 The repository's Pages source must be **GitHub Actions**. The expected project URL
-is `https://d-o-t-solutions.github.io/smoframework/`; it becomes live only after a
+is `https://diofteso.github.io/smoframework/`; it becomes live only after a
 successful deployment. See [VitePress deployment](https://vitepress.dev/guide/deploy)
 and [GitHub custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 

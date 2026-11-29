@@ -4,7 +4,7 @@
 
 Report suspected vulnerabilities **only through GitHub Private Vulnerability Reporting**:
 
-**[Report a vulnerability privately](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new)**
+**[Report a vulnerability privately](https://github.com/diofteso/smoframework/security/advisories/new)**
 
 This is the project's designated security-reporting channel. Do not report
 vulnerability details in public Issues, Discussions, pull requests, email, chat,

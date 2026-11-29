@@ -4,7 +4,7 @@ body:
     attributes:
       value: |
         Explore an idea before a formal RFC or implementation. An open discussion is not an accepted design or delivery commitment.
-        Vulnerabilities belong in [private GitHub reporting](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new).
+        Vulnerabilities belong in [private GitHub reporting](https://github.com/diofteso/smoframework/security/advisories/new).
   - type: textarea
     id: problem
     attributes:

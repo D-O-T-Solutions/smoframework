@@ -1,7 +1,7 @@
 # Project status
 
 Reviewed **2026-11-29** against source baseline
-[`ac67a0b`](https://github.com/D-O-T-Solutions/smoframework/commit/ac67a0bcb782e149e130c3b26dcec5165fd233ae).
+[`ac67a0b`](https://github.com/diofteso/smoframework/commit/ac67a0bcb782e149e130c3b26dcec5165fd233ae).
 This is a repository audit, not a fresh runtime certification.
 
 Recovery work after that audit is recorded in [CI evidence](./ci-status.md).
@@ -28,11 +28,11 @@ under development. Native Windows execution is not supported yet.
 | Current development / planned milestone | `main / Unreleased` → `v0.1.0-alpha.1` | Planned alpha after integration/release gates; no new tag created |
 | Root `CMakeLists.txt` | `project(smo VERSION 0.0.5)` | Packaging/build metadata |
 | Last baseline commit | `ac67a0b`, 2026-10-01 | Message: `feat(v0.0.8-W4): Solution 1 - Local Memory Definition & Export` |
-| Latest baseline CI inspected | [CI run 45005163135](https://github.com/D-O-T-Solutions/smoframework/actions/runs/45005163135), 2026-11-22 | Build, sanitizer, coverage and lint jobs failed; runtime tests were not reached in the build jobs |
+| Latest baseline CI inspected | [CI run 45005163135](https://github.com/diofteso/smoframework/actions/runs/45005163135), 2026-11-22 | Build, sanitizer, coverage and lint jobs failed; runtime tests were not reached in the build jobs |
 | Test declarations | 33 `add_test(...)` calls in `tests/CMakeLists.txt` at baseline | Registration count, not a count of passing tests |
 | Old README | “24/24 tests”, “v0.0.2 current” | Historical claims removed from the active entry point |
 
-Check [Actions](https://github.com/D-O-T-Solutions/smoframework/actions) for results
+Check [Actions](https://github.com/diofteso/smoframework/actions) for results
 on your exact commit. The old CI's final “Status Check” job only wrote a summary;
 its success did not mean its failed dependency jobs passed.
 

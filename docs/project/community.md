@@ -4,12 +4,12 @@
 
 | Need | Channel |
 | --- | --- |
-| Reproducible non-security bug | [Bug report form](https://github.com/D-O-T-Solutions/smoframework/issues/new?template=bug_report.yml) |
-| Focused feature request | [Feature request form](https://github.com/D-O-T-Solutions/smoframework/issues/new?template=feature_request.yml) |
-| Usage/development question | [Q&A Discussions](https://github.com/D-O-T-Solutions/smoframework/discussions/categories/q-a) |
-| Explore a design | [Ideas Discussions](https://github.com/D-O-T-Solutions/smoframework/discussions/categories/ideas) |
-| Project context and coordination | [General Discussions](https://github.com/D-O-T-Solutions/smoframework/discussions/categories/general) |
-| Suspected vulnerability | [Private GitHub vulnerability report](https://github.com/D-O-T-Solutions/smoframework/security/advisories/new) |
+| Reproducible non-security bug | [Bug report form](https://github.com/diofteso/smoframework/issues/new?template=bug_report.yml) |
+| Focused feature request | [Feature request form](https://github.com/diofteso/smoframework/issues/new?template=feature_request.yml) |
+| Usage/development question | [Q&A Discussions](https://github.com/diofteso/smoframework/discussions/categories/q-a) |
+| Explore a design | [Ideas Discussions](https://github.com/diofteso/smoframework/discussions/categories/ideas) |
+| Project context and coordination | [General Discussions](https://github.com/diofteso/smoframework/discussions/categories/general) |
+| Suspected vulnerability | [Private GitHub vulnerability report](https://github.com/diofteso/smoframework/security/advisories/new) |
 
 Issue and Discussion forms ask for context, the relevant commit/environment and
 an observable problem or intended outcome. A discussion is not a delivery promise
@@ -18,7 +18,7 @@ or an accepted design; substantial decisions follow the [RFC process](../design/
 ## Security reports stay on private GitHub advisories
 
 Use **GitHub Private Vulnerability Reporting only**, as described in
-[SECURITY.md](https://github.com/D-O-T-Solutions/smoframework/blob/main/SECURITY.md).
+[SECURITY.md](https://github.com/diofteso/smoframework/blob/main/SECURITY.md).
 Do not publish vulnerability details in public Issues, Discussions, pull requests,
 email, chat or other channels. Follow up in the private advisory thread.
 

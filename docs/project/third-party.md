@@ -5,7 +5,7 @@ a declaration that every release artifact has completed redistribution review.
 
 ## Scope
 
-The [dependency register](https://github.com/D-O-T-Solutions/smoframework/blob/main/third_party/dependencies.json)
+The [dependency register](https://github.com/diofteso/smoframework/blob/main/third_party/dependencies.json)
 covers directly declared CMake dependencies, vendored components, external OpenSSL
 and direct documentation tooling, plus the unconfigured Wasmtime reference in
 the incomplete WASM source. The npm lockfile records the docs toolchain's
@@ -97,5 +97,5 @@ complete component-by-component coverage. Track LIC-01 through LIC-04 in the
    copies alone do not establish CPack redistribution completeness.
 
 License copies and hashes are maintained in
-[`third_party/licenses/`](https://github.com/D-O-T-Solutions/smoframework/tree/main/third_party/licenses)
-and [the notice file](https://github.com/D-O-T-Solutions/smoframework/blob/main/THIRD_PARTY_NOTICES.md).
+[`third_party/licenses/`](https://github.com/diofteso/smoframework/tree/main/third_party/licenses)
+and [the notice file](https://github.com/diofteso/smoframework/blob/main/THIRD_PARTY_NOTICES.md).

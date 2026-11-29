@@ -102,7 +102,7 @@ export default defineConfig({
       ] },
       ...library.sidebar
     ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/D-O-T-Solutions/smoframework' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/diofteso/smoframework' }],
     search: {
       provider: 'local',
       options: {
@@ -121,11 +121,11 @@ export default defineConfig({
       next: `<span class="smo-pager-label"><span>Next page</span>${pagerIcon('arrow-right')}</span>`
     },
     editLink: {
-      pattern: 'https://github.com/D-O-T-Solutions/smoframework/edit/main/docs/:path',
+      pattern: 'https://github.com/diofteso/smoframework/edit/main/docs/:path',
       text: 'Improve this page on GitHub'
     },
     footer: {
-      message: '<a href="https://github.com/D-O-T-Solutions">Distributed Offensive Technology Solutions</a><br><a href="https://github.com/dotlinux26">dotlinux26</a> · canhnguyen26',
+      message: '<a href="https://github.com/diofteso">DiOfTeSo · Distributed Offensive Technology Solutions</a><br><a href="https://github.com/dotlinux26">dotlinux26</a> · canhnguyen26',
       copyright: 'Copyright © 2026 Nguyễn Đức Cảnh. SMO: Apache-2.0. Third-party components retain their own terms.'
     },
     outline: [2, 3]

@@ -43,37 +43,37 @@ Linux milestone: required checks must pass together on one recorded commit.
 
 ### Pinned runs
 
-- [Recovery at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223116910):
+- [Recovery at `25e78d5`](https://github.com/diofteso/smoframework/actions/runs/46223116910):
   build succeeds, but CTest still fails in E2E (registry null access) and one HSM
   fixture assertion that still assumed the old mock signature length.
-- [Fedora RPM build at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223116942):
+- [Fedora RPM build at `25e78d5`](https://github.com/diofteso/smoframework/actions/runs/46223116942):
   both package builds succeed; release signing/publishing is intentionally gated
   to explicit release triggers and was not exercised by this main push.
-- [RPM install at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223569377):
+- [RPM install at `25e78d5`](https://github.com/diofteso/smoframework/actions/runs/46223569377):
   fails on the dependency/ownership issues listed above.
-- [Runtime verification at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950653):
+- [Runtime verification at `dc4e64b`](https://github.com/diofteso/smoframework/actions/runs/46223950653):
   all required jobs pass: Debug/Release with GCC 11 and Clang 14, both ASan+UBSan
   jobs, PQC-off coverage, clang-format/clang-tidy and the aggregate Status Check.
   This establishes the recovered Linux build/test baseline, not feature completeness.
-- [Coverage artifact](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950653/artifacts/15295292224):
+- [Coverage artifact](https://github.com/diofteso/smoframework/actions/runs/46223950653/artifacts/15295292224):
   LCOV reports 70.2% line coverage and 74.5% function coverage for the instrumented
   PQC-off build with its configured exclusions; branch coverage was not collected.
   These percentages do not measure the PQC implementation or end-to-end mesh safety.
-- [RPM install at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46224478027):
+- [RPM install at `dc4e64b`](https://github.com/diofteso/smoframework/actions/runs/46224478027):
   Fedora 39 and 40 pass install, supported CLI help/identity commands, service
   path/enable checks, license files, uninstall and preservation of user data.
   Actual systemd service startup is not tested inside these containers.
-- [Docker at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950738):
+- [Docker at `dc4e64b`](https://github.com/diofteso/smoframework/actions/runs/46223950738):
   amd64/arm64 images build and publish, but smoke jobs cannot pull the private
   image anonymously. The workflow now authenticates those jobs with read-only
   package access; the successful exact-digest rerun is recorded below.
-- [Docker exact-digest retest](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46232859232):
+- [Docker exact-digest retest](https://github.com/diofteso/smoframework/actions/runs/46232859232):
   version/help and three-node Compose identity/startup smoke pass on the amd64
   runner after authentication was added. It reuses the `dc4e64b` image digest
   `sha256:ed5cad2d069d9af8869de72e7987252b2bbd243202551f925525af9d3e4397b3`
   without rebuilding or publishing another image. Arm64 image construction is
   verified by the original build, not by this amd64 runtime smoke.
-- [Benchmarks at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950656):
+- [Benchmarks at `dc4e64b`](https://github.com/diofteso/smoframework/actions/runs/46223950656):
   all four executables run and upload results; the legacy comparison fails.
   It classifies `elapsed_seconds` as higher-is-better, omits nonexistent benchmark
   names, and compares against unmeasured constants. This is an open performance
@@ -98,9 +98,9 @@ behavior checks.
   some names differ from the actual benchmarks and some workloads are simulations.
   Review metric coverage, units and workload fidelity before trusting a 10% gate.
 
-Baseline evidence: [Linux CI](https://github.com/D-O-T-Solutions/smoframework/actions/runs/45005163135),
-[Docker failure](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46215100701),
-[RPM artifact failure](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46215540252).
+Baseline evidence: [Linux CI](https://github.com/diofteso/smoframework/actions/runs/45005163135),
+[Docker failure](https://github.com/diofteso/smoframework/actions/runs/46215100701),
+[RPM artifact failure](https://github.com/diofteso/smoframework/actions/runs/46215540252).
 
 These fixes form phase 1 of the [roadmap](./roadmap.md). Native Windows work starts
 from a recovered Linux baseline and explicit platform boundaries.

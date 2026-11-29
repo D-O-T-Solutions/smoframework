@@ -97,7 +97,8 @@ export async function buildDocLibrary() {
   const webHref = (raw, source) => {
     if (!raw) return raw;
     let href = raw;
-    const github = href.match(/^https:\/\/github\.com\/D-O-T-Solutions\/smoframework\/(?:blob|tree)\/[^/]+\/([^#?]+)(.*)$/i);
+    // Archived documents retain the former organization's URLs verbatim.
+    const github = href.match(/^https:\/\/github\.com\/(?:diofteso|D-O-T-Solutions)\/smoframework\/(?:blob|tree)\/[^/]+\/([^#?]+)(.*)$/i);
     if (github) {
       const target = resolveMarkdown(decode(github[1]));
       return target ? `${target.url}${checkedSuffix(github[2], target, source)}` : href;
@@ -113,7 +114,7 @@ export async function buildDocLibrary() {
     for (const candidate of candidatePaths(targetPath, source)) {
       const document = resolveMarkdown(candidate);
       if (document) return `${document.url}${checkedSuffix(suffix, document, source)}`;
-      if (tracked.has(candidate)) return `https://github.com/D-O-T-Solutions/smoframework/blob/main/${encodePath(candidate)}${suffix}`;
+      if (tracked.has(candidate)) return `https://github.com/diofteso/smoframework/blob/main/${encodePath(candidate)}${suffix}`;
     }
     source.unresolved.push(raw);
     return `/library/?q=${encodeURIComponent(path.posix.basename(targetPath))}`;
@@ -183,7 +184,7 @@ export async function buildDocLibrary() {
     }
     searchSections.set(entry.page, [...uniqueSections.values()]);
     const historical = entry.group === 'archive';
-    const sourceLink = `https://github.com/D-O-T-Solutions/smoframework/blob/main/${encodePath(entry.source)}`;
+    const sourceLink = `https://github.com/diofteso/smoframework/blob/main/${encodePath(entry.source)}`;
     const notice = historical ? '<strong>Historical document.</strong> Preserved design/worklog evidence; current behavior may differ.' :
       entry.group === 'rfcs' ? '<strong>RFC / design record.</strong> Design status does not establish implementation completion.' : 'Repository documentation, rendered from the original Markdown source.';
     // Keep one HTML block so the second Markdown pass cannot reparse code examples.

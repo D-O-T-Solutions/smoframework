@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability privately
-    url: https://github.com/D-O-T-Solutions/smoframework/security/advisories/new
+    url: https://github.com/diofteso/smoframework/security/advisories/new
     about: Use GitHub Private Vulnerability Reporting only. No response or remediation SLA is promised.
   - name: Questions and design discussions
-    url: https://github.com/D-O-T-Solutions/smoframework/discussions
+    url: https://github.com/diofteso/smoframework/discussions
     about: Ask usage questions or explore ideas before proposing a focused issue.
   - name: Support development
-    url: https://d-o-t-solutions.github.io/smoframework/project/support.html
+    url: https://diofteso.github.io/smoframework/project/support.html
     about: The maintainer's existing donation and sponsorship channels.

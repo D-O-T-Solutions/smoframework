@@ -21,7 +21,7 @@ Contact [0206canh@gmail.com](mailto:0206canh@gmail.com) for direct-support detai
 - Report a reproducible bug with the commit SHA, platform and relevant output.
 - Improve a setup guide or clarify an API example.
 - Review a focused pull request or pick a task from the [roadmap](./roadmap.md).
-- Share the [repository](https://github.com/D-O-T-Solutions/smoframework) with developers
+- Share the [repository](https://github.com/diofteso/smoframework) with developers
   who may find the project useful.
 
 Read the [developer workflow](../development/workflow.md) before contributing code.

@@ -3,6 +3,15 @@
 Share **source and decisions through Git**. Each machine keeps its own toolchain,
 libraries, caches, secrets and output directories.
 
+The organization is **DiOfTeSo** (`diofteso`), short for Distributed Offensive
+Technology Solutions. Existing checkouts on either machine can update their
+remote after the organization rename:
+
+```sh
+git remote set-url origin https://github.com/diofteso/smoframework.git
+git remote -v
+```
+
 ## Start work
 
 ```sh

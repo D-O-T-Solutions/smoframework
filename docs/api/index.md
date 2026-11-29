@@ -31,8 +31,8 @@ Its constructor receives `EventBus`, `OutputManager`, `Dispatcher` and
 `PlanResolver` references. Creating those services and their dependencies is part
 of runtime composition; these signatures alone are not a standalone client example.
 
-Inspect [the header](https://github.com/D-O-T-Solutions/smoframework/blob/main/core/runtime/runtime_kernel.hpp)
-and [implementation](https://github.com/D-O-T-Solutions/smoframework/blob/main/core/runtime/runtime_kernel.cpp)
+Inspect [the header](https://github.com/diofteso/smoframework/blob/main/core/runtime/runtime_kernel.hpp)
+and [implementation](https://github.com/diofteso/smoframework/blob/main/core/runtime/runtime_kernel.cpp)
 together. The status audit records current validation limits.
 
 ## Contract authoring

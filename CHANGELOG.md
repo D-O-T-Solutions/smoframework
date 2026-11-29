@@ -9,6 +9,15 @@ Published releases and unreleased development are kept separate. See the
 Planned next milestone: **v0.1.0-alpha.1**, subject to two-node integration,
 version alignment and release gates. No new tag or usable package is published.
 
+### Organization identity — 2026-11-29
+
+- Use `diofteso/smoframework` and `https://diofteso.github.io/smoframework/`
+  for current repository, documentation, reporting and package links.
+- Identify the organization as DiOfTeSo (Distributed Offensive Technology
+  Solutions). Preserve existing copyright holders and archived source documents.
+- Recognize both former and current repository URLs when rendering archived
+  Markdown into the documentation library.
+
 ### Consistency and verification audit — 2026-11-29
 
 - Record the maintainer's priority in ADR 0002: control, consistency, safety and
@@ -74,12 +83,12 @@ is declared by this changelog.
 - **Withdrawn from recommended use on 2026-11-29:** the maintainer confirms this
   release is unusable. The GitHub entry carries a prominent warning and is removed
   from stable/latest selection; its original tag/commit remain for traceability.
-- Tag target: [`928aea4`](https://github.com/D-O-T-Solutions/smoframework/commit/928aea4157aa2342ec13abff422bd1493774ccf4).
-- [Published release](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2).
+- Tag target: [`928aea4`](https://github.com/diofteso/smoframework/commit/928aea4157aa2342ec13abff422bd1493774ccf4).
+- [Published release](https://github.com/diofteso/smoframework/releases/tag/v0.0.2).
 - Release notes reported lint/test and DEB/TGZ packaging results at that time.
   Those historical results do not establish the current development baseline.
 
 ## v0.0.1-rc — 2026-07-20
 
-- Annotated tag target: [`edce51b`](https://github.com/D-O-T-Solutions/smoframework/commit/edce51bc37e8dbc34da0552d44d92f23e505a292).
+- Annotated tag target: [`edce51b`](https://github.com/diofteso/smoframework/commit/edce51bc37e8dbc34da0552d44d92f23e505a292).
 - A release-candidate tag exists; it is not treated as a later stable release.
