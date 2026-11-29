@@ -11,7 +11,7 @@ otherwise. Keep changes small enough to review and hand off between machines.
 - [x] Remove tracked build trees without rewriting Git history.
 - [x] Define contributor workflow, handoff format, and RFC/decision rules.
 - [x] Establish source-backed status, API navigation and dependency registers.
-- [ ] Merge and publish the documentation workflow on the default branch.
+- [x] Configure documentation checks and Pages publishing on the default branch.
 - [ ] Resolve the explicitly marked third-party provenance/license questions.
 
 Exit: a new contributor can find status, setup, component ownership by path,
