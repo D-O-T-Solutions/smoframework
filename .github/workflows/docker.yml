@@ -54,6 +54,10 @@ on:
         description: 'Version tag (e.g., 0.0.5)'
         required: true
         type: string
+      image_digest:
+        description: 'Optional existing image digest: run smoke tests without rebuilding/publishing'
+        required: false
+        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -67,6 +71,7 @@ jobs:
   build-and-push:
     name: Build & Push Multi-Arch
     runs-on: ubuntu-22.04
+    if: github.event_name != 'workflow_dispatch' || inputs.image_digest == ''
     outputs:
       digest: ${{ steps.image.outputs.digest }}
     permissions:
@@ -130,10 +135,23 @@ jobs:
     name: Runtime Test
     runs-on: ubuntu-22.04
     needs: build-and-push
-    if: github.event_name != 'pull_request'
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' &&
+      (needs.build-and-push.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && inputs.image_digest != ''))
+    permissions:
+      contents: read
+      packages: read
     env:
-      IMAGE_DIGEST: ${{ needs.build-and-push.outputs.digest }}
+      IMAGE_DIGEST: ${{ inputs.image_digest || needs.build-and-push.outputs.digest }}
     steps:
+      - name: Log in to GHCR for runtime tests
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Pull image
         run: |
           image="${REGISTRY}/${IMAGE_NAME,,}@${IMAGE_DIGEST}"
@@ -152,13 +170,26 @@ jobs:
     name: Docker Compose 3-Node Startup Smoke
     runs-on: ubuntu-22.04
     needs: build-and-push
-    if: github.event_name != 'pull_request'
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' &&
+      (needs.build-and-push.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && inputs.image_digest != ''))
+    permissions:
+      contents: read
+      packages: read
     timeout-minutes: 15
     env:
-      IMAGE_DIGEST: ${{ needs.build-and-push.outputs.digest }}
+      IMAGE_DIGEST: ${{ inputs.image_digest || needs.build-and-push.outputs.digest }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Log in to GHCR for compose tests
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull the image built by this run
         run: |
