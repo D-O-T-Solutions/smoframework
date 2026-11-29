@@ -4,9 +4,9 @@
   --vp-c-brand-3: #575be7;
   --vp-c-brand-soft: rgba(83, 87, 218, .12);
   --vp-font-family-base: 'Segoe UI', Inter, ui-sans-serif, system-ui, sans-serif;
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(110deg, #5657df 10%, #007e9b 95%);
-  --vp-home-hero-image-background-image: radial-gradient(ellipse, #5475e927 5%, #00adbd0c 55%, transparent 72%);
+  --vp-home-hero-name-color: #6554df;
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: radial-gradient(ellipse, #8e6de51c 5%, transparent 70%);
   --vp-home-hero-image-filter: blur(28px);
 }
 .dark {
@@ -17,7 +17,7 @@
   --vp-c-brand-1: #a1a6ff;
   --vp-c-brand-2: #838af4;
   --vp-c-brand-3: #6367df;
-  --vp-home-hero-name-background: linear-gradient(110deg, #a6abff 10%, #57d6df 95%);
+  --vp-home-hero-name-color: #b6a3fa;
   --vp-c-text-1: #e5eaf5;
   --vp-c-text-2: #b5bfd1;
 }
