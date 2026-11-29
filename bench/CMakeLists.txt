@@ -1,5 +1,7 @@
 # ── Benchmark Harness (Google Benchmark + Catch2) ──────────────────────
 
+set_property(DIRECTORY APPEND PROPERTY LABELS smo)
+
 # Enable benchmarks only when explicitly requested
 option(BUILD_BENCHMARKS "Build benchmark targets" OFF)
 

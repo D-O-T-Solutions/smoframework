@@ -101,9 +101,12 @@ Linux milestone: required checks must pass together on one recorded commit.
   names, and compares against unmeasured constants. This is an open performance
   harness task, not evidence of a measured 10% runtime regression.
 
-CTest currently enumerates 104 entries in these builds: 66 come from upstream
+The historical `dc4e64b` builds enumerate 104 entries: 66 come from upstream
 Google Benchmark, and 38 from SMO registrations, including three legacy stubs.
-This is not evidence of 104 substantive SMO tests. PQC-off coverage validates a
+This is not evidence of 104 substantive SMO tests. Current reporting withdraws
+those three stubs and validates separate SMO/upstream scopes; see the
+[test guide](../development/testing.md). Full Linux CI evidence for this change
+is pending. PQC-off coverage validates a
 build/test configuration; CLI paths hardcoded to the PQC suite need separate
 behavior checks.
 

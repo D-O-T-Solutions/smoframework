@@ -59,6 +59,21 @@ env:
   CTEST_PARALLEL_LEVEL: 4
 
 jobs:
+  test-reporting:
+    name: Test reporting / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Verify inventory rejection and failure propagation
+        run: python -B -m unittest discover -s scripts/tests -p test_run_ctest.py -v
+
   # ── Build & Test (Debug + Release) ─────────────────────────────────
   build:
     name: ${{ matrix.config }} / ${{ matrix.compiler }}
@@ -91,7 +106,14 @@ jobs:
         run: cmake --build build
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: python3 scripts/run-ctest.py --build-dir build
+
+      - name: Upload scoped test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-${{ matrix.config }}-${{ matrix.compiler }}
+          path: build/ctest-reports/
 
   # ── Sanitizers (AddressSanitizer + UndefinedBehavior) ──────────────
   sanitizer:
@@ -127,7 +149,14 @@ jobs:
         env:
           ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1:alloc_dealloc_mismatch=1
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
-        run: ctest --test-dir build-san --output-on-failure
+        run: python3 scripts/run-ctest.py --build-dir build-san
+
+      - name: Upload scoped test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-sanitizer-${{ matrix.compiler }}
+          path: build-san/ctest-reports/
 
   # ── Code Linting (clang-format + clang-tidy) ───────────────────────
   lint:
@@ -217,7 +246,14 @@ jobs:
         run: cmake --build build-cov
 
       - name: Test
-        run: ctest --test-dir build-cov --output-on-failure
+        run: python3 scripts/run-ctest.py --build-dir build-cov
+
+      - name: Upload scoped test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-coverage
+          path: build-cov/ctest-reports/
 
       - name: Collect coverage
         run: |
@@ -236,18 +272,20 @@ jobs:
   # ── Result badge ───────────────────────────────────────────────────
   status:
     name: Status Check
-    needs: [build, sanitizer, lint, coverage]
+    needs: [test-reporting, build, sanitizer, lint, coverage]
     if: always()
     runs-on: ubuntu-22.04
     steps:
       - run: |
           echo "## CI Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- Test reporting: ${{ needs.test-reporting.result }}" >> $GITHUB_STEP_SUMMARY
           echo "- Build: ${{ needs.build.result }}" >> $GITHUB_STEP_SUMMARY
           echo "- Sanitizer: ${{ needs.sanitizer.result }}" >> $GITHUB_STEP_SUMMARY
           echo "- Lint: ${{ needs.lint.result }}" >> $GITHUB_STEP_SUMMARY
           echo "- Coverage: ${{ needs.coverage.result }}" >> $GITHUB_STEP_SUMMARY
-          if [ '${{ needs.build.result }}' != success ] ||
+          if [ '${{ needs.test-reporting.result }}' != success ] ||
+             [ '${{ needs.build.result }}' != success ] ||
              [ '${{ needs.sanitizer.result }}' != success ] ||
              [ '${{ needs.lint.result }}' != success ] ||
              [ '${{ needs.coverage.result }}' != success ]; then

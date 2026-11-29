@@ -71,6 +71,8 @@ The existing GitHub Actions workflows own C++ build, test, sanitizer, packaging,
 and benchmark checks. See the [pinned CI evidence](docs/project/ci-status.md) for
 the recovered Linux baseline and separate integration/performance gaps. Linux
 contributors can also use the commands in the setup guide.
+Use the [scoped test runner](docs/development/testing.md) to keep SMO and upstream
+results separate and reject missing or retired test registrations.
 
 For documentation (Node.js 22 or newer):
 

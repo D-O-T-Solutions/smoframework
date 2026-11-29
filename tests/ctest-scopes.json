@@ -1,0 +1,51 @@
+{
+  "retired_names": ["core", "protocol", "compiler"],
+  "profiles": {
+    "runtime": {
+      "require_upstream": true,
+      "required_smo": [
+        "protocol_model",
+        "packet_crypto_model",
+        "replay_model",
+        "negative_model",
+        "trust_model",
+        "governance_model",
+        "discovery_model",
+        "session_model",
+        "session_security_model",
+        "transport_model",
+        "secure_session_model",
+        "p0_s6_e2e",
+        "transport_highlevel",
+        "fsm_model",
+        "mesh_fsm_model",
+        "certificate_model",
+        "identity_model",
+        "authority_key_handling_model",
+        "storage_stores",
+        "storage_model",
+        "crypto_model",
+        "recovery_package_model",
+        "shamir_model",
+        "error_model",
+        "event_store_model",
+        "runtime_context_model",
+        "history_model",
+        "execution_engine_model",
+        "scheduler_model",
+        "next_actions_model",
+        "contract_model",
+        "protocol_compliance",
+        "federation_gateway_model",
+        "federation_handshake_model",
+        "federation_policy_model",
+        "platform_clipboard",
+        "platform_line_editor"
+      ]
+    },
+    "platform": {
+      "require_upstream": false,
+      "required_smo": ["platform_clipboard", "platform_line_editor"]
+    }
+  }
+}

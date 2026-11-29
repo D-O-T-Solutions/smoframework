@@ -24,16 +24,15 @@ else
     fail "Build artifacts missing — run cmake --build first"
 fi
 
-# ── 2. Unit tests ─────────────────────────────────────────────────────
+# ── 2. Scoped CTest checks ────────────────────────────────────────────
 echo ""
-echo "── §2  Unit Tests  ────────────────────────────────────────────"
-ctest_output=$(ctest --test-dir "$BUILD_DIR" --output-on-failure -j"$(nproc)" 2>&1 || true)
-test_count=$(echo "$ctest_output" | grep -cE 'Test\s+#' || true)
-if echo "$ctest_output" | grep -q "100% tests passed"; then
-    pass "All $test_count ctest tests pass"
+echo "── §2  SMO and dependency tests  ────────────────────────────────"
+repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+if CTEST_PARALLEL_LEVEL="${CTEST_PARALLEL_LEVEL:-$(nproc)}" \
+    python3 "$repo_root/scripts/run-ctest.py" --build-dir "$BUILD_DIR"; then
+    pass "Validated SMO and upstream CTest scopes pass (see ctest-reports)"
 else
-    fail "Some ctest tests failed"
-    echo "$ctest_output" | grep -E "FAILED|errors" || true
+    fail "CTest inventory or scoped execution failed (see ctest-reports)"
 fi
 
 # ── 3. CLI smoke test ─────────────────────────────────────────────────

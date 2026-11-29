@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
+set_property(DIRECTORY APPEND PROPERTY LABELS smo)
+
 # Build this platform boundary on Windows without configuring the Linux runtime.
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     project(smo_platform_helpers LANGUAGES CXX)

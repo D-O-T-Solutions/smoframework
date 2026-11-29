@@ -37,10 +37,10 @@ For an Ubuntu environment with the required OpenSSL version:
 
 ```sh
 sudo apt-get update
-sudo apt-get install build-essential cmake ninja-build git libssl-dev
+sudo apt-get install build-essential cmake ninja-build git libssl-dev python3
 cmake -S . -B out/linux-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_PQC=ON
 cmake --build out/linux-release --parallel
-ctest --test-dir out/linux-release --output-on-failure
+python3 scripts/run-ctest.py --build-dir out/linux-release
 ```
 
 Use a fresh output directory for a different compiler, build type, or feature
@@ -54,7 +54,7 @@ Use a separate directory to exercise the disabled dependency configuration:
 ```sh
 cmake -S . -B out/linux-no-pqc -G Ninja -DCMAKE_BUILD_TYPE=Debug -DWITH_PQC=OFF
 cmake --build out/linux-no-pqc --parallel
-ctest --test-dir out/linux-no-pqc --output-on-failure
+python3 scripts/run-ctest.py --build-dir out/linux-no-pqc
 ```
 
 Some CLI enrollment/daemon paths still select the PQC suite explicitly. A passing
@@ -64,6 +64,8 @@ the runtime must not silently downgrade its cryptographic policy.
 CI/CD remains the shared runtime verification path. Windows contributors do not
 need to make the existing POSIX runtime compile locally to improve the docs or
 begin a reviewed platform abstraction change.
+See [test scopes and evidence](./testing.md) for inventory validation, separate
+SMO/dependency reports, and limits on what passing tests establish.
 
 ## Documentation on this Windows machine
 

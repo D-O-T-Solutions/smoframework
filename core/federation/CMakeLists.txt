@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
+set_property(DIRECTORY APPEND PROPERTY LABELS smo)
+
 # ── smo_federation ────────────────────────────────────────────────────
 add_library(smo_federation
     gateway.cpp

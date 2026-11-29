@@ -1,3 +1,5 @@
+set_property(DIRECTORY APPEND PROPERTY LABELS smo)
+
 # ── Protocol tests ────────────────────────────────────────────────────
 add_executable(smo_test_protocol
     unit/protocol/test_protocol.cpp
@@ -359,18 +361,8 @@ target_compile_definitions(smo_pct PRIVATE SMO_TEST=1)
 smo_link_dependencies(smo_pct)
 add_test(NAME protocol_compliance COMMAND smo_pct)
 
-# ── Legacy stubs (placeholder tests — no op) ─────────────────────────
-# Each stub has its own main(); they must be separate executables.
-macro(smo_add_legacy_stub name source)
-    add_executable(smo_stub_${name} ${source})
-    smo_set_warnings(smo_stub_${name})
-    smo_set_optimisation(smo_stub_${name})
-    add_test(NAME ${name} COMMAND smo_stub_${name})
-endmacro()
-
-smo_add_legacy_stub(core     unit/core_test.cpp)
-smo_add_legacy_stub(protocol unit/protocol_test.cpp)
-smo_add_legacy_stub(compiler unit/compiler_test.cpp)
+# TST-02: retired core/protocol/compiler executables only returned success.
+# Compiler behavior remains unverified; do not recreate placeholder test entries.
 
 # Future test suites (placeholders for now):
 # add_subdirectory(integration)

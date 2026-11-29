@@ -9,6 +9,16 @@ Published releases and unreleased development are kept separate. See the
 Planned next milestone: **v0.1.0-alpha.1**, subject to two-node integration,
 version alignment and release gates. No new tag or usable package is published.
 
+### Test reporting integrity — 2026-11-30
+
+- Withdraw three success-only placeholder entries (`core`, `protocol`, `compiler`)
+  and their source files. Compiler behavior remains unverified.
+- Validate actual CTest inventory against required SMO registrations and ownership
+  labels; run SMO and dependency scopes separately without hiding either failure.
+- Preserve dependency self-tests, publish separate CI reports and verify reporting
+  rejection/failure paths on Linux and Windows. See the
+  [test guide](docs/development/testing.md) and [CI evidence](docs/project/ci-status.md).
+
 ### Responsive documentation — 2026-11-30
 
 - Contain wide navigation, tables and code inside their own scrollable areas;
