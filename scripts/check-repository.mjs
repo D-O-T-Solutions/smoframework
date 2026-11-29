@@ -27,7 +27,7 @@ const walk = async dir => {
   return result;
 };
 const docs = await walk('docs');
-const pages = [...docs, 'README.md', 'CONTRIBUTING.md', 'ARCHITECTURE.md', 'ARCHITECTURE_SUMMARY.md', 'IMPLEMENT.md', 'THIRD_PARTY_NOTICES.md', 'third_party/DEPS.md'];
+const pages = [...docs, 'README.md', 'CONTRIBUTING.md', 'DONATE.md', 'ARCHITECTURE.md', 'ARCHITECTURE_SUMMARY.md', 'IMPLEMENT.md', 'THIRD_PARTY_NOTICES.md', 'third_party/DEPS.md'];
 let links = 0;
 for (const p of pages) {
   const text = (await read(p)).replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '');

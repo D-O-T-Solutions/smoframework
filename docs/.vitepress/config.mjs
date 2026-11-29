@@ -34,7 +34,8 @@ export default defineConfig({
         { text: 'Roadmap', link: '/project/roadmap' },
         { text: 'Third-party & licenses', link: '/project/third-party' }
       ] },
-      { text: 'Design', link: '/design/process' }
+      { text: 'Design', link: '/design/process' },
+      { text: 'Support', link: '/project/support' }
     ],
     sidebar: [
       { text: 'START HERE', items: [
@@ -54,7 +55,8 @@ export default defineConfig({
         { text: 'RFC process', link: '/design/process' },
         { text: 'RFC register', link: '/design/rfcs' },
         { text: 'Repository decision', link: '/decisions/0001-repository-organization' },
-        { text: 'Historical archive', link: '/history/' }
+        { text: 'Historical archive', link: '/history/' },
+        { text: 'Support development', link: '/project/support' }
       ] }
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/D-O-T-Solutions/smoframework' }],

@@ -42,6 +42,10 @@ body { font-size: 16px; }
 .home-note a { color: var(--vp-c-brand-1); text-decoration: underline; text-underline-offset: 3px; }
 .home-paths { margin-top: 32px; padding-left: 24px; border-left: 3px solid var(--vp-c-brand-1); }
 .home-paths strong { color: var(--vp-c-text-1); }
+.support-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.support-links p { margin: 0; }
+.support-links a { display: inline-flex; align-items: center; padding: 10px 18px; border: 1px solid var(--vp-c-divider); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.support-links a:hover { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .vp-doc table { display: block; font-size: 1rem; }
 .vp-doc th { white-space: nowrap; }
 .vp-doc h1 { letter-spacing: -.035em; }

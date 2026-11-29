@@ -21,7 +21,8 @@
   <a href="docs/api/index.md">API guide</a> ·
   <a href="docs/project/status.md">Project status</a> ·
   <a href="docs/project/roadmap.md">Roadmap</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#contributing">Contributing</a> ·
+  <a href="DONATE.md">Donate</a>
 </p>
 
 ## Overview
@@ -136,6 +137,13 @@ Update affected docs with the implementation and record what was verified.
 For work across two machines, follow the [Git workflow](docs/development/workflow.md)
 and use the [handoff template](docs/templates/handoff.md). Source and decisions
 travel through Git; libraries, credentials and build caches stay local.
+
+## Support development
+
+If SMO is useful to you, support **Nguyen Duc Canh (@dotlinux26)** through
+[GitHub Sponsors](https://github.com/sponsors/dotlinux26),
+[Ko-fi](https://ko-fi.com/dotlinux26), or [Patreon](https://www.patreon.com/dotlinux26).
+See [DONATE.md](DONATE.md) for direct-support contact details and other ways to help.
 
 ## License
 
