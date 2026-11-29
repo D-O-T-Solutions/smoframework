@@ -164,16 +164,21 @@ jobs:
 
       - name: Run clang-tidy
         run: |
-          find . \( -name '*.cpp' -o -name '*.hpp' \) \
-            -not -path '*/build*' \
-            -not -path '*/third_party/*' \
-            -not -path '*/reference/*' \
-            -not -path '*/tests/*' \
-            -not -path '*/test/*' \
-            -not -path '*/native/workflow_contracts*' \
-            -print0 | xargs -0 -P2 -n1 \
-            clang-tidy-14 \
-              -p build-tidy
+          # Analyze translation units from the actual build, including their headers.
+          # Unintegrated source (such as the incomplete WASM work) has no valid
+          # compile command and is not a supported build target yet.
+          source_filter="^${GITHUB_WORKSPACE}/(?!build[^/]*/|third_party/|docs/|reference/|tests/|.*/test/|native/workflow_contracts).*\.(cpp|cc|cxx)$"
+          python3 - "$source_filter" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          database = json.loads(Path('build-tidy/compile_commands.json').read_text())
+          sources = {str((Path(entry['directory']) / entry['file']).resolve()) for entry in database}
+          selected = [source for source in sources if re.search(sys.argv[1], source)]
+          if not selected:
+              raise SystemExit('No project translation units selected for clang-tidy')
+          print(f'clang-tidy: analyzing {len(selected)} project translation units', flush=True)
+          PY
+          run-clang-tidy-14 -p build-tidy -j 2 -quiet "$source_filter"
 
   # ── Code Coverage ──────────────────────────────────────────────────
   coverage:
