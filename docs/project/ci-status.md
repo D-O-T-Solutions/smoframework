@@ -31,14 +31,14 @@ Linux milestone: required checks must pass together on one recorded commit.
 | Linux linker | Undefined Delta serialization symbols | Added `sync_backend.cpp` to `smo_core`; build and `protocol_compliance` pass in the recovery runs |
 | Coverage configure | Nonexistent runtime test path | Use central `tests/CMakeLists.txt` registration; real `next_actions_model` remains enabled |
 | Dependency configuration | Duplicate/unconditional liboqs fetch | One enabled wrapper at `0.16.0`; fresh coverage configure verifies disabled builds have no liboqs source/build directories |
-| Formatting/static analysis | Format failures; tidy scans unintegrated files without compile commands | Applied pinned clang-format 14; tidy uses actual translation units and their headers from the compilation database. Complete tidy validation remains required |
+| Formatting/static analysis | Format failures; tidy scans unintegrated files without compile commands | Applied pinned clang-format 14; tidy uses actual translation units and their headers from the compilation database. The complete required lint job passes at `dc4e64b` |
 | Recovery encryption | Heap corruption for empty AES-GCM payload with nonempty AAD | Separate AAD/output lengths and provide finalization space; added empty roundtrip, altered-AAD and altered-tag regressions |
 | Runtime audit | Missing successful `ContractDispatched` event | Emit after successful dispatch; preserve exact audit-event order assertions |
 | Authority/certificates | Disk certificates omit signatures; rotation discards new secret; test signatures ignore keys | Persist full certificates and retain/reload the replacement secret. Real-key fixture verifies wrong-key intermediate rejection, rooted candidate paths and post-rotation signing |
 | JOIN | Fixture uses unrelated issuer; registry accessor dereferences moved ownership; second enrollment uses raw key | Use matching identities and authority-signed invitations; one registry owner and one atomic enrollment. E2E asserts canonical NodeID and no duplicate record |
 | RPM build | Release debuginfo extraction fails | Disable debuginfo for symbol-free Release builds; Fedora 39 and 40 artifact builds pass at `25e78d5` |
 | RPM install | Unnecessary system liboqs dependency; shared-directory ownership conflicts | Remove spurious dependency, preserve modes/default shared-directory exclusions, install all named tools and use the configured service path; Fedora 39/40 install and uninstall pass |
-| Docker | Shell command in distroless stage; runtime jobs test a different image | Prepare directories in builder; test exact produced digest with correct entrypoint arguments. Multiarch/runtime validation remains required |
+| Docker | Shell command in distroless stage; wrong image/entrypoint and unauthenticated pulls | Prepare directories in builder; build amd64/arm64 and authenticate tests against the exact digest. Runtime version/help and three-node startup smoke pass on the amd64 runner |
 | Benchmarks | Artifact hierarchy differs from executable paths | Stage binaries in one flat directory before upload; execution and legacy performance targets still need validation |
 
 ### Pinned runs
@@ -66,7 +66,13 @@ Linux milestone: required checks must pass together on one recorded commit.
 - [Docker at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950738):
   amd64/arm64 images build and publish, but smoke jobs cannot pull the private
   image anonymously. The workflow now authenticates those jobs with read-only
-  package access; runtime validation must be rerun.
+  package access; the successful exact-digest rerun is recorded below.
+- [Docker exact-digest retest](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46232859232):
+  version/help and three-node Compose identity/startup smoke pass on the amd64
+  runner after authentication was added. It reuses the `dc4e64b` image digest
+  `sha256:ed5cad2d069d9af8869de72e7987252b2bbd243202551f925525af9d3e4397b3`
+  without rebuilding or publishing another image. Arm64 image construction is
+  verified by the original build, not by this amd64 runtime smoke.
 - [Benchmarks at `dc4e64b`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223950656):
   all four executables run and upload results; the legacy comparison fails.
   It classifies `elapsed_seconds` as higher-is-better, omits nonexistent benchmark

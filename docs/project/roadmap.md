@@ -1,6 +1,9 @@
 # Delivery roadmap
 
-Active plan as of **2026-11-29**. This replaces historical sprint lists as the
+Active plan as of **2026-11-29**, targeting **v0.1.0-alpha.1** for the first
+validated Linux two-node milestone. This is a planned release, not an available
+artifact. Historical `v0.0.2` is unusable and withdrawn from recommended use.
+This replaces historical sprint lists as the
 starting point for work. Items below are planned unless evidence explicitly says
 otherwise. Keep changes small enough to review and hand off between machines.
 
@@ -20,11 +23,11 @@ interfaces, licenses and the next task without reading discussion history.
 ## Phase 1: Recover the Linux baseline
 
 Core build/test baseline recovered at `dc4e64b`: all required Linux jobs pass.
-Fedora 39/40 RPM build/install/uninstall also pass. Docker runtime authentication
-and the legacy performance harness remain open; see [CI evidence](./ci-status.md).
+Fedora 39/40 RPM build/install/uninstall and Docker runtime/startup smoke also
+pass. The legacy performance harness remains open; see [CI evidence](./ci-status.md).
 
-**First executable work item.** Use the existing CI/CD, starting from the failures
-linked in [status](./status.md). Do not create a new “all tests pass” claim from old logs.
+Recovery started with the existing CI/CD failures linked in [status](./status.md).
+Keep using exact-commit evidence rather than historical “all tests pass” claims.
 The [CI findings](./ci-status.md) include concrete source/build paths for the first repairs.
 
 1. Reproduce and classify CI failures for a pinned commit; separate build, lint,

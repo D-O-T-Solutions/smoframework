@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/ci.yml"><img src="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/ci.yml/badge.svg?branch=main" alt="Runtime CI"></a>
   <a href="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/docs.yml"><img src="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/docs.yml/badge.svg?branch=main" alt="Documentation CI"></a>
-  <a href="https://github.com/D-O-T-Solutions/smoframework/releases"><img src="https://img.shields.io/github/v/release/D-O-T-Solutions/smoframework?label=published%20release" alt="Latest published release"></a>
+  <a href="https://github.com/D-O-T-Solutions/smoframework/releases"><img src="https://img.shields.io/badge/release-none%20usable-orange" alt="No usable published release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4f46e5" alt="Project license: Apache-2.0"></a>
   <a href="docs/development/setup.md"><img src="https://img.shields.io/badge/runtime-Linux-334155?logo=linux&logoColor=white" alt="Current runtime target: Linux"></a>
 </p>
@@ -49,10 +49,12 @@ Linux, with source shared through Git and runtime checks handled by the existing
 CI/CD. Native Windows support is a planned engineering workstream.
 
 > [!IMPORTANT]
-> **Early development.** The published release, CMake version, and development
-> milestones are not yet aligned, and baseline runtime CI is failing. Start with
-> the [project status](docs/project/status.md) for the audited source and known
-> gaps. The client SDK is still experimental.
+> **Unreleased development.** Historical release [v0.0.2](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2)
+> is unusable and withdrawn from recommended use. Required Linux CI is recovered;
+> this does not make the unfinished runtime or client SDK release-ready. Current
+> work is `main / Unreleased`, targeting **v0.1.0-alpha.1** after the
+> [roadmap gates](docs/project/roadmap.md). See [project status](docs/project/status.md)
+> for remaining gaps; the inherited CMake `0.0.5` is not a published replacement.
 
 ## Explore the codebase
 

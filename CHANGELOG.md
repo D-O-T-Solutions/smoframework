@@ -6,6 +6,9 @@ Published releases and unreleased development are kept separate. See the
 
 ## Unreleased
 
+Planned next milestone: **v0.1.0-alpha.1**, subject to two-node integration,
+version alignment and release gates. No new tag or usable package is published.
+
 ### Linux baseline recovery — 2026-11-29
 
 - Restore Delta serialization linkage and central runtime-test registration.
@@ -51,13 +54,16 @@ governance/key handling and initial WASM files. The
 [timeline](docs/project/timeline.md) links the individual commits and separates these
 records from current integration evidence.
 
-Required Linux runtime CI now passes at `dc4e64b`; separate Docker/performance
-gates and cross-process integration remain open. The three latest WASM `.cpp` files have missing
+Required Linux runtime CI now passes at `dc4e64b`; performance validation
+and cross-process integration remain open. The three latest WASM `.cpp` files have missing
 headers and no CMake integration in the audited snapshot. No new release or tag
 is declared by this changelog.
 
 ## v0.0.2 — 2026-07-29
 
+- **Withdrawn from recommended use on 2026-11-29:** the maintainer confirms this
+  release is unusable. The GitHub entry carries a prominent warning and is removed
+  from stable/latest selection; its original tag/commit remain for traceability.
 - Tag target: [`928aea4`](https://github.com/D-O-T-Solutions/smoframework/commit/928aea4157aa2342ec13abff422bd1493774ccf4).
 - [Published release](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2).
 - Release notes reported lint/test and DEB/TGZ packaging results at that time.

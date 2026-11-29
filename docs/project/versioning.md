@@ -2,10 +2,26 @@
 
 ## Current baseline
 
-Latest published release: **v0.0.2**. Current development: **Unreleased after v0.0.2**.
+Current development: **main / Unreleased**, targeting **v0.1.0-alpha.1**.
+There is **no usable published release**. Historical **v0.0.2** is marked
+unusable/withdrawn as of 2026-11-29 at the maintainer's request. Its tag and commit
+remain intact; the GitHub entry is flagged as a prerelease to remove it from
+stable/latest selection, not to retroactively claim a new release.
 The `v0.0.8-W4` commit label is a worklog marker, not a release. Root CMake's
 `0.0.5` is legacy build metadata pending reconciliation with a tested baseline.
 See the [timeline](./timeline.md) and root `CHANGELOG.md`.
+
+## Next planned milestone: v0.1.0-alpha.1
+
+This is an accepted target, not a created tag or available package. It covers the
+recovered Linux baseline and a reproducible authenticated two-node workflow from
+invitation through one permitted operation and its audit result. Native Windows
+support is not part of this first alpha's support claim.
+
+Before publishing, align CMake/CLI/package/image versions, validate the exact
+commit, resolve redistribution blockers and complete the release checklist below.
+Until that work is done, use a commit SHA when identifying a development build;
+the legacy CMake `0.0.5` does not establish a released version.
 
 ## Rules from this point forward
 

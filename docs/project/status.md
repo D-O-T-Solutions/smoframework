@@ -7,8 +7,10 @@ This is a repository audit, not a fresh runtime certification.
 Recovery work after that audit is recorded in [CI evidence](./ci-status.md).
 The full required Linux CI passes at `dc4e64b`, including Debug/Release tests with
 GCC 11 and Clang 14, both sanitizer jobs, PQC-off coverage and static analysis.
-RPM build/install/uninstall pass on Fedora 39 and 40. Docker runtime verification
-and the legacy performance harness remain separate open gates. This progress
+RPM build/install/uninstall pass on Fedora 39 and 40. Docker version/help and
+three-node identity/startup smoke also pass using the built `dc4e64b` image with
+the corrected authentication workflow. The legacy performance harness remains
+an open gate. This progress
 does not establish Windows support or a new release.
 
 ## What SMO is today
@@ -22,7 +24,8 @@ under development. Native Windows execution is not supported yet.
 
 | Evidence | Observed value | Meaning |
 | --- | --- | --- |
-| Latest published GitHub release | `v0.0.2`, 2026-07-29 | Published release, not current development completeness |
+| Historical GitHub release | `v0.0.2`, 2026-07-29; withdrawn 2026-11-29 | Unusable per maintainer; retained for history, no usable replacement published |
+| Current development / planned milestone | `main / Unreleased` → `v0.1.0-alpha.1` | Planned alpha after integration/release gates; no new tag created |
 | Root `CMakeLists.txt` | `project(smo VERSION 0.0.5)` | Packaging/build metadata |
 | Last baseline commit | `ac67a0b`, 2026-10-01 | Message: `feat(v0.0.8-W4): Solution 1 - Local Memory Definition & Export` |
 | Latest baseline CI inspected | [CI run 45005163135](https://github.com/D-O-T-Solutions/smoframework/actions/runs/45005163135), 2026-11-22 | Build, sanitizer, coverage and lint jobs failed; runtime tests were not reached in the build jobs |
@@ -57,7 +60,7 @@ has passed current CI, integration, security, or portability validation.
 ## Known gaps to carry forward
 
 - Linux core CI is recovered at the pinned commit above. Keep that matrix
-  passing while closing the separate Docker/performance and integration gates.
+  passing while closing the performance and cross-process integration gates.
 - The duplicate `liboqs` declaration has been removed during baseline recovery.
   The wrapper remains pinned at `0.16.0`; `WITH_PQC=OFF` now bypasses it. Fresh
   enabled/disabled Linux build/test CI now passes at `dc4e64b`; this does not
