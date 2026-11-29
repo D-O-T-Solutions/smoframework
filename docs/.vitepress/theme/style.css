@@ -36,6 +36,9 @@ body { font-size: 16px; min-width: 0; }
 .VPNavBarMenu, .vp-doc table, .vp-doc pre, .smo-horizontal-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .VPNavBarMenu::-webkit-scrollbar, .vp-doc table::-webkit-scrollbar, .vp-doc pre::-webkit-scrollbar, .smo-horizontal-scroll::-webkit-scrollbar { display: none; height: 0; }
 .smo-can-pan { cursor: grab; }
+.smo-can-pan :is(th, td, code, .line),
+.VPNavBarMenu.smo-can-pan > a,
+.VPNavBarMenu.smo-can-pan > .VPFlyout > button { cursor: grab; }
 .smo-dragging, .smo-dragging * { cursor: grabbing !important; user-select: none !important; }
 .VPNavBarMenu .VPFlyout > .menu {
   position: fixed;

@@ -12,7 +12,7 @@ version alignment and release gates. No new tag or usable package is published.
 ### Responsive documentation — 2026-11-30
 
 - Contain wide navigation, tables and code inside their own scrollable areas;
-  support mouse dragging, native touch/trackpad scrolling and keyboard access
+  support mouse dragging/wheel scrolling, native touch/trackpad scrolling and keyboard access
   while hiding horizontal scrollbars. Keep dropdowns and ordinary link clicks usable.
 - Remove the theme's minimum body width so narrow viewports retain the page layout.
 

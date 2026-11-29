@@ -94,6 +94,19 @@ export function useHorizontalScroll() {
       suppress = undefined;
     };
     const drag = event => { if (active) event.preventDefault(); };
+    const wheel = event => {
+      // Leave pinch/zoom, horizontal trackpads and dropdown scrolling native.
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.target.closest('.VPFlyout .menu')) return;
+      const element = event.target.closest('.smo-can-pan');
+      if (!element || !event.deltaY) return;
+      const unit = event.deltaMode === 1 ? 20 : event.deltaMode === 2 ? element.clientWidth : 1;
+      const next = Math.max(0, Math.min(element.scrollWidth - element.clientWidth, element.scrollLeft + event.deltaY * unit));
+      // At either edge, let the page continue scrolling vertically.
+      if (Math.abs(next - element.scrollLeft) < 0.5) return;
+      event.preventDefault();
+      element.scrollLeft = next;
+      positionMenus();
+    };
     const position = event => { if (event.target.closest('.VPNavBarMenu')) positionMenus(); };
     document.addEventListener('pointerdown', down);
     document.addEventListener('pointermove', move, { passive: false });
@@ -102,6 +115,7 @@ export function useHorizontalScroll() {
     document.addEventListener('lostpointercapture', finish);
     document.addEventListener('click', click, true);
     document.addEventListener('dragstart', drag);
+    document.addEventListener('wheel', wheel, { passive: false });
     document.addEventListener('pointerover', position);
     document.addEventListener('focusin', position);
     document.addEventListener('scroll', positionMenus, true);
@@ -124,6 +138,7 @@ export function useHorizontalScroll() {
       document.removeEventListener('lostpointercapture', finish);
       document.removeEventListener('click', click, true);
       document.removeEventListener('dragstart', drag);
+      document.removeEventListener('wheel', wheel);
       document.removeEventListener('pointerover', position);
       document.removeEventListener('focusin', position);
       document.removeEventListener('scroll', positionMenus, true);
