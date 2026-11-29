@@ -6,10 +6,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      platforms:
-        - linux/amd64
-        - linux/arm64
-    image: ghcr.io/smoframework/smo-node:0.0.5
+    image: ${SMO_IMAGE:-smoframework:local}
     hostname: node-a
     container_name: smo-node-a
     networks:
@@ -42,10 +39,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      platforms:
-        - linux/amd64
-        - linux/arm64
-    image: ghcr.io/smoframework/smo-node:0.0.5
+    image: ${SMO_IMAGE:-smoframework:local}
     hostname: node-b
     container_name: smo-node-b
     networks:
@@ -81,10 +75,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      platforms:
-        - linux/amd64
-        - linux/arm64
-    image: ghcr.io/smoframework/smo-node:0.0.5
+    image: ${SMO_IMAGE:-smoframework:local}
     hostname: node-c
     container_name: smo-node-c
     networks:

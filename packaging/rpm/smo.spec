@@ -3,8 +3,8 @@ Version:        0.0.5
 Release:        1%{?dist}
 Summary:        Secure Mesh Operation runtime
 
-License:        MIT
-URL:            https://github.com/smo-framework/smo
+License:        Apache-2.0
+URL:            https://github.com/D-O-T-Solutions/smoframework
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.20
@@ -88,6 +88,7 @@ fi
 %files
 %license LICENSE
 %doc README.md
+%{_datadir}/licenses/smo
 %{_bindir}/smo-node
 %{_bindir}/smo-cli
 %{_bindir}/smo

@@ -7,12 +7,12 @@ set(CPACK_RPM_PACKAGE_VERSION "${CPACK_PACKAGE_VERSION}")
 set(CPACK_RPM_PACKAGE_RELEASE "1")
 set(CPACK_RPM_PACKAGE_SUMMARY "${CPACK_PACKAGE_DESCRIPTION_SUMMARY}")
 set(CPACK_RPM_PACKAGE_DESCRIPTION_FILE "${CMAKE_SOURCE_DIR}/README.md")
-set(CPACK_RPM_PACKAGE_LICENSE "MIT")
+set(CPACK_RPM_PACKAGE_LICENSE "Apache-2.0")
 set(CPACK_RPM_PACKAGE_VENDOR "${CPACK_PACKAGE_VENDOR}")
 set(CPACK_RPM_PACKAGE_URL "${CPACK_PACKAGE_HOMEPAGE_URL}")
 
 # ── File naming ────────────────────────────────────────────────────────
-set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CPACK_RPM_PACKAGE_RELEASE}.${CMAKE_SYSTEM_PROCESSOR}")
+set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CPACK_RPM_PACKAGE_RELEASE}.${CMAKE_SYSTEM_PROCESSOR}.rpm")
 
 # ── Dependencies (Fedora/RHEL equivalents of DEB deps) ────────────────
 # libc6 >= 2.35 -> glibc >= 2.35 (Fedora 39+ has 2.38+)
@@ -48,7 +48,13 @@ set(CPACK_RPM_PACKAGE_MAINTAINER "${CPACK_PACKAGE_CONTACT}")
 set(CPACK_RPM_CHANGELOG_FILE "${CMAKE_SOURCE_DIR}/packaging/rpm/changelog")
 
 # ── Debug package ──────────────────────────────────────────────────────
-set(CPACK_RPM_DEBUGINFO_PACKAGE "ON")
+if(CMAKE_BUILD_TYPE MATCHES "^(Debug|RelWithDebInfo)$")
+    set(CPACK_RPM_DEBUGINFO_PACKAGE "ON")
+    # Must be shorter than the checkout path for debug source relocation.
+    set(CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX "/usr/src/debug/smo")
+else()
+    set(CPACK_RPM_DEBUGINFO_PACKAGE "OFF")
+endif()
 set(CPACK_STRIP_FILES "")
 
 # ── Compression ────────────────────────────────────────────────────────

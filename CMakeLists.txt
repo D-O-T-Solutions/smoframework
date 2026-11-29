@@ -148,6 +148,16 @@ install(EXPORT SMO
 )
 
 # ── Systemd service ──────────────────────────────────────────────────
+install(FILES LICENSE NOTICE THIRD_PARTY_NOTICES.md
+    DESTINATION share/licenses/smo
+)
+install(DIRECTORY third_party/licenses/
+    DESTINATION share/licenses/smo/third_party
+)
+install(FILES third_party/dependencies.json
+    DESTINATION share/licenses/smo/third_party
+)
+
 install(FILES
     ${CMAKE_SOURCE_DIR}/scripts/smo-node.service
     DESTINATION lib/systemd/system
@@ -170,9 +180,9 @@ install(FILES
 set(CPACK_PACKAGE_NAME "smo")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Secure Mesh Operation runtime")
-set(CPACK_PACKAGE_VENDOR "SMO Contributors")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/smo-framework/smo")
-set(CPACK_PACKAGE_CONTACT "SMO Team <smo@example.com>")
+set(CPACK_PACKAGE_VENDOR "Distributed Offensive Technology Solutions")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/D-O-T-Solutions/smoframework")
+set(CPACK_PACKAGE_CONTACT "dotlinux26 <0206canh@gmail.com>")
 set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CMAKE_SYSTEM_PROCESSOR}")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE")
 set(CPACK_RESOURCE_FILE_README "${CMAKE_SOURCE_DIR}/README.md")

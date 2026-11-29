@@ -36,6 +36,9 @@ RUN mkdir -p /src/smoframework/build && \
     # Verify binary works
     /src/smoframework/build/cmd/smo-node/smo-node --version
 
+# Distroless has no shell. Prepare writable data directories in the builder.
+RUN install -d -m 0755 /opt/smo-runtime/data /opt/smo-runtime/mesh /opt/smo-runtime/config
+
 # =========================================================================
 # RUNTIME STAGE (distroless)
 # =========================================================================
@@ -43,9 +46,12 @@ FROM gcr.io/distroless/cc-debian12:nonroot AS runtime
 
 # Copy smo-node binary from builder
 COPY --from=builder /src/smoframework/build/cmd/smo-node/smo-node /usr/local/bin/smo-node
+COPY --from=builder /src/smoframework/LICENSE /src/smoframework/NOTICE /src/smoframework/THIRD_PARTY_NOTICES.md /usr/share/licenses/smo/
+COPY --from=builder /src/smoframework/third_party/licenses/ /usr/share/licenses/smo/third_party/
 
-# Create necessary directories
-RUN mkdir -p /var/lib/smo /var/lib/smo-mesh /etc/smo
+COPY --from=builder --chown=65532:65532 /opt/smo-runtime/data/ /var/lib/smo/
+COPY --from=builder --chown=65532:65532 /opt/smo-runtime/mesh/ /var/lib/smo-mesh/
+COPY --from=builder --chown=65532:65532 /opt/smo-runtime/config/ /etc/smo/
 
 # Use nonroot user (UID 65532)
 USER nonroot:nonroot
