@@ -89,15 +89,19 @@ jobs:
       - name: Build benchmarks
         run: cmake --build build-bench --target tcp_sessions_benchmark udp_targets_benchmark gossip_benchmark anti_entropy_benchmark
 
+      - name: Stage benchmark executables
+        run: |
+          install -Dm755 build-bench/bench/tcp_sessions/tcp_sessions_benchmark artifact-bin/tcp_sessions_benchmark
+          install -Dm755 build-bench/bench/udp_targets/udp_targets_benchmark artifact-bin/udp_targets_benchmark
+          install -Dm755 build-bench/bench/gossip_throughput/gossip_benchmark artifact-bin/gossip_benchmark
+          install -Dm755 build-bench/bench/anti_entropy/anti_entropy_benchmark artifact-bin/anti_entropy_benchmark
+
       - name: Upload benchmark binaries
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-binaries
-          path: |
-            build-bench/bench/tcp_sessions/tcp_sessions_benchmark
-            build-bench/bench/udp_targets/udp_targets_benchmark
-            build-bench/bench/gossip_throughput/gossip_benchmark
-            build-bench/bench/anti_entropy/anti_entropy_benchmark
+          path: artifact-bin/
+          if-no-files-found: error
 
   # ── Run Benchmarks ───────────────────────────────────────────────────
   run-benchmarks:
