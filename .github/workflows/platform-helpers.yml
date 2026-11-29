@@ -1,0 +1,86 @@
+name: Platform Helpers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tooling/**'
+      - 'tests/unit/tooling/**'
+      - 'cmd/smo*/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/platform-helpers.yml'
+  pull_request:
+    paths:
+      - 'tooling/**'
+      - 'tests/unit/tooling/**'
+      - 'cmd/smo*/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/platform-helpers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-helpers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Helpers / ${{ matrix.os }} / ${{ matrix.compiler }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            compiler: g++-11
+          - os: ubuntu-22.04
+            compiler: clang++-14
+          - os: windows-latest
+            compiler: MSVC
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux helper build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake ninja-build g++-11 clang-14 libx11-dev xvfb xauth
+      - name: Configure Linux helpers with sanitizers
+        if: runner.os == 'Linux'
+        run: >-
+          cmake -S tooling/platform -B build/helpers -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
+          -DSMO_HELPERS_SANITIZERS=ON
+      - name: Configure Windows helpers
+        if: runner.os == 'Windows'
+        run: cmake -S tooling/platform -B build/helpers
+      - name: Build helpers
+        run: cmake --build build/helpers --config Release --parallel 4
+      - name: Verify editing, history, streams and isolated console behavior
+        run: ctest --test-dir build/helpers -C Release --output-on-failure --output-junit helper-tests.xml
+      - name: Verify native X11 clipboard across processes
+        if: runner.os == 'Linux'
+        run: xvfb-run -a ./build/helpers/smo_test_clipboard --native
+      - name: Verify native Windows clipboard across processes
+        if: runner.os == 'Windows'
+        run: ./build/helpers/Release/smo_test_clipboard.exe --native
+      - name: Verify Linux build without X11
+        if: runner.os == 'Linux'
+        run: |
+          cmake -S tooling/platform -B build/headless -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} \
+            -DSMO_HELPERS_WITH_X11=OFF
+          cmake --build build/headless --parallel 4
+          ctest --test-dir build/headless --output-on-failure
+      - name: Upload helper verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: helpers-${{ matrix.os }}-${{ matrix.compiler }}
+          path: |
+            build/helpers/helper-tests.xml
+            build/helpers/Testing/Temporary/LastTest.log
+            build/headless/Testing/Temporary/LastTest.log
+          retention-days: 14

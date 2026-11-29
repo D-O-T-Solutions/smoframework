@@ -30,7 +30,6 @@ add_subdirectory(third_party/monocypher)
 if(WITH_PQC)
     add_subdirectory(third_party/liboqs)
 endif()
-add_subdirectory(third_party/clipboard)
 
 # Restore BUILD_TESTING after liboqs forces it OFF
 set(BUILD_TESTING ON CACHE BOOL "" FORCE)
@@ -121,7 +120,7 @@ install(TARGETS
     smo_core smo_protocol smo_transport smo_trust smo_acl
     smo_storage smo_contract smo_compiler smo_runtime
     smo_federation
-    smo_blake3_provider smo_blake3 smo_monocypher smo_clipboard
+    smo_blake3_provider smo_blake3 smo_monocypher smo_clipboard smo_line_editor
     smo_suite1_classical smo_suite2_modern
     ARCHIVE DESTINATION lib
     LIBRARY DESTINATION lib

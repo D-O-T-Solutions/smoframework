@@ -1,9 +1,23 @@
 # Clipboard and readline helper provenance trace
 
 Reviewed **2026-11-29**, source snapshot `8566d61`. This records a bounded
-repository/history and Internet search for LIC-02. Both helpers already exist in
-source and are built into CLI/tooling paths. Their implementation presence and
+repository/history and Internet search for LIC-02. At that snapshot both helpers
+existed and were built into CLI/tooling paths. Their implementation presence and
 their provenance/licensing evidence are separate questions.
+
+## Current disposition
+
+The maintainer chose to remove both old helpers after this search. Their six
+files and build references are removed from the current tree. Freshly authored
+project-owned replacements live in `tooling/platform`, with Apache-2.0 headers,
+Linux/Windows behavior checks and [documented contracts](../development/platform-helpers.md).
+They were authored from consumer requirements and OS APIs without reading or
+copying the retired implementations; this is not a formal clean-room certification.
+
+The hashes and introduction references below describe retired historical blobs,
+not current source files. Their historical origin remains unresolved; Git history
+and the dependency register's `retiredDependencies` retain that fact. Native CI
+verification of the replacement is still in progress.
 
 ## Confirmed repository history
 

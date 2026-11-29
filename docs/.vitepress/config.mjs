@@ -82,6 +82,7 @@ export default defineConfig({
       { text: 'DEVELOP', items: [
         { text: 'Repository layout', link: '/development/repository-layout' },
         { text: 'Windows + Linux workflow', link: '/development/workflow' },
+        { text: 'Platform helpers', link: '/development/platform-helpers' },
         { text: 'API & extension points', link: '/api/' },
         { text: 'Maintaining the docs', link: '/development/documentation' }
       ] },

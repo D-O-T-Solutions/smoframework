@@ -22,7 +22,9 @@ Do not upgrade cryptographic dependencies as an incidental cleanup. Changes need
 their own compatibility/security review and tests. liboqs is pinned once at `0.16.0`
 in its wrapper and is fetched only when `WITH_PQC=ON`.
 
-`clipboard/` and `readline/` need provenance review. The latter is a small
-readline-compatible implementation; its name alone does not establish that it is
-GNU Readline or establish GPL applicability. Preserve that uncertainty until its
-origin is confirmed.
+The former `clipboard/` and `readline/` helpers were removed from the current
+tree/build and replaced with newly authored project modules in `tooling/platform`.
+Their unresolved historical provenance is preserved in `retiredDependencies`
+and the [trace](../docs/project/helper-provenance.md); removal does not retroactively
+establish their origin or license. New helper behavior, optional system Xlib and
+verification commands are in the [platform guide](../docs/development/platform-helpers.md).

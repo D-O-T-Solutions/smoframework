@@ -43,6 +43,12 @@ Linux milestone: required checks must pass together on one recorded commit.
 
 ### Pinned runs
 
+- [RPM build at `5f7a2cf`](https://github.com/diofteso/smoframework/actions/runs/46236186124)
+  and [Fedora 39/40 installation](https://github.com/diofteso/smoframework/actions/runs/46236709754):
+  both distributions pass. Installed packages exclude upstream GTest/GMock/benchmark
+  development artifacts; all 18 known license/notice copies match source-generated
+  SHA-256 manifests. This closes the bounded LIC-04 defect, not the remaining
+  provenance or selected implementation attribution gaps.
 - [Recovery at `25e78d5`](https://github.com/diofteso/smoframework/actions/runs/46223116910):
   build succeeds, but CTest still fails in E2E (registry null access) and one HSM
   fixture assertion that still assumed the old mock signature length.

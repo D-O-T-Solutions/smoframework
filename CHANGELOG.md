@@ -20,6 +20,13 @@ version alignment and release gates. No new tag or usable package is published.
 
 ### Consistency and verification audit — 2026-11-29
 
+- Replace the two unclear-origin clipboard/readline helpers with newly authored
+  project modules under `tooling/platform`; retain the historical provenance trace.
+  Add native Linux/Windows component tests and integrate the line editor into both
+  CLI targets. Native CI evidence is tracked in the platform helper guide.
+- Verify the bounded RPM scope/notice-hash repair on Fedora 39 and 40 at `5f7a2cf`.
+- Verify the hosted runner's preinstalled Docker Compose instead of attempting
+  to reinstall a package after that runner removed its Docker apt repository.
 - Record the maintainer's priority in ADR 0002: control, consistency, safety and
   verification precede further feature growth.
 - Complete a bounded read-only review of licensing/provenance, architecture/API

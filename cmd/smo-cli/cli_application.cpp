@@ -24,12 +24,14 @@
 #include <sstream>
 #include <iomanip>
 #include <algorithm>
-#include <readline/readline.h>
-#include <readline/history.h>
+#include "tooling/platform/line_editor.hpp"
 #include <signal.h>
+#ifdef _WIN32
+#include <process.h>
+#else
 #include <unistd.h>
-#include <termios.h>
-#include <fcntl.h>
+#include <pwd.h>
+#endif
 #include <filesystem>
 #include <cstdlib>
 
@@ -42,7 +44,6 @@
 #include <cmath>
 #include <cerrno>
 #include <cctype>
-#include <pwd.h>
 
 namespace smo {
 
@@ -53,7 +54,6 @@ namespace smo {
         std::unique_ptr<IntentParser> parser_;
         bool running_ = true;
         bool interactive_ = false;
-        struct termios orig_termios_;
 
         static constexpr const char* kCommands_[] = {
             "ls",     "cd",       "pwd",        "info",     "exec",    "ping",       "ps",      "kill",   "top",
@@ -64,44 +64,42 @@ namespace smo {
 
         Impl() { parser_ = std::make_unique<IntentParser>(); }
 
-        Result<void> init(const std::string& data_dir) { return context_.initialize(data_dir); }
-
-        // ---- Auto-complete ----
-        static char* command_generator(const char* text, int state)
+        static int current_process_id()
         {
-            static int idx;
-            if (state == 0)
-                idx = 0;
-            while (kCommands_[idx])
-            {
-                const char* cmd = kCommands_[idx++];
-                size_t len = strlen(text);
-                if (strncmp(cmd, text, len) == 0)
-                {
-                    return strdup(cmd);
-                }
-            }
-            return nullptr;
+#ifdef _WIN32
+            return _getpid();
+#else
+            return static_cast<int>(getpid());
+#endif
         }
 
-        static char** completer(const char* text, int, int)
+        Result<void> init(const std::string& data_dir)
         {
-            rl_attempted_completion_over = 1;
-            return rl_completion_matches(text, command_generator);
+            return context_.initialize(data_dir);
         }
 
         // ---- REPL ----
         Result<int> run_repl()
         {
-            rl_attempted_completion_function = completer;
-            rl_bind_key('\t', rl_complete);
-
-            std::string hist_file = std::string(getenv("HOME")) + "/.smo_history";
-            read_history(hist_file.c_str());
-
-            signal(SIGINT, handle_sigint);
-            signal(SIGTERM, handle_sigterm);
-            signal(SIGTSTP, SIG_IGN);
+            std::vector<std::string> commands;
+            for (const char* command : kCommands_)
+                if (command)
+                    commands.emplace_back(command);
+            console::LineEditor editor(std::move(commands));
+            const char* home = std::getenv("HOME");
+#ifdef _WIN32
+            if (!home || !*home)
+                home = std::getenv("USERPROFILE");
+#endif
+            std::filesystem::path hist_file;
+            if (home && *home)
+            {
+                hist_file = std::filesystem::path(home) / ".smo_history";
+                const auto error = editor.history().load(hist_file);
+                if (error && error != std::errc::no_such_file_or_directory)
+                    std::cerr << "History: " << error.message() << '\n';
+            }
+            int exit_code = 0;
 
             std::cout << "\n"
                       << "  ╔══════════════════════════════════════╗\n"
@@ -112,29 +110,43 @@ namespace smo {
                       << std::endl;
 
             interactive_ = true;
-            tcgetattr(STDIN_FILENO, &orig_termios_);
 
             while (running_)
             {
                 std::string prompt = context_.get_prompt();
-                char* line = readline(prompt.c_str());
-                if (!line)
+                auto line = editor.read_line(prompt);
+                if (line.status == console::ReadStatus::interrupted)
+                    continue;
+                if (line.status == console::ReadStatus::error)
+                {
+                    std::cerr << "Input: " << line.error.message() << '\n';
+                    exit_code = 1;
                     break;
-
-                std::string input(line);
-                free(line);
+                }
+                if (line.status == console::ReadStatus::terminated)
+                {
+                    exit_code = 128 + line.signal;
+                    break;
+                }
+                if (line.status == console::ReadStatus::eof)
+                    break;
+                std::string input = std::move(line.line);
 
                 if (input.empty())
                     continue;
 
-                add_history(input.c_str());
+                editor.history().add(input);
                 context_.add_history(input);
 
                 if (input == "exit" || input == "quit")
                     break;
                 if (input == "clear")
                 {
+#ifdef _WIN32
+                    (void)std::system("cls");
+#else
                     (void)std::system("clear");
+#endif
                     continue;
                 }
 
@@ -153,11 +165,12 @@ namespace smo {
                 }
             }
 
-            write_history(hist_file.c_str());
-            tcsetattr(STDIN_FILENO, TCSANOW, &orig_termios_);
+            if (!hist_file.empty())
+                if (const auto error = editor.history().save(hist_file))
+                    std::cerr << "History: " << error.message() << '\n';
 
             std::cout << "Bye." << std::endl;
-            return 0;
+            return exit_code;
         }
 
         Result<int> run_command(const std::vector<std::string>& args)
@@ -185,18 +198,6 @@ namespace smo {
         }
 
     private:
-        static void handle_sigint(int)
-        {
-            rl_free_line_state();
-            rl_cleanup_after_signal();
-            rl_line_buffer[0] = '\0';
-            rl_on_new_line();
-            rl_replace_line("", 0);
-            rl_redisplay();
-        }
-
-        static void handle_sigterm(int) {}
-
         Result<int> execute_intent(const Intent& intent)
         {
             switch (intent.type)
@@ -274,7 +275,10 @@ namespace smo {
 
         // ---- Per-command --help ----
 
-        bool wants_help(const Intent& intent) const { return intent.flags.count("help") != 0; }
+        bool wants_help(const Intent& intent) const
+        {
+            return intent.flags.count("help") != 0;
+        }
 
         std::string command_help(const std::string& cmd) const
         {
@@ -1379,8 +1383,9 @@ namespace smo {
 
                     get_crypto(smo::kSuiteClassical);
                     std::string data_dir = context_.get_data_dir().empty() ? home + "/node" : context_.get_data_dir();
-                    std::string node_name = context_.get_node_name().empty() ? "node-" + std::to_string(getpid())
-                                                                             : context_.get_node_name();
+                    std::string node_name = context_.get_node_name().empty()
+                                                ? "node-" + std::to_string(current_process_id())
+                                                : context_.get_node_name();
                     uint16_t port = static_cast<uint16_t>(context_.get_port().value_or(5454));
 
                     auto result = smo::enroll::run_join_command(token, data_dir, node_name, port, "");
@@ -2917,6 +2922,7 @@ namespace smo {
 
         // ---- Local (offline) process operations ----
 
+#ifndef _WIN32
         struct LocalProcStat
         {
             long pid = 0;
@@ -3096,6 +3102,14 @@ namespace smo {
             std::cerr << "Unknown process operation: " << cmd << "\n";
             return 1;
         }
+
+#else
+        Result<int> handle_local_process(const Intent&)
+        {
+            std::cerr << "Local process monitoring requires Linux /proc; use a connected node for process commands.\n";
+            return 1;
+        }
+#endif
 
         static std::pair<std::string, std::unordered_map<std::string, std::string>>
         map_cli_to_contract(const Intent& intent)

@@ -31,21 +31,26 @@ license texts; unresolved provenance and release-packaging work is tracked in
 
 sqlite3.c records Fossil 96c92aba00c8375bc32fafcdf12429c58bd8; full upstream comparison pending
 
-## Clipboard helper
+## Retired local helpers
 
-- Version/ref: Unresolved
-- Delivery / scope: vendored-or-local-unresolved / runtime
-- License evidence: MIT (SPDX header only)
+The former `third_party/clipboard` and `third_party/readline` sources were removed
+from the current tree and build on 2026-11-29. Their original provenance remains
+unresolved in Git history; see [the bounded trace](docs/project/helper-provenance.md)
+and `retiredDependencies` in the dependency register. No retroactive licensing
+claim is made for those old sources.
 
-clipboard.cpp SPDX header; author/upstream and standalone grant unresolved
+The replacement modules in `tooling/platform` are newly authored project code
+under Apache-2.0, attributed to Nguyen Duc Canh and Distributed Offensive
+Technology Solutions. They do not provide or embed GNU Readline.
 
-## Readline-compatible helper
+## Optional system Xlib
 
-- Version/ref: Unresolved
-- Delivery / scope: vendored-or-local-unresolved / runtime
-- License evidence: Unresolved
-
-No upstream/version/license header found; do not infer GNU Readline origin from API names
+The Linux clipboard backend uses installed Xlib headers and dynamically loads
+the system's `libX11.so.6`. SMO does not vendor or package this library or its
+headers. Applicable terms and exact versions must be captured from the system
+package when preparing a release environment. The backend can be disabled with
+`SMO_HELPERS_WITH_X11=OFF`; [behavior and limits](docs/development/platform-helpers.md)
+are documented separately.
 
 ## liboqs
 

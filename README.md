@@ -52,6 +52,10 @@ The current runtime targets **Linux**. Development can take place on Windows or
 Linux, with source shared through Git and runtime checks handled by the existing
 CI/CD. Native Windows support is a planned engineering workstream.
 
+The first isolated [platform helpers](docs/development/platform-helpers.md)
+provide a native Linux/Windows line editor and clipboard boundary with dedicated
+component CI. This does not yet port the complete runtime to Windows.
+
 > [!IMPORTANT]
 > **Unreleased development.** Historical release [v0.0.2](https://github.com/diofteso/smoframework/releases/tag/v0.0.2)
 > is unusable and withdrawn from recommended use. Required Linux CI is recovered;

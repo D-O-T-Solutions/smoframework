@@ -185,32 +185,6 @@
       "licenseEvidence": "https://www.sqlite.org/copyright.html"
     },
     {
-      "name": "Clipboard helper",
-      "version": null,
-      "delivery": "vendored-or-local-unresolved",
-      "scope": "runtime",
-      "upstream": null,
-      "license": "MIT (SPDX header only)",
-      "review": "provenance-unresolved",
-      "paths": [
-        "third_party/clipboard"
-      ],
-      "evidence": "clipboard.cpp SPDX header; author/upstream and standalone grant unresolved"
-    },
-    {
-      "name": "Readline-compatible helper",
-      "version": null,
-      "delivery": "vendored-or-local-unresolved",
-      "scope": "runtime",
-      "upstream": null,
-      "license": null,
-      "review": "provenance-unresolved",
-      "paths": [
-        "third_party/readline"
-      ],
-      "evidence": "No upstream/version/license header found; do not infer GNU Readline origin from API names"
-    },
-    {
       "name": "liboqs",
       "version": "0.16.0",
       "delivery": "FetchContent",
@@ -498,6 +472,56 @@
         "sha256NormalizedLF": "24526b61784870909780321dac50fcd3a33ff0bdfd507549dd63163899237bd1",
         "upstream": "npm package sanitize-html@2.18.2 LICENSE"
       }
+    },
+    {
+      "name": "Xlib (libX11)",
+      "version": null,
+      "delivery": "external-system (optional)",
+      "scope": "linux-clipboard",
+      "upstream": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+      "license": "System package terms; no library or headers vendored in SMO",
+      "review": "system-package-inventory-pending",
+      "declarations": [
+        {
+          "path": "tooling/platform/CMakeLists.txt",
+          "ref": "find_path(SMO_X11_INCLUDE_DIR X11/Xlib.h)"
+        }
+      ],
+      "evidence": "Official system headers used at build time; libX11.so.6 loaded dynamically only when available. Exact package versions/terms belong in release environment evidence; headless builds may disable this backend."
+    }
+  ],
+  "retiredDependencies": [
+    {
+      "name": "Clipboard helper",
+      "version": null,
+      "delivery": "vendored-or-local-unresolved",
+      "scope": "runtime",
+      "upstream": null,
+      "license": "MIT (SPDX header only)",
+      "review": "provenance-unresolved",
+      "paths": [
+        "third_party/clipboard"
+      ],
+      "evidence": "clipboard.cpp SPDX header; author/upstream and standalone grant unresolved",
+      "disposition": "Removed from the current tree and build on 2026-11-29; original provenance remains unresolved in Git history.",
+      "replacement": "Fresh project-owned modules in tooling/platform; see docs/development/platform-helpers.md",
+      "evidenceTrace": "docs/project/helper-provenance.md"
+    },
+    {
+      "name": "Readline-compatible helper",
+      "version": null,
+      "delivery": "vendored-or-local-unresolved",
+      "scope": "runtime",
+      "upstream": null,
+      "license": null,
+      "review": "provenance-unresolved",
+      "paths": [
+        "third_party/readline"
+      ],
+      "evidence": "No upstream/version/license header found; do not infer GNU Readline origin from API names",
+      "disposition": "Removed from the current tree and build on 2026-11-29; original provenance remains unresolved in Git history.",
+      "replacement": "Fresh project-owned modules in tooling/platform; see docs/development/platform-helpers.md",
+      "evidenceTrace": "docs/project/helper-provenance.md"
     }
   ]
 }

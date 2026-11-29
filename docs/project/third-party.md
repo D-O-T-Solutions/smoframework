@@ -18,14 +18,14 @@ transitive versions. This is not a complete binary SBOM or a vulnerability audit
 | BLAKE3 | 1.3.3 | Apache-2.0 OR CC0-1.0 | All 14 vendored C/header/assembly files match the 1.3.3 upstream tag after LF normalization |
 | Monocypher | 4.0.2 | BSD-2-Clause OR CC0-1.0 | Both vendored source/header files match upstream 4.0.2 after LF normalization; the source itself says `__git__` |
 | SQLite | 3.46.0 | Public-domain dedication in source/upstream | Version and Fossil check-in observed in amalgamation; full upstream byte comparison remains pending |
-| Clipboard helper | Unversioned | `clipboard.cpp` says SPDX MIT | Author/upstream and standalone copyright/license text not established |
-| Readline-compatible helper | Unversioned | No standalone license/provenance header found | Origin must be confirmed; do not infer GNU Readline/GPL just from the name |
 
 The [helper provenance trace](./helper-provenance.md) records introduction
 commits, file identities and actual Internet/upstream comparisons. No exact
-external source citation was recovered within the searched scope; LIC-02 stays
-open. Both helpers are already built; the readline-compatible helper is a minimal
-stub whose history/key-binding functions do not establish full readline behavior.
+external source citation was recovered within the searched scope. The maintainer
+chose removal: both old helpers are retired from the current tree/build and
+recorded in `retiredDependencies`. Newly authored Apache-2.0 project modules in
+`tooling/platform` replace them. Their [Linux/Windows contracts and verification](../development/platform-helpers.md)
+are separate from the unresolved historical origin; CI verification is in progress.
 
 The corrected BLAKE3 and Monocypher expressions preserve the dual-license options
 in their upstream texts. SQLite's deliverable library is dedicated to the public
@@ -36,6 +36,7 @@ domain; it is not relabeled as MIT or Apache. See
 
 | Component | Declared ref | Evidence / follow-up |
 | --- | --- | --- |
+| Xlib (optional Linux clipboard) | Installed headers; runtime `libX11.so.6` | External system package, dynamically loaded; not vendored. Capture exact package versions/terms for release evidence; no-X11 build is supported |
 | liboqs | `0.16.0`, gated by `WITH_PQC` | MIT generally; algorithm/submodule-specific terms also apply. Single wrapper declaration; review selected algorithm licenses |
 | yaml-cpp | `yaml-cpp-0.7.0` | MIT text copied from that tag |
 | fmt | `11.0.2` | Upstream permissive license text includes its project-specific exception; preserve exact text |
@@ -77,17 +78,18 @@ the site build. In the source checkout, run the production build to generate the
 ## Release blockers and next actions
 
 The [first scoped audit](./audit-2026-11-29.md#licensing-and-artifact-evidence)
-confirms the unresolved helpers are built/distributed, selected implementation
-attribution still needs review, and the RPM also ships upstream test/benchmark
-headers. Current artifact notice checks establish top-level file presence, not
-complete component-by-component coverage. Track LIC-01 through LIC-04 in the
-[gap register](./quality-audit.md).
+confirmed the unresolved helpers were built/distributed, selected implementation
+attribution needed review, and the old RPM shipped upstream test/benchmark
+headers. The bounded LIC-04 repair is now verified at `5f7a2cf`: [Fedora 39/40
+install checks](https://github.com/diofteso/smoframework/actions/runs/46236709754)
+reject those development artifacts and validate all 18 known notice-copy hashes
+against the producing source. This does not establish complete component-by-component
+legal coverage. Track LIC-01 through LIC-04 in the [gap register](./quality-audit.md).
 
-1. Confirm clipboard helper authorship/upstream and the intended MIT grant. The SPDX
-   tag alone is the evidence currently present; no author or grant is invented here.
-2. Confirm the readline-compatible helper's origin and license. If project-owned,
-   record that explicitly with author approval; otherwise preserve upstream terms
-   or replace it through a reviewed change.
+1. Complete native Linux/Windows verification of the fresh clipboard replacement;
+   preserve the retired helper's unresolved historical source/grant evidence.
+2. Complete editor/CLI integration checks for the fresh line editor; preserve the
+   retired readline-compatible stub's unresolved provenance without relabeling it.
 3. Compare SQLite's complete vendored set to the recorded upstream release and
    record any local patches.
 4. Verify liboqs feature selection, then assemble the applicable selected
