@@ -70,9 +70,9 @@ set(CATCH_INSTALL_HELPERS OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(Catch2)
 
 # Keep dependency self-tests enabled and distinct from SMO behavior suites.
-# Directory labels cover configured tests and nested subdirectories without
-# editing fetched files (supported since CMake 3.10). The inventory gate rejects
-# any discovered tests lacking a scope label.
+# Label already-configured nested directories without editing fetched files.
+# The inventory gate rejects any tests still lacking a scope label.
+include("${CMAKE_CURRENT_LIST_DIR}/TestScopes.cmake")
 set(smo_test_dependencies yaml-cpp gtest fmt spdlog simdjson benchmark catch2)
 if(WITH_PQC)
     list(APPEND smo_test_dependencies liboqs)
@@ -81,7 +81,7 @@ foreach(smo_test_dependency IN LISTS smo_test_dependencies)
     FetchContent_GetProperties(${smo_test_dependency}
         SOURCE_DIR smo_test_source POPULATED smo_test_populated)
     if(smo_test_populated)
-        set_property(DIRECTORY "${smo_test_source}" APPEND PROPERTY LABELS upstream)
+        smo_label_upstream_tests("${smo_test_source}")
     endif()
 endforeach()
 unset(smo_test_dependencies)

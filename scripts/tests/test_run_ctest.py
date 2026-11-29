@@ -175,7 +175,7 @@ class RunnerTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("cmake") and shutil.which("ctest"), "CMake/CTest not installed")
 class CTestIntegrationTests(unittest.TestCase):
-    def test_directory_labels_reach_subdirectories_and_real_upstream_failure_propagates(self):
+    def test_existing_nested_dependency_needs_recursive_labels_and_failure_propagates(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "source"
@@ -185,7 +185,12 @@ class CTestIntegrationTests(unittest.TestCase):
             (source / "CMakeLists.txt").write_text(
                 'cmake_minimum_required(VERSION 3.20)\nproject(scope_fixture NONE)\nenable_testing()\n'
                 'add_subdirectory(project-tests)\nadd_subdirectory(dependency)\n'
-                'set_property(DIRECTORY dependency PROPERTY LABELS upstream)\n', encoding="utf-8")
+                f'include("{(ROOT / "cmake" / "TestScopes.cmake").as_posix()}")\n'
+                'if(RECURSIVE_UPSTREAM_LABELS)\n'
+                '  smo_label_upstream_tests("${CMAKE_CURRENT_SOURCE_DIR}/dependency")\n'
+                'else()\n'
+                '  set_property(DIRECTORY dependency APPEND PROPERTY LABELS upstream)\n'
+                'endif()\n', encoding="utf-8")
             (source / "project-tests" / "CMakeLists.txt").write_text(
                 'set_property(DIRECTORY PROPERTY LABELS smo)\nadd_subdirectory(nested)\n', encoding="utf-8")
             nested = source / "project-tests" / "nested"
@@ -194,6 +199,14 @@ class CTestIntegrationTests(unittest.TestCase):
                 'add_test(NAME platform_clipboard COMMAND "${CMAKE_COMMAND}" -E true)\n'
                 'add_test(NAME platform_line_editor COMMAND "${CMAKE_COMMAND}" -E true)\n', encoding="utf-8")
             (source / "dependency" / "CMakeLists.txt").write_text(
+                'add_test(NAME dependency-root-check COMMAND "${CMAKE_COMMAND}" -E true)\n'
+                'add_subdirectory(nested)\n', encoding="utf-8")
+            dependency_nested = source / "dependency" / "nested"
+            dependency_nested.mkdir()
+            (dependency_nested / "CMakeLists.txt").write_text('add_subdirectory(deeper)\n', encoding="utf-8")
+            dependency_deeper = dependency_nested / "deeper"
+            dependency_deeper.mkdir()
+            (dependency_deeper / "CMakeLists.txt").write_text(
                 'add_test(NAME dependency-check COMMAND "${CMAKE_COMMAND}" -E false)\n', encoding="utf-8")
             build = root / "build"
             configure_command = ["cmake", "-S", str(source), "-B", str(build)]
@@ -202,15 +215,34 @@ class CTestIntegrationTests(unittest.TestCase):
             configured = subprocess.run(configure_command, capture_output=True, text=True)
             self.assertEqual(configured.returncode, 0, configured.stdout + configured.stderr)
             report_dir = root / "reports"
-            result = subprocess.run(
-                [os.sys.executable, "-B", str(ROOT / "scripts" / "run-ctest.py"), "--build-dir", str(build),
-                 "--profile", "platform", "--report-dir", str(report_dir)], capture_output=True, text=True)
+            runner_command = [
+                os.sys.executable, "-B", str(ROOT / "scripts" / "run-ctest.py"), "--build-dir", str(build),
+                "--profile", "platform", "--report-dir", str(report_dir),
+            ]
+            # Reproduce the dependency-root-only strategy: descendants already
+            # processed by add_subdirectory do not inherit a later root label.
+            rejected = subprocess.run(runner_command, capture_output=True, text=True)
+            self.assertEqual(rejected.returncode, 1, rejected.stdout + rejected.stderr)
+            old_summary = json.loads((report_dir / "summary.json").read_text(encoding="utf-8"))
+            self.assertFalse(old_summary["inventory_valid"])
+            self.assertIn("dependency-check: expected exactly one scope label", old_summary["error"])
+            self.assertFalse((report_dir / "smo.log").exists(), "Invalid inventory must execute no tests")
+            old_inventory = json.loads((report_dir / "inventory.json").read_text(encoding="utf-8"))
+            root_check = next(test for test in old_inventory["tests"] if test["name"] == "dependency-root-check")
+            self.assertIn({"name": "LABELS", "value": ["upstream"]}, root_check["properties"])
+
+            # The compatible repair visits every already-configured directory;
+            # no TEST/DIRECTORY property API introduced in CMake 3.28 is used.
+            configured = subprocess.run(
+                configure_command + ["-DRECURSIVE_UPSTREAM_LABELS=ON"], capture_output=True, text=True)
+            self.assertEqual(configured.returncode, 0, configured.stdout + configured.stderr)
+            result = subprocess.run(runner_command, capture_output=True, text=True)
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             summary = json.loads((report_dir / "summary.json").read_text(encoding="utf-8"))
             self.assertTrue(summary["inventory_valid"])
             self.assertEqual(summary["scopes"]["smo"]["count"], 2)
             self.assertEqual(summary["scopes"]["smo"]["status"], "passed")
-            self.assertEqual(summary["scopes"]["upstream"]["count"], 1)
+            self.assertEqual(summary["scopes"]["upstream"]["count"], 2)
             self.assertEqual(summary["scopes"]["upstream"]["status"], "failed")
             for scope in RUNNER.SCOPES:
                 self.assertTrue((report_dir / f"{scope}.log").exists())
