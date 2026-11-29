@@ -141,3 +141,11 @@ Transitive versions in lockfile; installed-package license bundle generated duri
 - Exact license text: [third_party/licenses/lucide.txt](third_party/licenses/lucide.txt)
 
 The published documentation attribution bundle includes this license. No CDN is used.
+
+## Unconfigured Wasmtime reference
+
+The incomplete WASM source includes `wasmtime.h`, but no configured Wasmtime
+version or integrated SDK is present. Version-specific provenance and licensing
+remain unresolved; this is a source reference rather than a declared shipped dependency.
+See the [dependency register](third_party/dependencies.json) and
+[history reconstruction](docs/project/timeline.md).
