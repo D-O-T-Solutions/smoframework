@@ -47,9 +47,13 @@ Linux milestone: required checks must pass together on one recorded commit.
   reaches the installed CLI but fails with SIGILL (exit 132) on Fedora 39/40.
   The inherited Release flags unconditionally selected the build host's CPU with
   `-march=native -mtune=native`, which is incompatible with a portable package
-  contract. Release builds now use the compiler's default CPU baseline. Rebuilt
-  package validation is pending; this does not yet establish the exact faulting
-  instruction or a successful repair of this observed crash.
+  contract. Release builds now use the compiler's default CPU baseline.
+  [Linux CI at `6ef8284`](https://github.com/diofteso/smoframework/actions/runs/46286610009),
+  [rebuilt RPMs](https://github.com/diofteso/smoframework/actions/runs/46286610022)
+  and [Fedora 39/40 install tests](https://github.com/diofteso/smoframework/actions/runs/46287213731)
+  pass, including the previously failing CLI help, identity commands, 18 known
+  notice-copy hashes, package scope and cleanup checks. This verifies those runner
+  environments, not every CPU or the exact instruction that faulted in the old binary.
 - [Native platform helpers at `87efa67`](https://github.com/diofteso/smoframework/actions/runs/46285743907):
   GCC 11/Clang 14 Linux and MSVC Windows pass isolated editor/terminal/console
   behavior and native clipboard transfers between processes. Linux jobs also pass

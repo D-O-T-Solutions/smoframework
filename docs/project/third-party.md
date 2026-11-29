@@ -87,10 +87,11 @@ reject those development artifacts and validate all 18 known notice-copy hashes
 against the producing source. This does not establish complete component-by-component
 legal coverage. Track LIC-01 through LIC-04 in the [gap register](./quality-audit.md).
 
-1. Complete native Linux/Windows verification of the fresh clipboard replacement;
-   preserve the retired helper's unresolved historical source/grant evidence.
-2. Complete editor/CLI integration checks for the fresh line editor; preserve the
-   retired readline-compatible stub's unresolved provenance without relabeling it.
+1. Keep the fresh clipboard/editor behavior and scoped attribution gates active.
+   Native Linux/Windows checks pass at `87efa67`; Linux runtime and Fedora 39/40
+   package integration pass at `6ef8284` (LIC-02 closed for current distribution).
+2. Preserve the retired helpers' unresolved historical provenance without relabeling
+   old files or treating replacement as proof of their original source/grant.
 3. Compare SQLite's complete vendored set to the recorded upstream release and
    record any local patches.
 4. Verify liboqs feature selection, then assemble the applicable selected

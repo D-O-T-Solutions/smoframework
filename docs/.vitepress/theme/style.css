@@ -21,8 +21,33 @@
   --vp-c-text-1: #e5eaf5;
   --vp-c-text-2: #b5bfd1;
 }
-body { font-size: 16px; }
+body { font-size: 16px; min-width: 0; }
 .VPNavBarTitle .title { font-weight: 700; letter-spacing: -.035em; }
+/* Flex items may shrink while their wide contents scroll inside them. */
+.VPNav .VPNavBar .content,
+.VPNav .VPNavBar .content-body,
+.VPNav .VPNavBarMenu,
+.VPContent,
+.VPDoc .container > .content,
+.VPDoc .content-container { min-width: 0; }
+.VPNav .VPNavBarSearch { flex: 0 0 auto; }
+.VPNav .VPNavBarMenu { flex: 0 1 auto; overflow-x: auto; }
+.VPNavBarMenu > * { flex-shrink: 0; }
+.VPNavBarMenu, .vp-doc table, .vp-doc pre, .smo-horizontal-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.VPNavBarMenu::-webkit-scrollbar, .vp-doc table::-webkit-scrollbar, .vp-doc pre::-webkit-scrollbar, .smo-horizontal-scroll::-webkit-scrollbar { display: none; height: 0; }
+.smo-can-pan { cursor: grab; }
+.smo-dragging, .smo-dragging * { cursor: grabbing !important; user-select: none !important; }
+.VPNavBarMenu .VPFlyout > .menu {
+  position: fixed;
+  left: var(--smo-menu-left, 8px);
+  top: var(--smo-menu-top, var(--vp-nav-height));
+  right: auto;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - var(--smo-menu-top, var(--vp-nav-height)) - 16px);
+  overflow-y: auto;
+}
+.smo-dragging .VPFlyout > .menu { visibility: hidden !important; opacity: 0 !important; }
+.vp-doc p, .vp-doc li { overflow-wrap: anywhere; }
 .VPHomeHero .text { max-width: 650px; letter-spacing: -.055em; }
 .VPHomeHero .tagline { max-width: 560px; font-size: 1.2rem; line-height: 1.65; }
 .VPHomeHero .image-src { max-width: 440px; max-height: 440px; }
@@ -91,4 +116,7 @@ body { font-size: 16px; }
   .home-note { margin: 44px 24px 64px; padding: 28px 0; }
   .home-note h2 { font-size: 1.7rem; }
   .VPHomeHero .image-src { max-width: 300px; max-height: 300px; }
+}
+@media (max-width: 359px) {
+  .VPNavBarTitle .title { font-size: 14px; }
 }
