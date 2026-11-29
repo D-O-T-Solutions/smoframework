@@ -35,11 +35,6 @@ const nodes = [
         </filter>
       </defs>
       <circle cx="240" cy="240" r="228" fill="url(#smo-ambient)"/>
-      <g class="mesh-orbit" stroke="url(#smo-link)" stroke-width="1">
-        <circle cx="240" cy="240" r="154" stroke-opacity=".15"/>
-        <circle cx="240" cy="240" r="205" stroke-opacity=".1" stroke-dasharray="2 10"/>
-        <circle cx="240" cy="240" r="154" stroke-opacity=".45" stroke-dasharray="58 910"/>
-      </g>
       <g stroke="url(#smo-link)" stroke-width="1.5">
         <path v-for="p in paths" :key="p" :d="p" stroke-opacity=".24"/>
       </g>
@@ -68,14 +63,12 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mesh-node { fill: #fff; }
 .mesh-signal { stroke-dasharray: 12 260; animation: mesh-flow 4.2s linear infinite; }
 .mesh-halo { opacity: .08; animation: mesh-glow 4s ease-in-out infinite; }
-.mesh-orbit { transform-origin: 240px 240px; animation: mesh-orbit 50s linear infinite; }
 :global(.dark) .mesh-card { fill: #192135; stroke: #303c59; }
 :global(.dark) .mesh-node { fill: #182239; }
 @keyframes mesh-flow { from { stroke-dashoffset: 272; } to { stroke-dashoffset: 0; } }
 @keyframes mesh-glow { 0%, 100% { opacity: .05; } 50% { opacity: .2; } }
-@keyframes mesh-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .mesh-signal, .mesh-halo, .mesh-orbit { animation: none; }
+  .mesh-signal, .mesh-halo { animation: none; }
   .mesh-signal { opacity: .35; }
 }
 </style>
