@@ -15,21 +15,64 @@ The repository foundation adds filters for known documentation-only paths,
 concurrency for superseded packaging runs, and a guard that permits automatic RPM
 installation tests only after a successful same-repository `main` push build.
 Cross-workflow downloads now identify that producing run explicitly. Manual RPM
-tests require a URL. These trigger changes take effect on the default branch after merge.
+tests require a URL. These trigger changes are active on `main`.
 
 Runtime CI's aggregate status now fails if a required build, sanitizer, lint or
 coverage job fails, rather than showing a successful summary for failed jobs.
 
-## Runtime and package failures still to repair
+## Recovery evidence
 
-| Area | Observed failure | Concrete next step |
+The initial audit found build failures before CTest could run. Recovery has now
+reached runtime tests and produced RPM artifacts. This does not yet close the
+Linux milestone: required checks must pass together on one recorded commit.
+
+| Area | Observed failure | Repair and validation |
 | --- | --- | --- |
-| Linux release linker | `Delta::serialize()` and `Delta::deserialize()` undefined in `smo_pct` | `core/network/sync/sync_backend.cpp` defines them but is missing from the `smo_core` source list in `core/network/CMakeLists.txt`; add it and rerun protocol tests |
-| Coverage configure | `core/runtime/CMakeLists.txt` references missing `test/test_next_actions.cpp` | Consolidate with the real `tests/unit/core/runtime/test_next_actions.cpp` target registered in `tests/CMakeLists.txt`; do not replace it with a placeholder |
-| Docker runtime image | `RUN mkdir ...` fails in the distroless stage | Prepare directories/ownership in the builder and copy into the shell-free runtime image; verify dynamic dependencies and the resulting container |
-| Lint | Existing clang-format failures | Review a dedicated formatting change against the pinned formatter; rerun lint without suppressing its failures |
-| RPM installation | Missing `smo-rpm-f39/f40` artifacts | Trigger/run-ID guards are fixed here; successful RPM build/install validation is still required |
-| Dependency configuration | Conflicting/unconditional liboqs declarations | Consolidate version and feature gating, then check PQC ON/OFF in fresh Linux builds |
+| Linux linker | Undefined Delta serialization symbols | Added `sync_backend.cpp` to `smo_core`; build and `protocol_compliance` pass in the recovery runs |
+| Coverage configure | Nonexistent runtime test path | Use central `tests/CMakeLists.txt` registration; real `next_actions_model` remains enabled |
+| Dependency configuration | Duplicate/unconditional liboqs fetch | One enabled wrapper at `0.16.0`; fresh coverage configure verifies disabled builds have no liboqs source/build directories |
+| Formatting/static analysis | Format failures; tidy scans unintegrated files without compile commands | Applied pinned clang-format 14; tidy uses actual translation units and their headers from the compilation database. Complete tidy validation remains required |
+| Recovery encryption | Heap corruption for empty AES-GCM payload with nonempty AAD | Separate AAD/output lengths and provide finalization space; added empty roundtrip, altered-AAD and altered-tag regressions |
+| Runtime audit | Missing successful `ContractDispatched` event | Emit after successful dispatch; preserve exact audit-event order assertions |
+| Authority/certificates | Disk certificates omit signatures; rotation discards new secret; test signatures ignore keys | Persist full certificates and retain/reload the replacement secret. Real-key fixture verifies wrong-key intermediate rejection, rooted candidate paths and post-rotation signing |
+| JOIN | Fixture uses unrelated issuer; registry accessor dereferences moved ownership; second enrollment uses raw key | Use matching identities and authority-signed invitations; one registry owner and one atomic enrollment. E2E asserts canonical NodeID and no duplicate record |
+| RPM build | Release debuginfo extraction fails | Disable debuginfo for symbol-free Release builds; Fedora 39 and 40 artifact builds pass at `25e78d5` |
+| RPM install | Unnecessary system liboqs dependency; shared-directory ownership conflicts | Installation repair in progress; build success alone is insufficient |
+| Docker | Shell command in distroless stage; runtime jobs test a different image | Prepare directories in builder; test exact produced digest with correct entrypoint arguments. Multiarch/runtime validation remains required |
+| Benchmarks | Artifact hierarchy differs from executable paths | Stage binaries in one flat directory before upload; execution and legacy performance targets still need validation |
+
+### Pinned runs
+
+- [Recovery at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223116910):
+  build succeeds, but CTest still fails in E2E (registry null access) and one HSM
+  fixture assertion that still assumed the old mock signature length.
+- [Fedora RPM build at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223116942):
+  both package builds succeed; release signing/publishing is intentionally gated
+  to explicit release triggers and was not exercised by this main push.
+- [RPM install at `25e78d5`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223569377):
+  fails on the dependency/ownership issues listed above.
+- [Next runtime verification at `e64a54e`](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46223599806):
+  includes the registry and fixture fixes. Check its completed result before
+  describing this commit as a passing baseline.
+
+CTest currently enumerates 104 entries in these builds: 66 come from upstream
+Google Benchmark, and 38 from SMO registrations, including three legacy stubs.
+This is not evidence of 104 substantive SMO tests. PQC-off coverage validates a
+build/test configuration; CLI paths hardcoded to the PQC suite need separate
+behavior checks.
+
+## Open integration limits
+
+- `SecureSession` still has a full certificate-chain verification TODO.
+- Rotation persistence spans multiple files and is not crash-atomic; reloading
+  the active epoch and interrupted-rotation recovery need integration coverage.
+  Software rotation is repaired; HSM signer replacement is explicitly unsupported.
+- Docker Compose identity/startup smoke is not a multi-node authenticated mesh
+  or a systemd service test. RPM container checks cannot establish service startup
+  under a real systemd PID 1; the packaged unit still has an OpenVPN prerequisite.
+- Legacy benchmark baselines are hardcoded rather than measured reference data;
+  some names differ from the actual benchmarks and some workloads are simulations.
+  Review metric coverage, units and workload fidelity before trusting a 10% gate.
 
 Baseline evidence: [Linux CI](https://github.com/D-O-T-Solutions/smoframework/actions/runs/45005163135),
 [Docker failure](https://github.com/D-O-T-Solutions/smoframework/actions/runs/46215100701),

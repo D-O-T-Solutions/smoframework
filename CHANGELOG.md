@@ -6,6 +6,24 @@ Published releases and unreleased development are kept separate. See the
 
 ## Unreleased
 
+### Linux baseline recovery — 2026-11-29
+
+- Restore Delta serialization linkage and central runtime-test registration.
+- Gate a single liboqs declaration with `WITH_PQC`; verify disabled dependency
+  directories in coverage CI without changing the enabled crypto selection.
+- Apply the pinned clang-format 14 and run clang-tidy against built translation
+  units and their headers rather than incomplete, unintegrated source files.
+- Fix AES-GCM empty-payload handling with authenticated metadata; add tampering
+  and roundtrip regressions. Restore successful contract-dispatch audit events.
+- Preserve certificate signatures in storage and the replacement private key
+  across software authority rotation; verify intermediate paths reach the root.
+- Use real-key signatures in authority fixtures and authenticated E2E invitations;
+  correct registry ownership and remove duplicate JOIN enrollment.
+- Repair Release RPM generation and benchmark executable artifact paths; package
+  project/third-party notices and test the exact Docker image produced by a run.
+- Keep runtime, installation, container and performance validation separate in
+  the [CI evidence](docs/project/ci-status.md). No release/tag is declared here.
+
 ### Repository foundation — 2026-11-29
 
 - Reorganize current developer/API docs, roadmap and historical material.

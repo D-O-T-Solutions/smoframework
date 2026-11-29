@@ -4,6 +4,11 @@ Reviewed **2026-11-29** against source baseline
 [`ac67a0b`](https://github.com/D-O-T-Solutions/smoframework/commit/ac67a0bcb782e149e130c3b26dcec5165fd233ae).
 This is a repository audit, not a fresh runtime certification.
 
+Recovery work after that audit is recorded in [CI evidence](./ci-status.md).
+The Linux builds now reach runtime tests, RPM artifact generation has succeeded
+on Fedora 39 and 40, and enrollment/key-handling repairs are undergoing fresh
+verification. This progress does not establish Windows support or a new release.
+
 ## What SMO is today
 
 SMO is a **Linux CLI project** for exploring capability-scoped operations in mesh

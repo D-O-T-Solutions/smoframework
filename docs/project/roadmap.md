@@ -35,6 +35,30 @@ The [CI findings](./ci-status.md) include concrete source/build paths for the fi
 Exit evidence: CI run URL + SHA, Linux toolchain versions, PQC matrix, actual test
 summary, and known exceptions. Release version is chosen from this evidence.
 
+## Phase 1.5: Demonstrate a usable Linux mesh
+
+Before broad portability work, establish one small workflow a developer can run
+and another maintainer can reproduce. This is the first product milestone, not a
+claim that every historical feature is complete.
+
+1. Recover any uncommitted sources from the original Linux workstation before
+   deciding whether to complete or defer the three unintegrated WASM files.
+2. Document and test two distinct node identities: initialize a mesh authority,
+   issue an authenticated invitation, enroll a member, establish a secure
+   session, execute one allowed operation, and observe its result/audit event.
+3. Preserve rejection tests for forged invitations, mismatched keys, revoked or
+   stale credentials, and unauthorized operations. Do not substitute mocks for
+   the complete cross-process path.
+4. Exercise stop/restart and persisted state using isolated test directories.
+   Record exact CLI commands and required configuration on the same SHA.
+5. Review the remaining certificate-chain TODO in `SecureSession`, persisted
+   epoch restoration, and crash recovery during key rotation before claiming
+   a trustworthy end-to-end enrollment boundary.
+
+Exit: a repeatable two-process Linux integration test in CI plus a matching
+walkthrough, with explicit limitations. Docker Compose startup and identity
+health checks alone do not demonstrate mesh connectivity or authorization.
+
 ## Phase 2: Isolate operating-system boundaries
 
 Keep Linux behavior passing while extracting one boundary at a time. Avoid a bulk

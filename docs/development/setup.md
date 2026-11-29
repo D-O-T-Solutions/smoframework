@@ -44,8 +44,21 @@ ctest --test-dir out/linux-release --output-on-failure
 
 Use a fresh output directory for a different compiler, build type, or feature
 configuration. CMake network access is required on the first configure. The
-duplicate liboqs declaration currently prevents treating `WITH_PQC=OFF` as a clean
-no-PQC dependency configuration; see [status](../project/status.md).
+duplicate liboqs declaration has been removed: the enabled wrapper selects
+`0.16.0`, and `WITH_PQC=OFF` bypasses it. Coverage CI checks that a fresh disabled
+build does not create liboqs dependency directories. See [CI evidence](../project/ci-status.md).
+
+Use a separate directory to exercise the disabled dependency configuration:
+
+```sh
+cmake -S . -B out/linux-no-pqc -G Ninja -DCMAKE_BUILD_TYPE=Debug -DWITH_PQC=OFF
+cmake --build out/linux-no-pqc --parallel
+ctest --test-dir out/linux-no-pqc --output-on-failure
+```
+
+Some CLI enrollment/daemon paths still select the PQC suite explicitly. A passing
+disabled build does not establish that every CLI command works without PQC, and
+the runtime must not silently downgrade its cryptographic policy.
 
 CI/CD remains the shared runtime verification path. Windows contributors do not
 need to make the existing POSIX runtime compile locally to improve the docs or
