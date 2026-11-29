@@ -1,0 +1,234 @@
+{
+  "baseline": "ac67a0bcb782e149e130c3b26dcec5165fd233ae",
+  "reviewed": "2026-11-29",
+  "files": [
+    {
+      "oldPath": "ARCHITECTURE.md",
+      "newPath": "docs/archive/architecture/ARCHITECTURE.md",
+      "originalBlob": "789fa16b6cd9050f8c9c988bc40c5db1fd4cb113",
+      "sha256NormalizedLF": "369d31f3aa4c29822017d91d6da461407f9c31d892482fb5e40be182339967c3"
+    },
+    {
+      "oldPath": "ARCHITECTURE_SUMMARY.md",
+      "newPath": "docs/archive/architecture/ARCHITECTURE_SUMMARY.md",
+      "originalBlob": "ec16a4234c1272346f68ef1da9482e2153994e21",
+      "sha256NormalizedLF": "b5b8de37ce55459d08930f220958236a015bc8ecbd21dd247a508627628ad7b2"
+    },
+    {
+      "oldPath": "docs/MASTER_SYSTEM_MAP.md",
+      "newPath": "docs/archive/architecture/MASTER_SYSTEM_MAP.md",
+      "originalBlob": "97d949a3918cc31385bbf356041d506eb926b494",
+      "sha256NormalizedLF": "42c7b691091ba9a604f9f98a1e3e38eadf6a1e77cf900be14daa3eb5d5dae622"
+    },
+    {
+      "oldPath": "docs/architecture/GOD_OBJECT_ANALYSIS.md",
+      "newPath": "docs/archive/architecture/analysis/GOD_OBJECT_ANALYSIS.md",
+      "originalBlob": "d0b88b479566421ce638180d9a729ae9f2fde0d9",
+      "sha256NormalizedLF": "4c3d709c8e239aabc11f167604ea4e3262fbc1541f900d438757b4cfb117736b"
+    },
+    {
+      "oldPath": "docs/architecture/GOD_OBJECT_ANALYSIS_FULL.md",
+      "newPath": "docs/archive/architecture/analysis/GOD_OBJECT_ANALYSIS_FULL.md",
+      "originalBlob": "085a2c1fb32a23f5efcf1596d3f9863185b94226",
+      "sha256NormalizedLF": "75f3a8ac282b657588204ba75487196ac71840540c7554e6f78263fed8386f7a"
+    },
+    {
+      "oldPath": "docs/architecture/GOD_OBJECT_CLEANUP_PLAN.md",
+      "newPath": "docs/archive/architecture/analysis/GOD_OBJECT_CLEANUP_PLAN.md",
+      "originalBlob": "115f69ee2b5c491662e654ff1bcab2fc205dddb0",
+      "sha256NormalizedLF": "0451637a2d8aac8fc256e4da9cd7af50ade38886a0c63ff2bee8fe3a8da76295"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0033_CLI_THREE_MODE_ARCHITECTURE.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0033_CLI_THREE_MODE_ARCHITECTURE.md",
+      "originalBlob": "57ba8038ec3d213243c656e0dd5345f9d13c1ab0",
+      "sha256NormalizedLF": "1b23ce11a0af59b3d7762fe3edb743fa79956aba9e948c2f1adcb84425dc6ad3"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0034_UX_MESH_CONTEXT.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0034_UX_MESH_CONTEXT.md",
+      "originalBlob": "6c96b10837693901271ef3f5df972032a6f2e45e",
+      "sha256NormalizedLF": "51b330320d522e1d30f514b17731f7ee7e305e86211bacb8ef96655b623683d5"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0035_PKI_GOVERNANCE.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0035_PKI_GOVERNANCE.md",
+      "originalBlob": "b78761a0cc583da4e44b64775e0e7a460a403127",
+      "sha256NormalizedLF": "c378cbced599492eb7ee8ec5ad1f7439e4b1747732455c7f7e9a9ebe3af60a67"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0036_JOIN_TOKEN_BOOTSTRAP.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0036_JOIN_TOKEN_BOOTSTRAP.md",
+      "originalBlob": "bbb258189656ff56b7aa983a1184fdcffa7198a7",
+      "sha256NormalizedLF": "0314c5a92fff08444bb7d2a03a0aeffb5c6d298d60d376d60fe14fdd67e85e9a"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0037_WIRING_BRIDGE.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0037_WIRING_BRIDGE.md",
+      "originalBlob": "292a395050d0303bd0f25c12e7485a96449a42bf",
+      "sha256NormalizedLF": "565bd2d553ced2d50ff7e121641abc13bee9b17b9d50ebb55a822d74caa4090c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0039_Mesh_Lifecycle_Complete.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0039_Mesh_Lifecycle_Complete.md",
+      "originalBlob": "1fb21f73d43abe98149d99df8311e121fb93a44d",
+      "sha256NormalizedLF": "aaf095d7bd51e83e3460e269ee1a13327bb0d95b6f40562830d1d19289d293bb"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0040_Release_0.0.1_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0040_Release_0.0.1_Plan.md",
+      "originalBlob": "c484165a93ea68a570b299fcf7327b44ae7eb6e9",
+      "sha256NormalizedLF": "c7a9ab4d1859cb842d24cb7f2df6d5b790095339dc780f89b97894625dbf6718"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0041_v0.0.2_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0041_v0.0.2_Plan.md",
+      "originalBlob": "6a12150dba46ae40e257870e991e2ea2a65fa503",
+      "sha256NormalizedLF": "c040f0ace11ff5b43c9574ec46ef6975840d27bb57542bc511b1e0cbd9133e42"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0042_v0.0.3_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0042_v0.0.3_Plan.md",
+      "originalBlob": "dccb9264c433d6ff6d48981a82c9d7b15707a484",
+      "sha256NormalizedLF": "8d9c20e08c7b6a24d704a04794f33e4d5832c73d176e5065467580d973a5e10b"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0043_v0.0.2_Execution.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0043_v0.0.2_Execution.md",
+      "originalBlob": "d8c6de419ad2d2b5b452a4927886de94d534c35f",
+      "sha256NormalizedLF": "015dad9ca67bfb39f083cc65683c8f6fba444d5cc743f8a1421e891312bfdb92"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0044_ClangTidy_Build_Integration.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0044_ClangTidy_Build_Integration.md",
+      "originalBlob": "565a0a0cb3ec18cc5cb547acd0fafc80bec34edc",
+      "sha256NormalizedLF": "116e6dac268249f41bb308ef9b9574015f5de90ff3cbd5e373df52e0c881b18c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0045_v0.0.3_3Node_Mesh_Scenario.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0045_v0.0.3_3Node_Mesh_Scenario.md",
+      "originalBlob": "3b9f435a9e2b9749bf76bba7b54886a8c546286c",
+      "sha256NormalizedLF": "a96c72538445bcaf3f643676b25c1ceeb6fc723e2f58d1f680f360e619623f02"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0045_v0.0.3_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0045_v0.0.3_Implementation_Plan.md",
+      "originalBlob": "a3cc4b55d88e5c7ca887ab63075e32ea9ccabca5",
+      "sha256NormalizedLF": "666029abdbc1389c109863f191873a9082b961763b71444777ca62c12b71d0cb"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0046_RFC_Compliance_Audit_Hardening_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0046_RFC_Compliance_Audit_Hardening_Plan.md",
+      "originalBlob": "9652af63aaed190a717980bbd72daa451e268aed",
+      "sha256NormalizedLF": "08671d915451419576bfc4217188576175d03d57559860d915e29d0e95a23816"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0047_Packet_Authentication_G3_Architecture.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0047_Packet_Authentication_G3_Architecture.md",
+      "originalBlob": "38b069973b7f3ae771661ab0bf6daedfbb42f585",
+      "sha256NormalizedLF": "39c6673340218aa51098c75d4bc3d32ac7fbe80fceae597c5eed47b0a31d6e60"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0048_Local_PQ_Handshake_Debug.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0048_Local_PQ_Handshake_Debug.md",
+      "originalBlob": "210615c0253e4faa066f54ed1540af50af3d0ba2",
+      "sha256NormalizedLF": "183d9c1c4d8877b1de116735c9aea95070f4f0e01fbaf96b12763945b1e72208"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0049_Post_Refactor_Modularization_Audit.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0049_Post_Refactor_Modularization_Audit.md",
+      "originalBlob": "ccb9acc76a88ae38708c89136b4ca503995c84c3",
+      "sha256NormalizedLF": "0b4e161331eb748121c85499cdbdeb3effba18f86770e6eaee97dc450f88a46e"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0050_v0.0.4_NAT_Traversal_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0050_v0.0.4_NAT_Traversal_Plan.md",
+      "originalBlob": "52333f691f027c95b37a32ae4fcd25d237a84859",
+      "sha256NormalizedLF": "5e68e76b9cb3e14079178abb914458c4237684a16e666f16d01194722c248c6c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0051_v0.0.5_Research_Report.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0051_v0.0.5_Research_Report.md",
+      "originalBlob": "3a9b9f26aff583316ca727b926d878a9238f14fb",
+      "sha256NormalizedLF": "5e34fa89aca8f9f1929e3197f071ca74140de3d07ec8945ed609472f9c287676"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0052_v0.0.5_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0052_v0.0.5_Implementation_Plan.md",
+      "originalBlob": "dcd6f56536160f73855bc95e649b0b1451e6db9e",
+      "sha256NormalizedLF": "cf9e2f68d8e20a468cd1595cce2df76b60e006d847d92349443d1f7ef55bb289"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0053_v0.0.6_Research_Report.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0053_v0.0.6_Research_Report.md",
+      "originalBlob": "bc9aba734630c9559783c047146637438da49869",
+      "sha256NormalizedLF": "573a3c799b57764151c7d28e0beaf100eb079fa3fd4a17cfecc657ba9fd57d6c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0054_v0.0.6_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0054_v0.0.6_Implementation_Plan.md",
+      "originalBlob": "5ff7cb65c0617175a63c928a502dc7ef5680a044",
+      "sha256NormalizedLF": "974d846a390567bcfc81a730ca2485308e7f4148e66355d4789163df7ec6080c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0055_v0.0.7_Research_Report.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0055_v0.0.7_Research_Report.md",
+      "originalBlob": "435b22e1ae1cef7a1b86ad2719835f58ac56146d",
+      "sha256NormalizedLF": "29c9631b8c0943491eeeeac011145e62123891f6c918584c7a9c3c8de9b1adfb"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0056_v0.0.7_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0056_v0.0.7_Implementation_Plan.md",
+      "originalBlob": "db23833d353a698f33915d15a77039aff4993635",
+      "sha256NormalizedLF": "9008832cd5c517c1a98a811f366f7e3c659e70b8f666a27f5c6a041a9c3132e2"
+    },
+    {
+      "oldPath": "docs/DECISIONS_NEEDED.md",
+      "newPath": "docs/archive/planning/DECISIONS_NEEDED.md",
+      "originalBlob": "5569c111939356507eb03063e9f8f54b7f957ac8",
+      "sha256NormalizedLF": "1656ec30099669c2405511cff546cbee8e017a2a5c7f279ef4b049ca30afb759"
+    },
+    {
+      "oldPath": "docs/DEPLOYMENT_GUIDE.md",
+      "newPath": "docs/archive/planning/DEPLOYMENT_GUIDE.md",
+      "originalBlob": "52840d2021730c812b410da16c4d3917dc162bfc",
+      "sha256NormalizedLF": "4517c319044e52ca394b7d01fd6812089b251f9e8f79ae78984dd66288f2c070"
+    },
+    {
+      "oldPath": "docs/DISCUSSION_Protocol_Auth_Transport_NET.md",
+      "newPath": "docs/archive/planning/DISCUSSION_Protocol_Auth_Transport_NET.md",
+      "originalBlob": "1e46690e2a18d0fdef81bba574eef2f942e22da2",
+      "sha256NormalizedLF": "746e5977bff6f668a517ec0eaf04b4245a9776e726d2c51f6e9d3595c5f0ddaf"
+    },
+    {
+      "oldPath": "IMPLEMENT.md",
+      "newPath": "docs/archive/planning/IMPLEMENT.md",
+      "originalBlob": "a2f075e917d395a51ca71b4a4ab8b258e26ba8bd",
+      "sha256NormalizedLF": "5daa811184218cffee0631fd3453fae4fa5bdfe12bced22318300a73015b320b"
+    },
+    {
+      "oldPath": "docs/PLAN.md",
+      "newPath": "docs/archive/planning/PLAN.md",
+      "originalBlob": "3653ffbe33a5fe9cd5331b686c53bdcddc4a1569",
+      "sha256NormalizedLF": "812ef3c1f4647208302c90f0e4be11a85ceb67e8904a5f1abbc2047c352188e1"
+    },
+    {
+      "oldPath": "docs/SPRINT-5.md",
+      "newPath": "docs/archive/planning/SPRINT-5.md",
+      "originalBlob": "36f88f4636a7cc62619a72e1aa4b4898846988be",
+      "sha256NormalizedLF": "3f5761782f2908cfa4d3b861a159ea5302ce815130c25a19683944070b02567e"
+    },
+    {
+      "oldPath": "docs/SPRINT_37_STATUS.md",
+      "newPath": "docs/archive/planning/SPRINT_37_STATUS.md",
+      "originalBlob": "307da1fc4b4f8097538e6d556bf882c1553bc019",
+      "sha256NormalizedLF": "789c2a80d2c4ddf5f595b8062432953c34fa517f7e6622577842ada542af46bf"
+    },
+    {
+      "oldPath": "docs/STABILITY.md",
+      "newPath": "docs/archive/planning/STABILITY.md",
+      "originalBlob": "a40771103cda1a2aad49ad665fe297ef9b0a32b4",
+      "sha256NormalizedLF": "387ee62466d7f046b5bf3abea6e2bd4af3ed66c4cd0e17f36bd3afcb01f8efc5"
+    }
+  ]
+}

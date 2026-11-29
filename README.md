@@ -1,276 +1,62 @@
 <p align="center">
-  <img src="docs/logo.svg" width="140" alt="SMO"><br>
-  <b>Secure Mesh Operation</b>
+  <img src="docs/public/logo.svg" width="112" alt="SMO anchor logo">
 </p>
 
-<p align="center">
-  <em>Capability-scoped distributed execution runtime for untrusted mesh environments</em>
-</p>
+# SMO Framework
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square" alt="License"></a>
-  <a href="SPEC.md"><img src="https://img.shields.io/badge/docs-SPEC.md-blueviolet?style=flat-square" alt="Specification"></a>
-  <a href="RFC/"><img src="https://img.shields.io/badge/rfc-0001%E2%80%930044-8b5cf6?style=flat-square" alt="RFCs"></a>
-  <a href="https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2"><img src="https://img.shields.io/badge/release-v0.0.2-f97316?style=flat-square" alt="Release"></a>
-  <img src="https://img.shields.io/badge/c%2B%2B-20-00599C?style=flat-square&logo=c%2B%2B" alt="C++20">
-  <img src="https://img.shields.io/badge/build-24%2F24%20tests-brightgreen?style=flat-square" alt="24/24 tests">
-</p>
+**Secure Mesh Operation** — a Linux CLI project exploring capability-scoped
+operations and distributed execution in mesh environments.
 
----
+[Developer documentation](docs/index.md) · [Project status](docs/project/status.md) ·
+[Roadmap](docs/project/roadmap.md) · [API guide](docs/api/index.md) ·
+[Third-party review](docs/project/third-party.md)
 
-## Overview
+## Start here
 
-SMO is a **post-quantum secure**, **capability-scoped** distributed execution runtime designed for **untrusted mesh environments**. Nodes communicate via signed contracts, not RPC. Every operation is scoped by capability, audited by state machines, and secured by choice of classical, modern, or pure-PQC crypto suites.
+SMO contains CLI applications, C++ runtime/protocol libraries, cryptographic
+providers, storage and compiler work. These components have different levels of
+completion. **Native Windows is not supported yet**; it is a planned workstream.
+Windows can already be used for source/docs development and platform-port work.
 
-**Use cases:**
-- Incident response & fleet ops at scale
-- Intent-based orchestration across untrusted networks
-- Distributed contract execution with cryptographic attestation
-- Mesh governance with PKI, CRL, epoch-based authority rotation
+The published release (`v0.0.2`), CMake version (`0.0.5`) and latest development
+commit (`v0.0.8-W4` in its message) are not aligned. Baseline CI is failing. Read
+the [source-backed status report](docs/project/status.md) before resuming work;
+historical test counts and RFC “frozen” labels are not current validation.
 
----
+| Need | Start with |
+| --- | --- |
+| Understand the system | [Architecture](docs/guide/architecture.md) and [repository layout](docs/development/repository-layout.md) |
+| Set up development | [Linux/Windows setup](docs/development/setup.md) |
+| Work across two machines | [Git and handoff workflow](docs/development/workflow.md) |
+| Find interfaces and gaps | [API maturity guide](docs/api/index.md) |
+| Pick the next task | [Delivery roadmap](docs/project/roadmap.md) |
+| Review a design | [RFC process](docs/design/process.md) and [RFC register](docs/design/rfcs.md) |
+| Investigate older work | [Historical archive](docs/history/index.md) |
 
-## Quick Start
+## Development
 
-```bash
-make configure   # cmake -B build -DWITH_PQC=ON
-make build       # cmake --build build -j$(nproc)
-make test        # ctest --test-dir build --output-on-failure
+Existing GitHub Actions workflows provide runtime build/test/CD checks. The next
+runtime milestone is recovering a reproducible Linux baseline, followed by
+platform boundaries and native Windows CI. See [Contributing](CONTRIBUTING.md).
+
+Documentation uses Node.js 22+ and VitePress:
+
+```sh
+npm ci --prefix docs
+npm run check --prefix docs
+npm run build --prefix docs
 ```
 
-**Result:** 24 protocol compliance tests green (PCT-001–022, 024), all passing.
+On this Windows workstation, run `scripts/setup-docs.ps1 -LibraryRoot D:\LIB`
+first to keep new tooling and caches on drive D. The [Pages workflow](.github/workflows/docs.yml)
+builds documentation on Windows and Linux, then publishes pushes to `main` to
+GitHub Pages. See the [publishing guide](docs/development/documentation.md).
 
-```bash
-# Run tests
-make test        # ctest --test-dir build --output-on-failure
+## License and dependencies
 
-# Install system-wide
-sudo cmake --install build   # /usr/local/bin/smo-node, /usr/local/lib/libsmo_*.a
-
-# Build Debian package
-cpack -G DEB     # smo_0.0.2_amd64.deb
-
-# Build portable tarball
-cpack -G TGZ     # smo-0.0.2-x86_64.tar.gz
-```
-
-| Option | Default | Description |
-|--------|---------|-------------|
-| `-DWITH_PQC=ON/OFF` | ON | Include ML-DSA-65 / ML-KEM-768 post-quantum suites. OFF = classical only, no liboqs |
-
-**Dependencies:** CMake 3.20+, C++20 compiler, OpenSSL dev headers, liboqs (optional, auto-fetched).
-
----
-
-## Architecture
-
-```
-                    ┌──────────────────────────┐
-                    │   Runtime Kernel         │
-                    │  Pipeline │ Dispatcher    │
-                    └──────────┬───────────────┘
-                               │
-          ┌────────────────────┼────────────────────────┐
-          │                    │                        │
-    ┌─────▼──────┐      ┌─────▼──────┐          ┌──────▼───────┐
-    │  Protocol   │      │    Core    │          │   Storage    │
-    │  v1 Wire    │      │            │          │   SQLite     │
-    │  Sign/Enc   │      │ Identity   │          │   Session    │
-    │  Replay     │      │ Certificate│          │   Trust      │
-    │  Nonce      │      │ PKI/Gov    │          │   Audit      │
-    │  Dedup      │      │ Bootstrap  │          │   DAG        │
-    └─────────────┘      │ Discovery  │          │   Policy     │
-                         │ Gossip     │          └──────────────┘
-    ┌──────────────────────┤ Sessions   │
-    │  3 Crypto Suites    │ Transport  │          ┌─────────────────┐
-    │  Classical (1)      │ FSM        │          │  Native Contracts│
-    │  Modern   (2)       │ Contracts  │          │  Join, Bootstrap │
-    │  PurePQC  (3)       │ Runtime    │          │  Governance, ... │
-    └──────────────────────┤ AE        │          └─────────────────┘
-                          │ Consensus  │
-                          │ Structured │          ┌──────────────────┐
-                          │ Logging    │          │  Anti-Entropy    │
-                          │ Sync       │          │  Merkle Tree x4  │
-                          │ (Delta/    │          │  Version Vectors │
-                          │  Snapshot) │          │  Repair (500)    │
-                          └────────────┘          └──────────────────┘
-```
-
-### Key Components
-
-| Layer | Component | Description |
-|-------|-----------|-------------|
-| **Protocol** | Packet v1 | Fixed header + variable payload, AEAD-encrypted, Ed25519-signed |
-| | Signing/Encryption | Pluggable per crypto suite (classical/modern/PQC) |
-| | Replay Protection | Nonce + sliding window |
-| **Core** | Identity | Ed25519 keypair, NodeID = Blake3(pubkey) |
-| | Certificate Chain | Leaf → Authority → Root, timelock + epoch |
-| | Governance | 2-tier (Membership/Constitution), epoch-based proposals |
-| | Bootstrap | CBOR snapshot, slot-based join, delta sync |
-| | Discovery | Ping/pong, SWIM-inspired gossip engine |
-| | FSM | Generic FSM + NodeLifecycleFSM + JoinFSM (23+12+17 states) |
-| | Consensus | RaftLog interface + InMemoryRaftLog stub (core/consensus/) |
-| | Sync Service | Delta/snapshot sync for membership, CRL, policy, contracts |
-| | Anti-Entropy | 4 Merkle trees + Version Vectors, 30-min cycle, fanout 3 |
-| | Structured Logging | JSON/plaintext, trace_id + span_id, env-configurable |
-| **Crypto** | Suite 1 (Classical) | SHA-256, Ed25519, X25519, XChaCha20-Poly1305 |
-| | Suite 2 (Modern) | BLAKE3, Ed25519, X25519, XChaCha20-Poly1305 |
-| | Suite 3 (PurePQC) | BLAKE3, ML-DSA-65, ML-KEM-768, XChaCha20-Poly1305 |
-| **Runtime** | Kernel | Pipeline orchestrator, EventBus, middleware |
-| | Contracts | 7 native: Echo, Bootstrap, Join, Governance, Recovery, File, Process |
-| | Services | 15 injected: crypto, network, storage, scheduler, identity, vault, audit, metrics, clock, history, logger, file, transport, random, storage |
-| **Storage** | SqliteStore | Session, node, DAG, audit, trust — all Go-binary → CBOR |
-| **CLI** | smo-cli | Interactive shell with intent parser |
-| | smo-node | Node daemon (discovery, gossip, sync, runtime) |
-| | smo-admin | Mesh administration (create, join, list, export) |
-
----
-
-## Project Structure
-
-```
-cmd/            CLI daemons & tooling
-├── smo-cli/    Interactive shell
-├── smo-node/   Mesh node daemon
-├── smo-admin/  Mesh administration
-└── smo-debug/  Debug utility
-
-core/           Core runtime library
-├── runtime/    Kernel, dispatcher, contracts
-├── consensus/  RaftLog interface + InMemoryRaftLog stub
-├── genesis/    SlotRing, Manifest, RecoveryPackage
-├── bootstrap/  CBOR, BootstrapSnapshot, BootstrapProtocol
-├── governance/ 2-tier proposals, GovernanceEngine
-├── recovery/   Soft/hard recovery, CRL
-├── enroll/     JoinToken v2 (CBOR + Ed25519)
-├── transport/  TCP (+framing), UDP, TransportRegistry
-├── network/    PacketDispatcher, HeartbeatService, sync (AE, Merkle, VV)
-├── fsm/        Generic FSM, NodeLifecycleFSM
-├── crypto/     Suite registry, KEM, signer providers
-├── identity/   NodeID, Identity
-├── certificate/ Certificate, CertificateChain, CSR
-├── opcode/     OpcodeRegistry
-├── storage/    SqliteStore, manifest store
-├── discovery/  SWIM gossip engine, MembershipTable
-├── session/    Session FSM, SessionManager
-├── authority/  Mesh authority, node registry
-├── mesh/       MeshManager, MeshConfig
-├── contract/   ContractID, ContractDefinition, Registry
-└── errors/     Domain error codes & categories
-
-protocol/       Wire protocol
-├── packet/     Buffer serialization
-├── signing/    Signing abstraction
-├── encryption/ AEAD encryption
-├── replay/     ReplayProtector (nonce + window)
-└── schema/     MessageType, ProtocolVersion
-
-storage/        Storage providers (session, trust, DAG, node)
-contract/       Contract ABI, ContextValue, lifecycle
-transport/      High-level TCP transport
-trust/          Trust scoring, decay, exchange
-compiler/       SMIR pipeline, DAG cache
-providers/      Crypto suite implementations
-tests/          Unit, integration, mesh, chaos, adversarial
-third_party/    Monocypher 4.0.2 (CC0), Blake3, SQLite3
-```
-
----
-
-## Crypto Suites
-
-| # | Suite | Hash | Sign | KEM | AEAD |
-|---|-------|------|------|-----|------|
-| 1 | Classical | SHA-256 | Ed25519 | X25519 | XChaCha20-Poly1305 |
-| 2 | Modern | BLAKE3 | Ed25519 | X25519 | XChaCha20-Poly1305 |
-| 3 | PurePQC | BLAKE3 | ML-DSA-65 | ML-KEM-768 | XChaCha20-Poly1305 |
-
-Suite negotiation happens at join time via capability bitmap (CAP_DELTA_SYNC, CAP_CRT, CAP_RUNTIME_NEGOTIATE, etc.).
-
----
-
-## Test Suite
-
-```
- 24 tests total, 0 failures (0.67s)
-
- ── Protocol Compliance ─────
- ✓ PCT-001  JoinRequest CBOR roundtrip
- ✓ PCT-002  JoinResponse CBOR roundtrip
- ✓ PCT-003  BootstrapSyncRequest CBOR roundtrip
- ✓ PCT-004  BootstrapSyncResponse CBOR roundtrip
- ✓ PCT-005  Join FSM full flow NEW → READY
- ✓ PCT-006  Join FSM FAIL transitions
- ✓ PCT-007  Join FSM TIMEOUT transitions
- ✓ PCT-008  Join FSM persist + resume
- ✓ PCT-009  BootstrapRequest/Response CBOR
- ✓ PCT-010  GossipEngine basic operation
- ✓ PCT-011  JoinToken parse/validate
- ✓ PCT-012  Certificate encode/decode roundtrip
- ✓ PCT-013  ReplayProtector nonce detection
- ✓ PCT-014  Timestamp ±30s window
- ✓ PCT-015  MembershipEvent serialization
- ✓ PCT-016  CRL serialize/deserialize roundtrip
- ✓ PCT-017  CBOR map key forward compat
- ✓ PCT-018  Anti-entropy Merkle + version vector
- ✓ PCT-019  Gossip readiness + DEGRADED state
- ✓ PCT-020  PolicyStore CRUD
- ✓ PCT-021  JOIN_REQUEST nonce dedup
- ✓ PCT-022  Structured log format
- ✓ PCT-024  VersionVector partition + heal
-
- ── Model Tests ─────────────
- ✓ Trust model              4 tests
- ✓ Governance model         3 tests
- ✓ Discovery model          8 tests
- ✓ Session model            2 tests
- ✓ FSM model                11 tests
- ✓ Certificate model        5 tests
- ✓ Identity model           3 tests
- ✓ Contract model           7 tests
- ✓ Storage model            3 tests
- ✓ Crypto model             3 tests
- ✓ Error model              2 tests
- ✓ Transport model          4 tests
- ✓ High-level transport     2 tests
- ✓ Storage stores           1 test
-```
-
-E2E smoke test:
-```bash
-bash tests/integration/smoke_test.sh build   # 8/8 checks
-```
-
----
-
-## Documentation
-
-| Document | Purpose |
-|----------|---------|
-| [SPEC.md](SPEC.md) | Canonical specification (2744 lines) |
-| [RFC/](RFC/) | Proposals 0001–0044 |
-| [docs/MASTER_SYSTEM_MAP.md](docs/MASTER_SYSTEM_MAP.md) | Complete system map |
-| [docs/PLAN.md](docs/PLAN.md) | Sprint roadmap |
-| [docs/discussions/](docs/discussions/) | Design discussions 0033–0041 |
-| [ARCHITECTURE_SUMMARY.md](ARCHITECTURE_SUMMARY.md) | Vietnamese architecture summary |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | English architecture overview |
-
----
-
-## Release History
-
-| Tag | Date | Status | Highlights |
-|-----|------|--------|------------|
-| [v0.0.1-rc](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.1-rc) | 2026-07 | ✅ | Protocol freeze, 19/19 tests, E2E smoke pass |
-| [v0.0.2](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2) | 2026-07 | ✅ Current | Anti-entropy, gossip readiness, CI/CD, packaging, structured logging, hardening — 24/24 tests |
-| v0.0.3 | TBD | 🔄 Planned | NAT traversal, WASM runtime, plugin SDK |
-
-See [DISCUSSION_0041](docs/discussions/DISCUSSION_0041_v0.0.2_Plan.md) for the v0.0.2 roadmap.
-
----
-
-## License
-
-Apache 2.0 — see [LICENSE](LICENSE).
+SMO's project license is [Apache-2.0](LICENSE). Third-party components retain their
+own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the
+[dependency register](third_party/dependencies.json), and
+[unresolved provenance items](docs/project/third-party.md).
 
 Copyright (c) 2026 Nguyen Duc Canh / Distributed Offensive Technology Solutions.

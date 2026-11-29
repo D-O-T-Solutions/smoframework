@@ -1,0 +1,50 @@
+:root {
+  --vp-c-brand-1: #4145c9;
+  --vp-c-brand-2: #5559df;
+  --vp-c-brand-3: #575be7;
+  --vp-c-brand-soft: rgba(83, 87, 218, .12);
+  --vp-font-family-base: 'Segoe UI', Inter, ui-sans-serif, system-ui, sans-serif;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(110deg, #5657df 10%, #007e9b 95%);
+  --vp-home-hero-image-background-image: radial-gradient(ellipse, #5475e927 5%, #00adbd0c 55%, transparent 72%);
+  --vp-home-hero-image-filter: blur(28px);
+}
+.dark {
+  --vp-c-bg: #101521;
+  --vp-c-bg-alt: #0c111c;
+  --vp-c-bg-elv: #182030;
+  --vp-c-bg-soft: #182030;
+  --vp-c-brand-1: #a1a6ff;
+  --vp-c-brand-2: #838af4;
+  --vp-c-brand-3: #6367df;
+  --vp-home-hero-name-background: linear-gradient(110deg, #a6abff 10%, #57d6df 95%);
+  --vp-c-text-1: #e5eaf5;
+  --vp-c-text-2: #b5bfd1;
+}
+body { font-size: 16px; }
+.VPNavBarTitle .title { font-weight: 700; letter-spacing: -.035em; }
+.VPHomeHero .text { max-width: 650px; letter-spacing: -.055em; }
+.VPHomeHero .tagline { max-width: 560px; font-size: 1.2rem; line-height: 1.65; }
+.VPHomeHero .image-src { max-width: 440px; max-height: 440px; }
+.VPFeature { border: 1px solid var(--vp-c-divider); border-radius: 16px; }
+.VPFeature .title { font-size: 1.1rem; letter-spacing: -.025em; }
+.VPFeature .details { font-size: 1rem; line-height: 1.7; }
+.VPFeature .link-text .vpi-arrow-right { display: none; }
+.VPButton { border-radius: 8px !important; }
+.home-note { max-width: 1152px; margin: 80px auto 96px; padding: 38px 40px; border-top: 1px solid var(--vp-c-divider); }
+.eyebrow { font-size: .875rem; font-weight: 650; letter-spacing: .1em; color: var(--vp-c-brand-1); }
+.home-note h2 { margin: 18px 0; font-size: 2rem; font-weight: 650; letter-spacing: -.04em; line-height: 1.25; }
+.home-note p { max-width: 850px; margin: 16px 0; font-size: 1rem; line-height: 1.8; color: var(--vp-c-text-2); }
+.home-note a { color: var(--vp-c-brand-1); text-decoration: underline; text-underline-offset: 3px; }
+.home-paths { margin-top: 32px; padding-left: 24px; border-left: 3px solid var(--vp-c-brand-1); }
+.home-paths strong { color: var(--vp-c-text-1); }
+.vp-doc table { display: block; font-size: 1rem; }
+.vp-doc th { white-space: nowrap; }
+.vp-doc h1 { letter-spacing: -.035em; }
+.VPDocAsideOutline .outline-link, .VPSidebarItem .text { font-size: .9rem; }
+:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px; }
+@media (max-width: 639px) {
+  .home-note { margin: 44px 24px 64px; padding: 28px 0; }
+  .home-note h2 { font-size: 1.7rem; }
+  .VPHomeHero .image-src { max-width: 300px; max-height: 300px; }
+}

@@ -1,7 +1,11 @@
 # sdk/
 
-Client and plugin SDK for building on top of SMO.
+Experimental client and plugin interfaces. These are not yet a validated,
+versioned external SDK.
 
 ## Modules
-- `client/` — API client library for submitting intents
-- `plugin/` — Plugin authoring interfaces for custom opcodes
+- `client/` — `SmoClient` declarations; implementation not found at the audited baseline.
+- `plugin/` — Abstract interface for custom opcodes; loading/ABI packaging still needs definition.
+
+See the current [API guide](../docs/api/index.md),
+[project status](../docs/project/status.md) and [roadmap](../docs/project/roadmap.md).

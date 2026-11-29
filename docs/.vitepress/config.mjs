@@ -1,0 +1,62 @@
+import { defineConfig } from 'vitepress';
+
+export default defineConfig({
+  title: 'SMO',
+  titleTemplate: ':title · SMO Framework',
+  description: 'Linux CLI tooling and an experimental capability-scoped mesh runtime. Developer guides, APIs and project status.',
+  base: '/smoframework/',
+  lang: 'en-US',
+  cleanUrls: false,
+  lastUpdated: true,
+  srcExclude: ['archive/**', 'node_modules/**', 'README.md'],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/smoframework/logo.svg' }],
+    ['meta', { name: 'theme-color', content: '#101726' }]
+  ],
+  themeConfig: {
+    logo: '/logo.svg',
+    siteTitle: 'SMO / Framework',
+    nav: [
+      { text: 'Guide', link: '/development/setup' },
+      { text: 'API', link: '/api/' },
+      { text: 'Project', items: [
+        { text: 'Status', link: '/project/status' },
+        { text: 'Roadmap', link: '/project/roadmap' },
+        { text: 'Third-party & licenses', link: '/project/third-party' }
+      ] },
+      { text: 'Design', link: '/design/process' }
+    ],
+    sidebar: [
+      { text: 'START HERE', items: [
+        { text: 'Project status', link: '/project/status' },
+        { text: 'Architecture', link: '/guide/architecture' },
+        { text: 'Developer setup', link: '/development/setup' }
+      ] },
+      { text: 'DEVELOP', items: [
+        { text: 'Repository layout', link: '/development/repository-layout' },
+        { text: 'Windows + Linux workflow', link: '/development/workflow' },
+        { text: 'API & extension points', link: '/api/' },
+        { text: 'Maintaining the docs', link: '/development/documentation' }
+      ] },
+      { text: 'PLAN & REVIEW', items: [
+        { text: 'Delivery roadmap', link: '/project/roadmap' },
+        { text: 'Third-party & licenses', link: '/project/third-party' },
+        { text: 'RFC process', link: '/design/process' },
+        { text: 'RFC register', link: '/design/rfcs' },
+        { text: 'Repository decision', link: '/decisions/0001-repository-organization' },
+        { text: 'Historical archive', link: '/history/' }
+      ] }
+    ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/D-O-T-Solutions/smoframework' }],
+    search: { provider: 'local' },
+    editLink: {
+      pattern: 'https://github.com/D-O-T-Solutions/smoframework/edit/main/docs/:path',
+      text: 'Improve this page on GitHub'
+    },
+    footer: {
+      message: 'SMO source: Apache-2.0. Third-party components retain their own terms.',
+      copyright: 'Copyright © 2026 SMO contributors'
+    },
+    outline: [2, 3]
+  }
+});

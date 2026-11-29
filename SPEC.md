@@ -1,3 +1,5 @@
+> **Design baseline — conformance audit pending (2026-11-29).** This retained specification records design intent. Historical “frozen” or completion labels do not certify the current implementation. Read [current status](docs/project/status.md), [architecture](docs/guide/architecture.md) and the [RFC process](docs/design/process.md) for evidence and authority rules. Original content follows.
+
 # SMO Specification — Engineering Specification
 
 Version: 3.0  

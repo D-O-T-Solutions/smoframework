@@ -1,0 +1,89 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'RFC/**'
+      - 'third_party/**'
+      - 'scripts/**/*.mjs'
+      - 'scripts/setup-docs.ps1'
+      - '.github/workflows/docs.yml'
+      - '*.md'
+      - 'sdk/README.md'
+      - '.gitignore'
+      - '.gitattributes'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'RFC/**'
+      - 'third_party/**'
+      - 'scripts/**/*.mjs'
+      - 'scripts/setup-docs.ps1'
+      - '.github/workflows/docs.yml'
+      - '*.md'
+      - 'sdk/README.md'
+      - '.gitignore'
+      - '.gitattributes'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Docs / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - run: npm ci --prefix docs
+      - run: npm run check --prefix docs
+      - run: npm run build --prefix docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-${{ matrix.os }}
+          path: docs/.vitepress/dist
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    name: Publish GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs-ubuntu-latest
+          path: site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
