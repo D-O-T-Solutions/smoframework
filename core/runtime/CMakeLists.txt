@@ -62,19 +62,8 @@ target_link_libraries(smo_runtime PUBLIC
 
 target_compile_features(smo_runtime PUBLIC cxx_std_20)
 
-# ── Tests ───────────────────────────────────────────────────────────────
-if(BUILD_TESTING)
-    find_package(GTest QUIET)
-    if(GTest_FOUND)
-        add_executable(test_runtime test/test_runtime.cpp)
-        target_link_libraries(test_runtime PRIVATE smo_runtime GTest::gtest_main GTest::gtest)
-        add_test(NAME runtime_tests COMMAND test_runtime)
-
-        add_executable(test_next_actions test/test_next_actions.cpp)
-        target_link_libraries(test_next_actions PRIVATE smo_runtime GTest::gtest_main GTest::gtest)
-        add_test(NAME next_actions_tests COMMAND test_next_actions)
-    endif()
-endif()
+# Runtime behavior tests, including NextAction, are registered in tests/CMakeLists.txt.
+# Do not add a second registration based on whether a system GTest happens to exist.
 
 # Install
 install(TARGETS smo_runtime
