@@ -4,6 +4,11 @@ SMO currently exposes its behavior through Linux CLI applications. The C++ tree
 also contains runtime and mesh subsystems at varying maturity. This map identifies
 where to investigate; it does not certify end-to-end completion.
 
+The [first consistency audit](../project/audit-2026-11-29.md#observed-composition)
+adds an observed build/composition diagram and records responsibility, lifecycle
+and interface gaps at a pinned snapshot. [ADR 0002](../decisions/0002-consistency-safety-and-verification.md)
+sets the work priority: characterize behavior and ownership before further refactors.
+
 ```text
 Linux CLI entry points                       cmd/
           |

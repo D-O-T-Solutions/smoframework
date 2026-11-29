@@ -9,6 +9,16 @@ Published releases and unreleased development are kept separate. See the
 Planned next milestone: **v0.1.0-alpha.1**, subject to two-node integration,
 version alignment and release gates. No new tag or usable package is published.
 
+### Consistency and verification audit — 2026-11-29
+
+- Record the maintainer's priority in ADR 0002: control, consistency, safety and
+  verification precede further feature growth.
+- Complete a bounded read-only review of licensing/provenance, architecture/API
+  and selected RFC requirements; record the observed composition and evidence limits.
+- Consolidate a gap register with ownership and closure criteria, connect it to
+  contributor/RFC/handoff workflows, and distinguish private security triage from
+  public conformance findings. No runtime refactor or feature completion is claimed.
+
 ### Linux baseline recovery — 2026-11-29
 
 - Restore Delta serialization linkage and central runtime-test registration.

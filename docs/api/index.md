@@ -10,7 +10,7 @@ This is a source navigation guide, not a promise of a stable external SDK or HTT
 | Runtime execution | `core/runtime/runtime_kernel.hpp` and `.cpp` | Implementation present; internal integration API |
 | Native contracts | `core/runtime/contract_interface.hpp` | Abstract interface and `NativeContract` base present |
 | Execution types/services | `core/runtime/runtime_types.hpp`, `runtime_context.hpp` | Shared internal types; read alongside runtime source |
-| Client | `sdk/client/client.h` | Declaration-only `SmoClient` surface at audited baseline |
+| Client | `sdk/client/client.h` | Declaration-only surface; standalone include also fails in the scoped audit |
 | Plugin | `sdk/plugin/plugin.h` | Abstract extension interface; packaging/loading contract not established |
 | Build consumers | `sdk/CMakeLists.txt`, root `CMakeLists.txt` | In-tree interface targets/aliases; not a validated external package recipe |
 | CLI commands | `cmd/` | Existing user-facing entry points; consult implementation and current CI |
@@ -58,6 +58,11 @@ presence does not demonstrate sandboxing, authorization or security completeness
 `connect(const Endpoint&)` and `submit(const Intent&)`. No corresponding
 `SmoClient::` implementation was found in the active source. Do not distribute a
 “working client” quickstart until implementations, linkage and CI examples exist.
+
+The [first consistency audit](../project/audit-2026-11-29.md) also reproduced a
+standalone include failure caused by unresolved transport type names. Track the
+surface as API-01 in the [gap register](../project/quality-audit.md). Supporting
+the CLI alpha does not establish a usable external client SDK.
 
 ## Plugin interface
 

@@ -4,6 +4,9 @@ Active audit plan, **2026-11-29**. Initial source snapshot: `1330918`.
 This follows baseline recovery; it does not certify feature completeness.
 The next release target remains `v0.1.0-alpha.1`, subject to the
 [roadmap](./roadmap.md) and [release policy](./versioning.md).
+The maintainer's priority is recorded in
+[ADR 0002](../decisions/0002-consistency-safety-and-verification.md): control,
+implementation consistency, safety and verification precede further feature growth.
 
 ## What must connect
 
@@ -28,11 +31,15 @@ Keep the existing documents in their established roles:
 | Changelog/version policy | What was released, withdrawn or remains unreleased |
 | Archive | Historical discussion and plans with their original claims preserved |
 
-## Proposed parallel audit assignments
+## Parallel audit assignments
 
 A useful review team is one coordinator plus three independent reviewers.
-These are assignments for a requested parallel review, not a claim that agents
-have already completed them.
+The bounded first parallel review completed on snapshot `3562a12`.
+Its [reviewed snapshot report](./audit-2026-11-29.md) records evidence, limits and
+the first repair queue. Broader conformance and provenance audits remain open.
+The coordinator owns this register; licensing reviews cover LIC, architecture
+reviews cover ARC/API, RFC reviews cover RFC, and the coordinator owns INT/TST/GOV
+verification and synthesis until an individual repair task is assigned.
 
 | Reviewer | Scope | Required output |
 | --- | --- | --- |
@@ -61,13 +68,27 @@ assessment of the repository. Status values are `Open`, `Investigating`,
 | ID / status | Evidence and gap | Closure condition |
 | --- | --- | --- |
 | LIC-01 / Open | A text scan at the snapshot found 481 tracked C/C++ files outside `third_party/` and `docs/`; 12 contain `SPDX-License-Identifier`, none contain `SPDX-FileCopyrightText`. This measures tags only, not ownership or complete licensing information | Classify provenance first; establish valid holders/license expressions; annotate in reviewed batches and validate the chosen file-level convention |
-| LIC-02 / Open | [Dependency review](./third-party.md) records unresolved clipboard/readline-compatible helper provenance, selected liboqs algorithm notices and exact OpenSSL redistribution evidence | Resolve or replace each scoped dependency with recorded evidence; verify the actual release artifacts |
+| LIC-02 / Open | [Dependency review](./third-party.md) records unresolved clipboard/readline-compatible helper provenance; the audit confirms these helpers are built/distributed | Resolve authorship/source/grant or replace the scoped helpers with reviewed code |
+| LIC-03 / Open | Selected liboqs implementation attribution and exact system OpenSSL redistribution evidence are incomplete; generic OQS license excludes differently licensed submodules | Inventory implementations/configurations, establish applicable terms/attribution and verify notices in each artifact |
+| LIC-04 / Open | Actual RPM contains upstream GoogleTest/Benchmark headers; current notice tests check only top-level files | Decide artifact scope; verify its complete component manifest against required notice files/hashes |
 | ARC-01 / Open | `core/runtime/` vs `runtime/`, `core/transport/` vs `transport/`, and `core/storage/` vs `storage/` have unclear documented ownership. Similar names alone do not prove duplicated implementation | Trace target dependencies and call sites; document responsibilities and observed graph; make a decision before moving/deleting modules |
-| RFC-01 / Open | All 45 entries in `docs/design/rfc-register.json` explicitly lack an implementation audit; historical Accepted/Frozen labels are not conformance evidence | Inventory all RFCs by release scope; trace each in-scope requirement to implementation/tests, or record a specific deviation/deferral |
-| API-01 / Open | `sdk/client/client.h` has declaration-only client surface; `cmd/smo-debug/main.cpp` remains a placeholder | Choose supported/internal/deferred surfaces; compile and execute examples for supported APIs and correct advertised scope |
+| ARC-02 / Open | Composition-root boundary comments disagree with UDP/TCP hook responsibilities; old wiring code remains alongside extracted services | Characterize initialization, shutdown and protocol behavior; establish owned lifecycle boundaries before deleting or moving code |
+| ARC-03 / Open | Two `smo::Runtime` header contracts differ; the legacy implementation has no active build reference found | Choose retained/deferred API surface and verify any retained consumer compiles and links |
+| ARC-04 / Open | Three transport contracts differ in representation, callbacks and errors; their consumer/adaptation map is incomplete | Document actual consumers, ownership and adapters; validate translations before consolidating interfaces |
+| RFC-01 / Open | The 45-entry register is not a conformance matrix; a bounded first-pass traceability report now exists, but the full scope remains unreviewed | Classify all RFCs by alpha/deferred scope and trace each in-scope requirement to evidence or a recorded deviation |
+| RFC-02 / Open | Historical unified kernel pipeline and actual entry-point composition need an authoritative contract | Record the decision and verify required stages through the real entry points; sensitive details remain in private triage |
+| RFC-03 / Open | Plan and upper network layers both process returned actions in the inspected path; duplicate observable effects have not yet been reproduced | Decide consumption/forwarding ownership and verify one intended side effect through the full path |
+| RFC-04 / Open | Generic DispatchMessage requirement differs from the current request-response implementation and test expectation | Implement target routing or explicitly narrow/enforce supported response-only semantics with a recorded decision |
+| API-01 / Open | Client surface is declaration-only and its standalone include fails; `smo-debug` is a placeholder | Explicitly defer unsupported surfaces from alpha or provide installed-package compile/link/run consumers and working behavior |
 | INT-01 / Open | `core/transport/secure_session.cpp` retains a full chain-verification TODO; software key rotation spans files and still needs persisted-epoch/crash-recovery coverage | Verify the selected trust policy and negative paths; exercise interrupted writes and restart behavior before claiming the complete enrollment boundary |
+| INT-02 / Open | The active daemon injects a sync backend with empty domain deltas/snapshots | Provide a scoped real backend and divergent-two-node/restart convergence evidence, or explicitly defer anti-entropy claims |
 | TST-01 / Open | Legacy benchmark comparison uses unmeasured constants, unmatched names and wrong direction for `elapsed_seconds`; some workloads are simulations | Correct workload identity, clocks/units, required metric coverage and comparator direction; record measured reference data and its environment before trusting a regression gate |
+| TST-02 / Open | `tests/CMakeLists.txt:362–373` explicitly registers three legacy no-op stubs; their source bodies return success without checking behavior. CI also enumerates upstream tests alongside project tests | Keep test reporting separated by scope; implement relevant behavior coverage or withdraw placeholders from coverage claims. Preserve meaningful project and upstream checks |
+| TST-03 / Open | PCT-021 tests nonce-derived hashing rather than actual admission/cache behavior; this is missing verification, not proof of a replay defect | Clarify replay vs invitation-consumption requirements and verify real-path repeat/fresh/cross-mesh cases plus promised persistence |
 | GOV-01 / Open | Current repository checks verify links, inventories and hashes; they do not prove requirement conformance or complete file-level license coverage | Define reviewed scope/baselines, then add checks for missing evidence and newly introduced drift; document which checks remain manual |
+
+Private security triage is maintained in GitHub drafts under `SECURITY.md`.
+Private paths, payloads and draft identifiers are not published in this register.
 
 WASM recovery remains a scoped roadmap question: missing committed headers and
 build wiring are known. Recover the original machine's uncommitted work before

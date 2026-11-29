@@ -70,6 +70,13 @@ the site build. In the source checkout, run the production build to generate the
 
 ## Release blockers and next actions
 
+The [first scoped audit](./audit-2026-11-29.md#licensing-and-artifact-evidence)
+confirms the unresolved helpers are built/distributed, selected implementation
+attribution still needs review, and the RPM also ships upstream test/benchmark
+headers. Current artifact notice checks establish top-level file presence, not
+complete component-by-component coverage. Track LIC-01 through LIC-04 in the
+[gap register](./quality-audit.md).
+
 1. Confirm clipboard helper authorship/upstream and the intended MIT grant. The SPDX
    tag alone is the evidence currently present; no author or grant is invented here.
 2. Confirm the readline-compatible helper's origin and license. If project-owned,

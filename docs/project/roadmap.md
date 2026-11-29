@@ -5,6 +5,7 @@ validated Linux two-node milestone. This is a planned release, not an available
 artifact. Historical `v0.0.2` is unusable and withdrawn from recommended use.
 Before further feature work, follow the [consistency audit and gap register](./quality-audit.md)
 to reconcile licensing, architecture, RFCs, implementation, tests and current guides.
+This work order follows [ADR 0002](../decisions/0002-consistency-safety-and-verification.md).
 This replaces historical sprint lists as the
 starting point for work. Items below are planned unless evidence explicitly says
 otherwise. Keep changes small enough to review and hand off between machines.

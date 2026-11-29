@@ -95,6 +95,7 @@ export default defineConfig({
         { text: 'Specification status', link: '/design/specification' },
         { text: 'RFC register', link: '/design/rfcs' },
         { text: 'Repository decision', link: '/decisions/0001-repository-organization' },
+        { text: 'Control, safety & verification', link: '/decisions/0002-consistency-safety-and-verification' },
         { text: 'Historical archive', link: '/history/' },
         { text: 'Community & reporting', link: '/project/community' },
         { text: 'Support development', link: '/project/support' }
