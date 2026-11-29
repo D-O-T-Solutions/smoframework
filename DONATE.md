@@ -9,7 +9,7 @@ and maintenance through the maintainer's published funding channels:
 - [Patreon](https://www.patreon.com/dotlinux26)
 
 For direct support in Vietnam, contact [0206canh@gmail.com](mailto:0206canh@gmail.com)
-for details. No bank account or payment QR was published in the source used here.
+for details.
 
 You can also help by reporting reproducible bugs, improving documentation, reviewing
 a pull request, or contributing a focused change. See [CONTRIBUTING.md](CONTRIBUTING.md).
