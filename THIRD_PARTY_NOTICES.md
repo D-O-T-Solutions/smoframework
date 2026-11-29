@@ -49,13 +49,15 @@ No upstream/version/license header found; do not infer GNU Readline origin from 
 
 ## liboqs
 
-- Version/ref: 0.16.0 / 0.11.0 (conflicting declarations)
+- Version/ref: 0.16.0
 - Delivery / scope: FetchContent / runtime-pqc
 - License evidence: MIT; subcomponents have additional terms
 - Upstream: [liboqs](https://github.com/open-quantum-safe/liboqs)
 - Exact upstream license text: [third_party/licenses/liboqs.txt](third_party/licenses/liboqs.txt)
 
-First FetchContent declaration wins. Shared declaration is unconditional even when WITH_PQC=OFF. Selected algorithm license bundle pending.
+Declared once in `third_party/liboqs/CMakeLists.txt`, enabled only with `WITH_PQC=ON`.
+This retains the version already selected by the enabled baseline build. Selected
+algorithm license bundle review remains pending.
 
 ## yaml-cpp
 

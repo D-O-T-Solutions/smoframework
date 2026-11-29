@@ -19,8 +19,8 @@ unresolved provenance items are in [the developer docs](../docs/project/third-pa
    a license from a directory name or apply SMO's Apache license to external code.
 
 Do not upgrade cryptographic dependencies as an incidental cleanup. Changes need
-their own compatibility/security review and tests. The duplicated liboqs declarations
-are currently recorded as a baseline defect, not silently changed here.
+their own compatibility/security review and tests. liboqs is pinned once at `0.16.0`
+in its wrapper and is fetched only when `WITH_PQC=ON`.
 
 `clipboard/` and `readline/` need provenance review. The latter is a small
 readline-compatible implementation; its name alone does not establish that it is

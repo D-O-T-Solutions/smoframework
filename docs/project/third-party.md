@@ -30,7 +30,7 @@ domain; it is not relabeled as MIT or Apache. See
 
 | Component | Declared ref | Evidence / follow-up |
 | --- | --- | --- |
-| liboqs | `0.16.0` wrapper; `0.11.0` shared file | MIT generally; algorithm/submodule-specific terms also apply. Consolidate duplicate declarations and review selected algorithm licenses |
+| liboqs | `0.16.0`, gated by `WITH_PQC` | MIT generally; algorithm/submodule-specific terms also apply. Single wrapper declaration; review selected algorithm licenses |
 | yaml-cpp | `yaml-cpp-0.7.0` | MIT text copied from that tag |
 | fmt | `11.0.2` | Upstream permissive license text includes its project-specific exception; preserve exact text |
 | spdlog | `v1.14.1` | MIT text copied from that tag |
@@ -77,7 +77,7 @@ the site build. In the source checkout, run the production build to generate the
    or replace it through a reviewed change.
 3. Compare SQLite's complete vendored set to the recorded upstream release and
    record any local patches.
-4. Resolve liboqs version/feature selection, then assemble the applicable selected
+4. Verify liboqs feature selection, then assemble the applicable selected
    algorithm licenses and any NOTICE files for the actual package.
 5. Capture the exact system OpenSSL version and build provenance for each release.
 6. Verify binary/source packages carry required notices and licenses. Documentation

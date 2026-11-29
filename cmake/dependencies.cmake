@@ -40,19 +40,8 @@ FetchContent_Declare(
 set(SIMDJSON_DEVELOPER_MODE OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(simdjson)
 
-# ── Dependency: liboqs (post-quantum cryptography) ───────────────────
-FetchContent_Declare(
-    liboqs
-    GIT_REPOSITORY https://github.com/open-quantum-safe/liboqs.git
-    GIT_TAG        0.11.0
-    GIT_SHALLOW    TRUE
-)
-set(OQS_BUILD_ONLY_LIB ON CACHE BOOL "" FORCE)
-set(OQS_ENABLE_KEM_KYBER ON CACHE BOOL "" FORCE)
-set(OQS_ENABLE_SIG_DILITHIUM ON CACHE BOOL "" FORCE)
-set(OQS_ENABLE_SIG_ML_DSA_65 ON CACHE BOOL "" FORCE)
-set(OQS_ENABLE_SIG_SPHINCS_PLUS ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(liboqs)
+# liboqs is configured once in third_party/liboqs, gated by WITH_PQC in the
+# root CMakeLists.txt. Keep disabled builds free of PQC downloads and targets.
 
 # ── Dependency: Google Benchmark ───────────────────────────────────────
 FetchContent_Declare(

@@ -212,23 +212,19 @@
     },
     {
       "name": "liboqs",
-      "version": "0.16.0 / 0.11.0 (conflicting declarations)",
+      "version": "0.16.0",
       "delivery": "FetchContent",
       "scope": "runtime-pqc",
       "upstream": "https://github.com/open-quantum-safe/liboqs",
       "license": "MIT; subcomponents have additional terms",
-      "review": "declaration-conflict",
+      "review": "declaration-observed",
       "declarations": [
         {
           "path": "third_party/liboqs/CMakeLists.txt",
           "ref": "0.16.0"
-        },
-        {
-          "path": "cmake/dependencies.cmake",
-          "ref": "0.11.0"
         }
       ],
-      "evidence": "First FetchContent declaration wins. Shared declaration is unconditional even when WITH_PQC=OFF. Selected algorithm license bundle pending.",
+      "evidence": "Single wrapper declaration, gated by WITH_PQC in the root CMakeLists.txt. Version matches the enabled baseline selection; selected algorithm license bundle review remains pending.",
       "licenseCopy": {
         "path": "third_party/licenses/liboqs.txt",
         "sha256NormalizedLF": "12f2f1491b92248ad4d1c1042cdc72bc3391b1237c2829b031c0a44408d2cf77",

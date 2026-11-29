@@ -51,9 +51,9 @@ has passed current CI, integration, security, or portability validation.
 
 - Baseline CI is red. Recover a reproducible Linux build before calling a new
   runtime milestone complete.
-- `liboqs` is declared at `0.16.0` in its wrapper and `0.11.0` in
-  `cmake/dependencies.cmake`. CMake's first declaration wins; the shared declaration
-  is also unconditional when `WITH_PQC=OFF`. Consolidation is tracked in the roadmap.
+- The duplicate `liboqs` declaration has been removed during baseline recovery.
+  The wrapper remains pinned at `0.16.0`; `WITH_PQC=OFF` now bypasses it. Fresh
+  enabled/disabled Linux CI results are still required before closing this item.
 - `core/transport/secure_session.cpp` contains a TODO for full certificate-chain
   verification. Historical “frozen” labels are design labels, not verification.
 - Routing/contracts delta paths in `core/runtime/sync_delta_service.cpp` contain

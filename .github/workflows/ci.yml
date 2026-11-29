@@ -203,6 +203,11 @@ jobs:
           -DCMAKE_SHARED_LINKER_FLAGS="--coverage"
           -DWITH_PQC=OFF
 
+      - name: Verify PQC is disabled
+        run: |
+          test ! -d build-cov/_deps/liboqs-src
+          test ! -d build-cov/_deps/liboqs-build
+
       - name: Build
         run: cmake --build build-cov
 
