@@ -11,6 +11,7 @@ target_sources(smo_core PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/udp/heartbeat_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/sync/membership_sync.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/sync/sync_service.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/sync/sync_backend.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/sync/version_vector.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/sync/merkle_tree.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/sync/anti_entropy.cpp
