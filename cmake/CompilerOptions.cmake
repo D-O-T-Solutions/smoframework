@@ -20,7 +20,8 @@ endfunction()
 function(smo_set_optimisation target)
     if(CMAKE_BUILD_TYPE STREQUAL "Release")
         target_compile_options(${target} PRIVATE
-            -O3 -march=native -mtune=native
+            # Packages may run on a different CPU from the build runner.
+            -O3
             -DNDEBUG
         )
     elseif(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")

@@ -43,6 +43,13 @@ Linux milestone: required checks must pass together on one recorded commit.
 
 ### Pinned runs
 
+- [RPM installation at `87efa67`](https://github.com/diofteso/smoframework/actions/runs/46286249006)
+  reaches the installed CLI but fails with SIGILL (exit 132) on Fedora 39/40.
+  The inherited Release flags unconditionally selected the build host's CPU with
+  `-march=native -mtune=native`, which is incompatible with a portable package
+  contract. Release builds now use the compiler's default CPU baseline. Rebuilt
+  package validation is pending; this does not yet establish the exact faulting
+  instruction or a successful repair of this observed crash.
 - [Native platform helpers at `87efa67`](https://github.com/diofteso/smoframework/actions/runs/46285743907):
   GCC 11/Clang 14 Linux and MSVC Windows pass isolated editor/terminal/console
   behavior and native clipboard transfers between processes. Linux jobs also pass
