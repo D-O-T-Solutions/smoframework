@@ -7,3 +7,25 @@ build-release/
 .DS_Store
 build-tidy/
 .env
+# Generated state belongs to each checkout, never to Git.
+/build*/
+/out/
+/_deps/
+/CMakeUserPresets.json
+/compile_commands.json
+**/node_modules/
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+/docs/.generated/
+/coverage*/
+*.exe
+*.dll
+*.obj
+*.pdb
+*.lib
+*.log
+*.smok
+*.sec
+*.key
+.env.*
+!.env.example

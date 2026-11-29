@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-11-29",
+  "baseline": "ac67a0bcb782e149e130c3b26dcec5165fd233ae",
+  "scope": "Direct CMake/system/vendored dependencies and direct docs tooling. Not a complete binary SBOM or compliance certification.",
+  "dependencies": [
+    {
+      "name": "BLAKE3",
+      "version": "1.3.3",
+      "delivery": "vendored",
+      "scope": "runtime",
+      "upstream": "https://github.com/BLAKE3-team/BLAKE3",
+      "license": "Apache-2.0 OR CC0-1.0",
+      "review": "verified-source",
+      "paths": [
+        "third_party/blake3"
+      ],
+      "files": [
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3.c",
+          "status": 200,
+          "sha256NormalizedLF": "48db2af38f00c58cca0b6c761f506e7f1ae584466b6bf01b244f48e51fd8b58c",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3.h",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3.h",
+          "status": 200,
+          "sha256NormalizedLF": "48cc95e271a199ddca85476a3e58578cbda39d306975a4995b6a194b8507ae10",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_avx2.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_avx2.c",
+          "status": 200,
+          "sha256NormalizedLF": "4f60281afe07bc4c873f74cfaedf3960cf81684c140773fe0193ecb36efe128d",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_avx2_x86-64_unix.S",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_avx2_x86-64_unix.S",
+          "status": 200,
+          "sha256NormalizedLF": "a2d95519fd9845cf80252110e21a93124e81c03da836eaac0bca0537be4f8324",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_avx512.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_avx512.c",
+          "status": 200,
+          "sha256NormalizedLF": "272e3e95c26d35c7d23876e8fdf5b608c34fa3144135693c890fcc99550ff1a8",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_avx512_x86-64_unix.S",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_avx512_x86-64_unix.S",
+          "status": 200,
+          "sha256NormalizedLF": "ecf923dc9ccac941b751e7190c9f10b97535d1e8d6e0bb0888a979f5bc0a5fde",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_dispatch.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_dispatch.c",
+          "status": 200,
+          "sha256NormalizedLF": "d0829ed79f585d85934722ec7c30d76b41714d8c1a51a5f50ac3e33b5e63ecaf",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_impl.h",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_impl.h",
+          "status": 200,
+          "sha256NormalizedLF": "975b67033ba2778181f8c11aef125203af89a7606e7bceda0449ec49bc180858",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_neon.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_neon.c",
+          "status": 200,
+          "sha256NormalizedLF": "f268f1957d6e612888da7a7d0302c23dc20213eb6b9f75c11ffd31359acde378",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_portable.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_portable.c",
+          "status": 200,
+          "sha256NormalizedLF": "2bc25b0dad67b4329d0b49cfa075ab2b0d04e424addbddc4e9c389c52a192524",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_sse2.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_sse2.c",
+          "status": 200,
+          "sha256NormalizedLF": "14893a2729ba1906c46d02499f75284e93ef6f35f01ed4ca2d9822e8cb62a1a5",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_sse2_x86-64_unix.S",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_sse2_x86-64_unix.S",
+          "status": 200,
+          "sha256NormalizedLF": "94baa998f4114bf57b99e1791a21e9f0bcdc4bd5803864eb30a2477440b7380c",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_sse41.c",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_sse41.c",
+          "status": 200,
+          "sha256NormalizedLF": "bdb6fc29b4af2c20027c7c0a38be2de65ce532e23853f02125df437b962bdbdf",
+          "matches": true
+        },
+        {
+          "component": "BLAKE3",
+          "path": "third_party/blake3/blake3_sse41_x86-64_unix.S",
+          "url": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/c/blake3_sse41_x86-64_unix.S",
+          "status": 200,
+          "sha256NormalizedLF": "135048e4a81a6f9e86960b115141874a55954dbfd2cd1e8e9818837b46b498ad",
+          "matches": true
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/blake3.txt",
+        "sha256NormalizedLF": "6a94bedb8b707ed97f6e310d0d015ab14e0683ffa0a612b02958581b9cc9fc0e",
+        "upstream": "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/1.3.3/LICENSE"
+      }
+    },
+    {
+      "name": "Monocypher",
+      "version": "4.0.2",
+      "delivery": "vendored",
+      "scope": "runtime",
+      "upstream": "https://github.com/LoupVaillant/Monocypher",
+      "license": "BSD-2-Clause OR CC0-1.0",
+      "review": "verified-source",
+      "paths": [
+        "third_party/monocypher"
+      ],
+      "files": [
+        {
+          "component": "Monocypher",
+          "path": "third_party/monocypher/monocypher.c",
+          "url": "https://raw.githubusercontent.com/LoupVaillant/Monocypher/4.0.2/src/monocypher.c",
+          "status": 200,
+          "sha256NormalizedLF": "02174117935699d418443c75a558a287deb06ef8cf7c1adced61d9047d2f323d",
+          "matches": true
+        },
+        {
+          "component": "Monocypher",
+          "path": "third_party/monocypher/monocypher.h",
+          "url": "https://raw.githubusercontent.com/LoupVaillant/Monocypher/4.0.2/src/monocypher.h",
+          "status": 200,
+          "sha256NormalizedLF": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3",
+          "matches": true
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/monocypher.txt",
+        "sha256NormalizedLF": "a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0",
+        "upstream": "https://raw.githubusercontent.com/LoupVaillant/Monocypher/4.0.2/LICENCE.md"
+      }
+    },
+    {
+      "name": "SQLite",
+      "version": "3.46.0",
+      "delivery": "vendored",
+      "scope": "runtime",
+      "upstream": "https://www.sqlite.org/",
+      "license": "Public-domain dedication",
+      "review": "version-observed",
+      "paths": [
+        "third_party/sqlite3"
+      ],
+      "evidence": "sqlite3.c records Fossil 96c92aba00c8375bc32fafcdf12429c58bd8; full upstream comparison pending",
+      "licenseEvidence": "https://www.sqlite.org/copyright.html"
+    },
+    {
+      "name": "Clipboard helper",
+      "version": null,
+      "delivery": "vendored-or-local-unresolved",
+      "scope": "runtime",
+      "upstream": null,
+      "license": "MIT (SPDX header only)",
+      "review": "provenance-unresolved",
+      "paths": [
+        "third_party/clipboard"
+      ],
+      "evidence": "clipboard.cpp SPDX header; author/upstream and standalone grant unresolved"
+    },
+    {
+      "name": "Readline-compatible helper",
+      "version": null,
+      "delivery": "vendored-or-local-unresolved",
+      "scope": "runtime",
+      "upstream": null,
+      "license": null,
+      "review": "provenance-unresolved",
+      "paths": [
+        "third_party/readline"
+      ],
+      "evidence": "No upstream/version/license header found; do not infer GNU Readline origin from API names"
+    },
+    {
+      "name": "liboqs",
+      "version": "0.16.0 / 0.11.0 (conflicting declarations)",
+      "delivery": "FetchContent",
+      "scope": "runtime-pqc",
+      "upstream": "https://github.com/open-quantum-safe/liboqs",
+      "license": "MIT; subcomponents have additional terms",
+      "review": "declaration-conflict",
+      "declarations": [
+        {
+          "path": "third_party/liboqs/CMakeLists.txt",
+          "ref": "0.16.0"
+        },
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "0.11.0"
+        }
+      ],
+      "evidence": "First FetchContent declaration wins. Shared declaration is unconditional even when WITH_PQC=OFF. Selected algorithm license bundle pending.",
+      "licenseCopy": {
+        "path": "third_party/licenses/liboqs.txt",
+        "sha256NormalizedLF": "12f2f1491b92248ad4d1c1042cdc72bc3391b1237c2829b031c0a44408d2cf77",
+        "upstream": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.16.0/LICENSE.txt"
+      }
+    },
+    {
+      "name": "yaml-cpp",
+      "version": "yaml-cpp-0.7.0",
+      "upstream": "https://github.com/jbeder/yaml-cpp.git",
+      "license": "MIT",
+      "scope": "runtime",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "CMakeLists.txt",
+          "ref": "yaml-cpp-0.7.0"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/yaml-cpp.txt",
+        "sha256NormalizedLF": "aa6fcc27be034e41e21dd832f9175bfe694a48491d9e14ff0fa278e19ad14f1b",
+        "upstream": "https://raw.githubusercontent.com/jbeder/yaml-cpp/yaml-cpp-0.7.0/LICENSE"
+      }
+    },
+    {
+      "name": "fmt",
+      "version": "11.0.2",
+      "upstream": "https://github.com/fmtlib/fmt.git",
+      "license": "MIT with upstream exception",
+      "scope": "runtime",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "11.0.2"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/fmt.txt",
+        "sha256NormalizedLF": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8",
+        "upstream": "https://raw.githubusercontent.com/fmtlib/fmt/11.0.2/LICENSE"
+      }
+    },
+    {
+      "name": "spdlog",
+      "version": "v1.14.1",
+      "upstream": "https://github.com/gabime/spdlog.git",
+      "license": "MIT",
+      "scope": "runtime",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "v1.14.1"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/spdlog.txt",
+        "sha256NormalizedLF": "334d9489bed5e2c83623466b81621e6a3883a8a87de8b4751d6faa2b57b5444f",
+        "upstream": "https://raw.githubusercontent.com/gabime/spdlog/v1.14.1/LICENSE"
+      }
+    },
+    {
+      "name": "simdjson",
+      "version": "v3.10.1",
+      "upstream": "https://github.com/simdjson/simdjson.git",
+      "license": "Apache-2.0",
+      "scope": "runtime",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "v3.10.1"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/simdjson.txt",
+        "sha256NormalizedLF": "d5f231d9e73f82689c562cc457112ef33097bf3e4294ae33e59a5e18d1ba1620",
+        "upstream": "https://raw.githubusercontent.com/simdjson/simdjson/v3.10.1/LICENSE"
+      }
+    },
+    {
+      "name": "GoogleTest",
+      "version": "v1.14.0",
+      "upstream": "https://github.com/google/googletest.git",
+      "license": "BSD-3-Clause",
+      "scope": "build-test",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "v1.14.0"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/googletest.txt",
+        "sha256NormalizedLF": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+        "upstream": "https://raw.githubusercontent.com/google/googletest/v1.14.0/LICENSE"
+      }
+    },
+    {
+      "name": "Benchmark",
+      "version": "v1.8.3",
+      "upstream": "https://github.com/google/benchmark.git",
+      "license": "Apache-2.0",
+      "scope": "build-benchmark",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "v1.8.3"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/benchmark.txt",
+        "sha256NormalizedLF": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "upstream": "https://raw.githubusercontent.com/google/benchmark/v1.8.3/LICENSE"
+      }
+    },
+    {
+      "name": "Catch2",
+      "version": "v3.5.3",
+      "upstream": "https://github.com/catchorg/Catch2.git",
+      "license": "BSL-1.0",
+      "scope": "build-test",
+      "delivery": "FetchContent",
+      "review": "declaration-observed",
+      "declarations": [
+        {
+          "path": "cmake/dependencies.cmake",
+          "ref": "v3.5.3"
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/catch2.txt",
+        "sha256NormalizedLF": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+        "upstream": "https://raw.githubusercontent.com/catchorg/Catch2/v3.5.3/LICENSE.txt"
+      }
+    },
+    {
+      "name": "OpenSSL",
+      "version": "3+ (system resolved)",
+      "delivery": "system",
+      "scope": "runtime",
+      "upstream": "https://www.openssl.org/",
+      "license": "Version-specific system package terms; OpenSSL 3 generally Apache-2.0",
+      "review": "system-version-pending",
+      "paths": [
+        "CMakeLists.txt"
+      ],
+      "evidence": "find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto); record exact resolved version and notices per release"
+    },
+    {
+      "name": "VitePress",
+      "version": "1.6.4",
+      "delivery": "npm",
+      "scope": "documentation",
+      "upstream": "https://github.com/vuejs/vitepress",
+      "license": "MIT",
+      "review": "locked-toolchain",
+      "paths": [
+        "docs/package.json",
+        "docs/package-lock.json"
+      ],
+      "evidence": "Transitive versions in lockfile; installed-package license bundle generated during site build",
+      "licenseCopy": {
+        "path": "third_party/licenses/vitepress.txt",
+        "sha256NormalizedLF": "6db2f08c2112251083b26df3117dde40c5589d337195953531e7e677d1a600e5",
+        "upstream": "https://raw.githubusercontent.com/vuejs/vitepress/v1.6.4/LICENSE"
+      }
+    },
+    {
+      "name": "Lucide icons",
+      "version": "0.468.0",
+      "delivery": "vendored-static-svg",
+      "scope": "documentation-assets",
+      "upstream": "https://github.com/lucide-icons/lucide",
+      "license": "ISC; upstream attribution also identifies Feather portions (MIT)",
+      "review": "verified-source",
+      "files": [
+        {
+          "path": "docs/public/icons/arrow-left.svg",
+          "url": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/arrow-left.svg",
+          "sha256NormalizedLF": "c5f4b88076108eb1a0d95336e1aa7e7bb1419a3a92af96f6247d88cd3456f933",
+          "matches": true
+        },
+        {
+          "path": "docs/public/icons/arrow-right.svg",
+          "url": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/arrow-right.svg",
+          "sha256NormalizedLF": "288397fdb73bb4f783cf9eabb726ff47357df1d4e3f1201dd748090579f108b9",
+          "matches": true
+        }
+      ],
+      "licenseCopy": {
+        "path": "third_party/licenses/lucide.txt",
+        "sha256NormalizedLF": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "upstream": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/LICENSE"
+      },
+      "evidence": "Two official SVG assets, preserved unchanged; displayed inline with decorative accessibility attributes. No CDN or icon runtime required."
+    },
+    {
+      "name": "Wasmtime reference",
+      "version": null,
+      "delivery": "unconfigured-source-reference",
+      "scope": "experimental-wasm",
+      "upstream": "https://github.com/bytecodealliance/wasmtime",
+      "license": null,
+      "review": "version-and-integration-unresolved",
+      "paths": [
+        "core/runtime/wasm/wasm_host_functions.cpp"
+      ],
+      "evidence": "Includes wasmtime.h in the three unintegrated WASM implementation files; no configured version, headers or dependency declaration was found. Resolve version-specific license/provenance before integration."
+    }
+  ]
+}

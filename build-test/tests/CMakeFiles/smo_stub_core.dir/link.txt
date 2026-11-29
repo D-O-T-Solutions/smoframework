@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -fsanitize=address,undefined CMakeFiles/smo_stub_core.dir/unit/core_test.cpp.o -o smo_stub_core 

@@ -300,4 +300,4 @@ Error responses are packets with `opcode_id = pkt.opcode_id | 0x8000` (error fla
 - [RFC 0039 — NextAction Model](../RFC/0039-nextaction-model.md)
 - [RFC 0043 — Serialization Layer](../RFC/0043-serialization-layer.md)
 - [RFC 0044 — Runtime Scheduler](../RFC/0044-runtime-scheduler.md)
-- [Discussion 0037 — Wiring Bridge](../docs/discussions/DISCUSSION_0037_WIRING_BRIDGE.md)
+- [Discussion 0037 — Wiring Bridge](../docs/archive/discussions/DISCUSSION_0037_WIRING_BRIDGE.md)

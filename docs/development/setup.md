@@ -1,0 +1,82 @@
+# Developer setup
+
+## Platform support
+
+| Environment | Current use |
+| --- | --- |
+| Linux | Existing CLI/runtime target; current CI baseline needs recovery |
+| Windows native | Source and docs development now; runtime port is planned |
+| Windows with a Linux environment | Optional way to work on Linux runtime code; not proof of native Windows support |
+| macOS | Not established by this audit |
+
+On this workstation, Git, GitHub CLI, Node.js, CMake and a MinGW toolchain were
+already installed. WSL was not installed during the audit. No OS environment is
+silently installed by these instructions.
+
+## Get the source
+
+```sh
+gh auth status
+gh repo clone D-O-T-Solutions/smoframework
+cd smoframework
+```
+
+Already cloned? Use `git fetch origin` and inspect `git status` before switching
+branches. The active workstation uses `dotlinux26`; every contributor uses their
+own account. No token belongs in a repository file.
+
+## Linux runtime development
+
+The build requests CMake 3.20+, C++20, a C compiler/assembler, Git, and OpenSSL 3
+development headers. Other dependencies are fetched by CMake. Existing CI uses
+GCC 11 / Clang 14 jobs; their baseline is currently failing, so these are observed
+CI configurations rather than a newly verified support promise.
+
+For an Ubuntu environment with the required OpenSSL version:
+
+```sh
+sudo apt-get update
+sudo apt-get install build-essential cmake ninja-build git libssl-dev
+cmake -S . -B out/linux-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_PQC=ON
+cmake --build out/linux-release --parallel
+ctest --test-dir out/linux-release --output-on-failure
+```
+
+Use a fresh output directory for a different compiler, build type, or feature
+configuration. CMake network access is required on the first configure. The
+duplicate liboqs declaration currently prevents treating `WITH_PQC=OFF` as a clean
+no-PQC dependency configuration; see [status](../project/status.md).
+
+CI/CD remains the shared runtime verification path. Windows contributors do not
+need to make the existing POSIX runtime compile locally to improve the docs or
+begin a reviewed platform abstraction change.
+
+## Documentation on this Windows machine
+
+Node.js 22+ is required. Run from the repository root:
+
+```powershell
+.\scripts\setup-docs.ps1 -LibraryRoot D:\LIB
+npm.cmd run check --prefix docs
+npm.cmd run dev --prefix docs
+```
+
+The setup script installs the docs toolchain under
+`D:\LIB\smoframework\docs-toolchain`, keeps npm cache/temp data there too, and
+links `docs/node_modules` to that location. Existing tools stay where installed.
+`D:\LIB` is workstation state and is never committed.
+
+For Linux or ordinary CI:
+
+```sh
+npm ci --prefix docs
+npm run check --prefix docs
+npm run build --prefix docs
+npm run preview --prefix docs
+```
+
+## First task
+
+Read [architecture](../guide/architecture.md), [API maturity](../api/index.md) and
+[status](../project/status.md). Pick one item from the [roadmap](../project/roadmap.md),
+update `main`, and record validation evidence in the commit/handoff.

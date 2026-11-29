@@ -1,0 +1,76 @@
+# Project status
+
+Reviewed **2026-11-29** against source baseline
+[`ac67a0b`](https://github.com/D-O-T-Solutions/smoframework/commit/ac67a0bcb782e149e130c3b26dcec5165fd233ae).
+This is a repository audit, not a fresh runtime certification.
+
+## What SMO is today
+
+SMO is a **Linux CLI project** for exploring capability-scoped operations in mesh
+environments. The repository contains CLI applications, C++ runtime/protocol
+libraries, cryptographic providers, storage, compiler work, and tests. It is still
+under development. Native Windows execution is not supported yet.
+
+## Version and validation evidence
+
+| Evidence | Observed value | Meaning |
+| --- | --- | --- |
+| Latest published GitHub release | `v0.0.2`, 2026-07-29 | Published release, not current development completeness |
+| Root `CMakeLists.txt` | `project(smo VERSION 0.0.5)` | Packaging/build metadata |
+| Last baseline commit | `ac67a0b`, 2026-10-01 | Message: `feat(v0.0.8-W4): Solution 1 - Local Memory Definition & Export` |
+| Latest baseline CI inspected | [CI run 45005163135](https://github.com/D-O-T-Solutions/smoframework/actions/runs/45005163135), 2026-11-22 | Build, sanitizer, coverage and lint jobs failed; runtime tests were not reached in the build jobs |
+| Test declarations | 33 `add_test(...)` calls in `tests/CMakeLists.txt` at baseline | Registration count, not a count of passing tests |
+| Old README | “24/24 tests”, “v0.0.2 current” | Historical claims removed from the active entry point |
+
+Check [Actions](https://github.com/D-O-T-Solutions/smoframework/actions) for results
+on your exact commit. The old CI's final “Status Check” job only wrote a summary;
+its success did not mean its failed dependency jobs passed.
+
+The [CI findings](./ci-status.md) identify observed linker, test-path, Docker and
+workflow-trigger failures and the next repair for each.
+
+## Component inventory
+
+“Source present” means implementation files exist. It does not mean the component
+has passed current CI, integration, security, or portability validation.
+
+| Area | Evidence in source | Current interpretation |
+| --- | --- | --- |
+| CLI | `cmd/smo`, `cmd/smo-node`, `cmd/smo-cli`, `cmd/smo-admin`, `cmd/smo-debug` | Linux CLI applications; start here for command behavior |
+| Runtime | `core/runtime/runtime_kernel.{hpp,cpp}`, dispatcher, contracts, plan/action executors | Implementation present; integration baseline must be recovered |
+| Protocol/session/transport | `protocol/`, `core/session/`, `core/transport/`, `core/network/` | Implementation present; several transport files directly use POSIX sockets |
+| Crypto | `providers/`, `core/crypto/`, `third_party/liboqs/CMakeLists.txt` | Classical/modern/PQC code present; not a security certification |
+| Storage | `core/storage/`, `storage/` | SQLite-backed and domain-specific stores present |
+| Federation | `core/federation/` | Implementation present; previous discussion checkboxes are not fresh WAN evidence |
+| WASM compiler work | Three `.cpp` files added by `ac67a0b` | Required headers absent and no CMake wiring; incomplete committed integration |
+| Client SDK | `sdk/client/client.h`, interface-only CMake target | `SmoClient` declarations found; no `SmoClient::` definitions found in active source |
+| Plugin SDK | `sdk/plugin/plugin.h` | Abstract plugin interface present; does not establish a packaged, versioned plugin SDK |
+| Windows native | POSIX includes, Unix assembly and GCC flags in build paths | Not supported; planned port with its own gates |
+
+## Known gaps to carry forward
+
+- Baseline CI is red. Recover a reproducible Linux build before calling a new
+  runtime milestone complete.
+- `liboqs` is declared at `0.16.0` in its wrapper and `0.11.0` in
+  `cmake/dependencies.cmake`. CMake's first declaration wins; the shared declaration
+  is also unconditional when `WITH_PQC=OFF`. Consolidation is tracked in the roadmap.
+- `core/transport/secure_session.cpp` contains a TODO for full certificate-chain
+  verification. Historical “frozen” labels are design labels, not verification.
+- Routing/contracts delta paths in `core/runtime/sync_delta_service.cpp` contain
+  stubs. Do not advertise those paths as complete.
+- Some vendored provenance is incomplete. See [third-party review](./third-party.md).
+- RFC number `0032` has two historical documents. They retain their filenames;
+  new RFCs must use unique IDs.
+
+## What this reorganization establishes
+
+Generated build trees are removed from the Git index; inherited local copies were
+moved out of the checkout during root cleanup. Current guides, API pointers, design policy, dependency evidence,
+and a delivery roadmap now have explicit homes. Historical discussions and plans
+are retained in `docs/archive/`; source paths remain stable during this phase.
+
+The next runtime task is [Linux baseline recovery](./roadmap.md#phase-1-recover-the-linux-baseline),
+followed by platform boundaries and a native Windows port.
+
+The [history reconstruction](./timeline.md) traces 220 original commits and 94
+commits after v0.0.2. It identifies missing committed WASM headers and version drift.

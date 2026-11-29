@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+# Keep historical text and exact upstream license whitespace intact.
+docs/archive/** -whitespace
+third_party/licenses/** -whitespace

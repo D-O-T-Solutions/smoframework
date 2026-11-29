@@ -1,0 +1,594 @@
+{
+  "baseline": "ac67a0bcb782e149e130c3b26dcec5165fd233ae",
+  "reviewed": "2026-11-29",
+  "files": [
+    {
+      "oldPath": "ARCHITECTURE.md",
+      "newPath": "docs/archive/architecture/ARCHITECTURE.md",
+      "originalBlob": "789fa16b6cd9050f8c9c988bc40c5db1fd4cb113",
+      "sha256NormalizedLF": "369d31f3aa4c29822017d91d6da461407f9c31d892482fb5e40be182339967c3"
+    },
+    {
+      "oldPath": "ARCHITECTURE_SUMMARY.md",
+      "newPath": "docs/archive/architecture/ARCHITECTURE_SUMMARY.md",
+      "originalBlob": "ec16a4234c1272346f68ef1da9482e2153994e21",
+      "sha256NormalizedLF": "b5b8de37ce55459d08930f220958236a015bc8ecbd21dd247a508627628ad7b2"
+    },
+    {
+      "oldPath": "docs/MASTER_SYSTEM_MAP.md",
+      "newPath": "docs/archive/architecture/MASTER_SYSTEM_MAP.md",
+      "originalBlob": "97d949a3918cc31385bbf356041d506eb926b494",
+      "sha256NormalizedLF": "42c7b691091ba9a604f9f98a1e3e38eadf6a1e77cf900be14daa3eb5d5dae622"
+    },
+    {
+      "oldPath": "docs/architecture/GOD_OBJECT_ANALYSIS.md",
+      "newPath": "docs/archive/architecture/analysis/GOD_OBJECT_ANALYSIS.md",
+      "originalBlob": "d0b88b479566421ce638180d9a729ae9f2fde0d9",
+      "sha256NormalizedLF": "4c3d709c8e239aabc11f167604ea4e3262fbc1541f900d438757b4cfb117736b"
+    },
+    {
+      "oldPath": "docs/architecture/GOD_OBJECT_ANALYSIS_FULL.md",
+      "newPath": "docs/archive/architecture/analysis/GOD_OBJECT_ANALYSIS_FULL.md",
+      "originalBlob": "085a2c1fb32a23f5efcf1596d3f9863185b94226",
+      "sha256NormalizedLF": "75f3a8ac282b657588204ba75487196ac71840540c7554e6f78263fed8386f7a"
+    },
+    {
+      "oldPath": "docs/architecture/GOD_OBJECT_CLEANUP_PLAN.md",
+      "newPath": "docs/archive/architecture/analysis/GOD_OBJECT_CLEANUP_PLAN.md",
+      "originalBlob": "115f69ee2b5c491662e654ff1bcab2fc205dddb0",
+      "sha256NormalizedLF": "0451637a2d8aac8fc256e4da9cd7af50ade38886a0c63ff2bee8fe3a8da76295"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0033_CLI_THREE_MODE_ARCHITECTURE.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0033_CLI_THREE_MODE_ARCHITECTURE.md",
+      "originalBlob": "57ba8038ec3d213243c656e0dd5345f9d13c1ab0",
+      "sha256NormalizedLF": "1b23ce11a0af59b3d7762fe3edb743fa79956aba9e948c2f1adcb84425dc6ad3"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0034_UX_MESH_CONTEXT.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0034_UX_MESH_CONTEXT.md",
+      "originalBlob": "6c96b10837693901271ef3f5df972032a6f2e45e",
+      "sha256NormalizedLF": "51b330320d522e1d30f514b17731f7ee7e305e86211bacb8ef96655b623683d5"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0035_PKI_GOVERNANCE.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0035_PKI_GOVERNANCE.md",
+      "originalBlob": "b78761a0cc583da4e44b64775e0e7a460a403127",
+      "sha256NormalizedLF": "c378cbced599492eb7ee8ec5ad1f7439e4b1747732455c7f7e9a9ebe3af60a67"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0036_JOIN_TOKEN_BOOTSTRAP.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0036_JOIN_TOKEN_BOOTSTRAP.md",
+      "originalBlob": "bbb258189656ff56b7aa983a1184fdcffa7198a7",
+      "sha256NormalizedLF": "0314c5a92fff08444bb7d2a03a0aeffb5c6d298d60d376d60fe14fdd67e85e9a"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0037_WIRING_BRIDGE.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0037_WIRING_BRIDGE.md",
+      "originalBlob": "292a395050d0303bd0f25c12e7485a96449a42bf",
+      "sha256NormalizedLF": "565bd2d553ced2d50ff7e121641abc13bee9b17b9d50ebb55a822d74caa4090c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0039_Mesh_Lifecycle_Complete.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0039_Mesh_Lifecycle_Complete.md",
+      "originalBlob": "1fb21f73d43abe98149d99df8311e121fb93a44d",
+      "sha256NormalizedLF": "aaf095d7bd51e83e3460e269ee1a13327bb0d95b6f40562830d1d19289d293bb"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0040_Release_0.0.1_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0040_Release_0.0.1_Plan.md",
+      "originalBlob": "c484165a93ea68a570b299fcf7327b44ae7eb6e9",
+      "sha256NormalizedLF": "c7a9ab4d1859cb842d24cb7f2df6d5b790095339dc780f89b97894625dbf6718"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0041_v0.0.2_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0041_v0.0.2_Plan.md",
+      "originalBlob": "6a12150dba46ae40e257870e991e2ea2a65fa503",
+      "sha256NormalizedLF": "c040f0ace11ff5b43c9574ec46ef6975840d27bb57542bc511b1e0cbd9133e42"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0042_v0.0.3_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0042_v0.0.3_Plan.md",
+      "originalBlob": "dccb9264c433d6ff6d48981a82c9d7b15707a484",
+      "sha256NormalizedLF": "8d9c20e08c7b6a24d704a04794f33e4d5832c73d176e5065467580d973a5e10b"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0043_v0.0.2_Execution.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0043_v0.0.2_Execution.md",
+      "originalBlob": "d8c6de419ad2d2b5b452a4927886de94d534c35f",
+      "sha256NormalizedLF": "015dad9ca67bfb39f083cc65683c8f6fba444d5cc743f8a1421e891312bfdb92"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0044_ClangTidy_Build_Integration.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0044_ClangTidy_Build_Integration.md",
+      "originalBlob": "565a0a0cb3ec18cc5cb547acd0fafc80bec34edc",
+      "sha256NormalizedLF": "116e6dac268249f41bb308ef9b9574015f5de90ff3cbd5e373df52e0c881b18c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0045_v0.0.3_3Node_Mesh_Scenario.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0045_v0.0.3_3Node_Mesh_Scenario.md",
+      "originalBlob": "3b9f435a9e2b9749bf76bba7b54886a8c546286c",
+      "sha256NormalizedLF": "a96c72538445bcaf3f643676b25c1ceeb6fc723e2f58d1f680f360e619623f02"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0045_v0.0.3_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0045_v0.0.3_Implementation_Plan.md",
+      "originalBlob": "a3cc4b55d88e5c7ca887ab63075e32ea9ccabca5",
+      "sha256NormalizedLF": "666029abdbc1389c109863f191873a9082b961763b71444777ca62c12b71d0cb"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0046_RFC_Compliance_Audit_Hardening_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0046_RFC_Compliance_Audit_Hardening_Plan.md",
+      "originalBlob": "9652af63aaed190a717980bbd72daa451e268aed",
+      "sha256NormalizedLF": "08671d915451419576bfc4217188576175d03d57559860d915e29d0e95a23816"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0047_Packet_Authentication_G3_Architecture.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0047_Packet_Authentication_G3_Architecture.md",
+      "originalBlob": "38b069973b7f3ae771661ab0bf6daedfbb42f585",
+      "sha256NormalizedLF": "39c6673340218aa51098c75d4bc3d32ac7fbe80fceae597c5eed47b0a31d6e60"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0048_Local_PQ_Handshake_Debug.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0048_Local_PQ_Handshake_Debug.md",
+      "originalBlob": "210615c0253e4faa066f54ed1540af50af3d0ba2",
+      "sha256NormalizedLF": "183d9c1c4d8877b1de116735c9aea95070f4f0e01fbaf96b12763945b1e72208"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0049_Post_Refactor_Modularization_Audit.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0049_Post_Refactor_Modularization_Audit.md",
+      "originalBlob": "ccb9acc76a88ae38708c89136b4ca503995c84c3",
+      "sha256NormalizedLF": "0b4e161331eb748121c85499cdbdeb3effba18f86770e6eaee97dc450f88a46e"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0050_v0.0.4_NAT_Traversal_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0050_v0.0.4_NAT_Traversal_Plan.md",
+      "originalBlob": "52333f691f027c95b37a32ae4fcd25d237a84859",
+      "sha256NormalizedLF": "5e68e76b9cb3e14079178abb914458c4237684a16e666f16d01194722c248c6c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0051_v0.0.5_Research_Report.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0051_v0.0.5_Research_Report.md",
+      "originalBlob": "3a9b9f26aff583316ca727b926d878a9238f14fb",
+      "sha256NormalizedLF": "5e34fa89aca8f9f1929e3197f071ca74140de3d07ec8945ed609472f9c287676"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0052_v0.0.5_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0052_v0.0.5_Implementation_Plan.md",
+      "originalBlob": "dcd6f56536160f73855bc95e649b0b1451e6db9e",
+      "sha256NormalizedLF": "cf9e2f68d8e20a468cd1595cce2df76b60e006d847d92349443d1f7ef55bb289"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0053_v0.0.6_Research_Report.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0053_v0.0.6_Research_Report.md",
+      "originalBlob": "bc9aba734630c9559783c047146637438da49869",
+      "sha256NormalizedLF": "573a3c799b57764151c7d28e0beaf100eb079fa3fd4a17cfecc657ba9fd57d6c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0054_v0.0.6_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0054_v0.0.6_Implementation_Plan.md",
+      "originalBlob": "5ff7cb65c0617175a63c928a502dc7ef5680a044",
+      "sha256NormalizedLF": "974d846a390567bcfc81a730ca2485308e7f4148e66355d4789163df7ec6080c"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0055_v0.0.7_Research_Report.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0055_v0.0.7_Research_Report.md",
+      "originalBlob": "435b22e1ae1cef7a1b86ad2719835f58ac56146d",
+      "sha256NormalizedLF": "29c9631b8c0943491eeeeac011145e62123891f6c918584c7a9c3c8de9b1adfb"
+    },
+    {
+      "oldPath": "docs/discussions/DISCUSSION_0056_v0.0.7_Implementation_Plan.md",
+      "newPath": "docs/archive/discussions/DISCUSSION_0056_v0.0.7_Implementation_Plan.md",
+      "originalBlob": "db23833d353a698f33915d15a77039aff4993635",
+      "sha256NormalizedLF": "9008832cd5c517c1a98a811f366f7e3c659e70b8f666a27f5c6a041a9c3132e2"
+    },
+    {
+      "oldPath": "docs/DECISIONS_NEEDED.md",
+      "newPath": "docs/archive/planning/DECISIONS_NEEDED.md",
+      "originalBlob": "5569c111939356507eb03063e9f8f54b7f957ac8",
+      "sha256NormalizedLF": "1656ec30099669c2405511cff546cbee8e017a2a5c7f279ef4b049ca30afb759"
+    },
+    {
+      "oldPath": "docs/DEPLOYMENT_GUIDE.md",
+      "newPath": "docs/archive/planning/DEPLOYMENT_GUIDE.md",
+      "originalBlob": "52840d2021730c812b410da16c4d3917dc162bfc",
+      "sha256NormalizedLF": "4517c319044e52ca394b7d01fd6812089b251f9e8f79ae78984dd66288f2c070"
+    },
+    {
+      "oldPath": "docs/DISCUSSION_Protocol_Auth_Transport_NET.md",
+      "newPath": "docs/archive/planning/DISCUSSION_Protocol_Auth_Transport_NET.md",
+      "originalBlob": "1e46690e2a18d0fdef81bba574eef2f942e22da2",
+      "sha256NormalizedLF": "746e5977bff6f668a517ec0eaf04b4245a9776e726d2c51f6e9d3595c5f0ddaf"
+    },
+    {
+      "oldPath": "IMPLEMENT.md",
+      "newPath": "docs/archive/planning/IMPLEMENT.md",
+      "originalBlob": "a2f075e917d395a51ca71b4a4ab8b258e26ba8bd",
+      "sha256NormalizedLF": "5daa811184218cffee0631fd3453fae4fa5bdfe12bced22318300a73015b320b"
+    },
+    {
+      "oldPath": "docs/PLAN.md",
+      "newPath": "docs/archive/planning/PLAN.md",
+      "originalBlob": "3653ffbe33a5fe9cd5331b686c53bdcddc4a1569",
+      "sha256NormalizedLF": "812ef3c1f4647208302c90f0e4be11a85ceb67e8904a5f1abbc2047c352188e1"
+    },
+    {
+      "oldPath": "docs/SPRINT-5.md",
+      "newPath": "docs/archive/planning/SPRINT-5.md",
+      "originalBlob": "36f88f4636a7cc62619a72e1aa4b4898846988be",
+      "sha256NormalizedLF": "3f5761782f2908cfa4d3b861a159ea5302ce815130c25a19683944070b02567e"
+    },
+    {
+      "oldPath": "docs/SPRINT_37_STATUS.md",
+      "newPath": "docs/archive/planning/SPRINT_37_STATUS.md",
+      "originalBlob": "307da1fc4b4f8097538e6d556bf882c1553bc019",
+      "sha256NormalizedLF": "789c2a80d2c4ddf5f595b8062432953c34fa517f7e6622577842ada542af46bf"
+    },
+    {
+      "oldPath": "docs/STABILITY.md",
+      "newPath": "docs/archive/planning/STABILITY.md",
+      "originalBlob": "a40771103cda1a2aad49ad665fe297ef9b0a32b4",
+      "sha256NormalizedLF": "387ee62466d7f046b5bf3abea6e2bd4af3ed66c4cd0e17f36bd3afcb01f8efc5"
+    },
+    {
+      "oldPath": "SPEC.md",
+      "newPath": "docs/archive/specification/SPEC.md",
+      "originalBlob": "4df4ac7a58a6446e0e4b9e8e23d020d2de230d76",
+      "sha256NormalizedLF": "01d586cdb8a98e31d36eabcde31ac7ee92a8fb2068aef2b83d652ebe64655fdd"
+    },
+    {
+      "oldPath": "test_local_ab.sh",
+      "newPath": "docs/archive/manual/test_local_ab.sh",
+      "originalBlob": "c084ceeb26f6e58c2f3d84d5f948cc00158e7cf5",
+      "sha256NormalizedLF": "53efa9df0b69ccc6b5957af62c192558e9923c315e691743222166a5516bbad6"
+    },
+    {
+      "oldPath": "test_local_abc.sh",
+      "newPath": "docs/archive/manual/test_local_abc.sh",
+      "originalBlob": "9fb3dd8b13a9c8c646d31e4adc33e2ea933d9d61",
+      "sha256NormalizedLF": "d636dfc2c764da9870eca369cd34c7775f3e9185b1eeab900e6790b037565dff"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/.vscode/c_cpp_properties.json",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/.vscode/c_cpp_properties.json",
+      "originalBlob": "4039befa763ea9b9104bb7231baabe0a159a5215",
+      "sha256NormalizedLF": "a38d631a136226bbcc6e9d74ad338cadb34d9bcc97a949d463494b170102e2e6"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/ANALYSIS.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/ANALYSIS.md",
+      "originalBlob": "fcecbaff7f3dfe2b24c0e757b8d6c1da25e7c206",
+      "sha256NormalizedLF": "ce9976495ce69cb44d0e94eeb394e247185876508085175c447377cd966e38ff"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/ANALYSIS_FINAL_DETAILED.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/ANALYSIS_FINAL_DETAILED.md",
+      "originalBlob": "04f6a3f298f2f3f3d732808f59863fe6d3dfecdd",
+      "sha256NormalizedLF": "c204f438b46cef7384fc3a4c3a8549c53f509da20e741a9f51f183ca11ec274b"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/ANALYSIS_INDEX.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/ANALYSIS_INDEX.md",
+      "originalBlob": "46df6cd66e913e1ba2d8034dd6fef4a9a9626407",
+      "sha256NormalizedLF": "573747f69e9a037e1912f4904f2e7a682c7d8656912bc764b50498816aaf7938"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/CMakeLists.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/CMakeLists.txt",
+      "originalBlob": "ac1bc079623089fd92edce0454b8eb8f685c63b1",
+      "sha256NormalizedLF": "360836db38958d3648e8d6c890d2bc2f022acb314408f402311fdb764a2692b0"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/CODEBASE_ANALYSIS_DETAILED.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/CODEBASE_ANALYSIS_DETAILED.md",
+      "originalBlob": "cd518204fe0fae3379cb6d502c1abd3bcd89befb",
+      "sha256NormalizedLF": "7570a74b3bab2b8c67000c7f6da8a4f79547f0683afd66402aa9db57a846e399"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/FINAL_ANALYSIS_SUMMARY.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/FINAL_ANALYSIS_SUMMARY.md",
+      "originalBlob": "49dfbf8502e4dd55c363082403b07edef5dd96f4",
+      "sha256NormalizedLF": "66fb21d02294b2cace7412d6d3ec9a26fdc23aaf0c7c5a3c4b2d0c3f2611e426"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/FINDINGS_DETAILED.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/FINDINGS_DETAILED.txt",
+      "originalBlob": "fe86b32e1f6a560b9ff8618517330d19cec2d178",
+      "sha256NormalizedLF": "773d58f69f708f1599e700f643cc03c6636e4524f78b6c0b8f0696807819cf2d"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/FINDINGS_SUMMARY.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/FINDINGS_SUMMARY.txt",
+      "originalBlob": "c95208e870ac31b1d18b233c05b8f9402a4cae15",
+      "sha256NormalizedLF": "b26a915badc4ce80ca5f96874a420eebafd94ee093897553500796709f406ae2"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/FIXES_APPLIED.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/FIXES_APPLIED.txt",
+      "originalBlob": "30ab3651b517c0ee31831c6362ae37c2317b3406",
+      "sha256NormalizedLF": "34b7f3a791825e3e7e3ed830932a331215c25f0313bba5bbc7c1eeb11b365f0f"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/LOG_ANALYSIS_DETAILED.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/LOG_ANALYSIS_DETAILED.md",
+      "originalBlob": "c927fdd64c82a981207883fe3a96d0e7867ca7b3",
+      "sha256NormalizedLF": "5972e2d0beb59eec81e09dd9368162e80203165f4b320ee456fe5194e4f8d2a0"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/QUICK_FINDINGS.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/QUICK_FINDINGS.txt",
+      "originalBlob": "2949281f0d231980b472c265c77051ed86b21be2",
+      "sha256NormalizedLF": "4b055df1629849c858aeb5e5699e2699f271c8e43a8f3029a63031a9758d2d08"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/QUICK_REFERENCE.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/QUICK_REFERENCE.txt",
+      "originalBlob": "05e5a82fbfe1a3b85b4caf0a26ef5838d087aead",
+      "sha256NormalizedLF": "52768f26470a923a632afff378d7b66ae5d8740f31135df135bedc5a7ff24a27"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/QUICK_REFERENCE_ISSUES.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/QUICK_REFERENCE_ISSUES.txt",
+      "originalBlob": "7e15dcd533291c2d775bc8caa1071180926a312b",
+      "sha256NormalizedLF": "a3576e136dd4b90c87cbfad2423512ac423aa50850a2c1c99e37bf46859de064"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/README_ANALYSIS.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/README_ANALYSIS.md",
+      "originalBlob": "1e87bc4e0b528f1c5f1142266e4c5035a3978b7d",
+      "sha256NormalizedLF": "60cf852abf304cdf6bca1930e81e81a667084028eda1cd88240edcfc328c828a"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/README_REAL_WIRE.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/README_REAL_WIRE.md",
+      "originalBlob": "3586642287488265dbf003c6afda26388962b2d5",
+      "sha256NormalizedLF": "cc5d06e545250a78d524aad4bab9c09f0d4f3c367b0878058f37a7c212adf345"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/REPORT.md",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/REPORT.md",
+      "originalBlob": "9510fdb458bbd7abc6be873229b5eeba948ff5e3",
+      "sha256NormalizedLF": "d1f520811ef72752c4ac127c1faf7fe2995486031577070873089f5f0e24ac96"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/configs/config.json",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/configs/config.json",
+      "originalBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256NormalizedLF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/CommandHandler.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/CommandHandler.hpp",
+      "originalBlob": "bc4563f6dad3624118d904ce88d9a20bc1e331ca",
+      "sha256NormalizedLF": "a14fc617f991bb98e34d3faf489edea3e6c72a70845462adae8b1a9abbbbb980"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/CryptoCore.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/CryptoCore.hpp",
+      "originalBlob": "ce60d38733e1655b68f477baf45599108c2c9b36",
+      "sha256NormalizedLF": "83f21e408739ba93f5c762dd63d467755f4039a683403b380990b8f630d7b6e6"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/FileManager.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/FileManager.hpp",
+      "originalBlob": "d0d0c451c8035f05d34f33d9a2ddfadd31dff1e9",
+      "sha256NormalizedLF": "864415b4cc60f47a5e888e2653935185b202796cbcdc0c7bd9f9beba2b5c58b2"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/NetworkEngine.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/NetworkEngine.hpp",
+      "originalBlob": "df9004a9fbee0653f2e9c7408a8f930b31e1f99b",
+      "sha256NormalizedLF": "5e4450149b39e36077754fb61a835aaeaf3a7d78d705d5cb962e1deda6b1ddc4"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/NodeInitializer.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/NodeInitializer.hpp",
+      "originalBlob": "b9335f596110b4fe528656fa400f8c3d64979b32",
+      "sha256NormalizedLF": "1e0f59aa36786554222752fb6428c194a90dfeaae7b2add982c737283c52db6b"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/Protocol.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/Protocol.hpp",
+      "originalBlob": "4d8798cfd5600923c8e48d96609f3395b79ff0c8",
+      "sha256NormalizedLF": "8f0bbe0d60f21c81e1b28742f1d416b50abddf80d9dd1cb8778b1d0e49c97903"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/ProtocolManager.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/ProtocolManager.hpp",
+      "originalBlob": "b526d8fe94b4284fb751dc6a0ffa11302efcd05a",
+      "sha256NormalizedLF": "9cf928cb8090875ae96ef9dcf39f90160cc796ac6041ba682f2eed22fe4b289d"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/RelayManager.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/RelayManager.hpp",
+      "originalBlob": "08034522147f85d97193c635d04b77744f510759",
+      "sha256NormalizedLF": "d581ddc1fc4edd224c2e665dac0f5fbc29fb4fa649d17ddc943cc193922d2bb2"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/RoutingTable.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/RoutingTable.hpp",
+      "originalBlob": "b6212ab982b031f8ab094520f6a17f15537a2938",
+      "sha256NormalizedLF": "7a3cac5f39acefb70a5cbf34b5a6da1371b50cc5488bdffeb1777c6e19698046"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/SecurityUtils.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/SecurityUtils.hpp",
+      "originalBlob": "896e2947cf85032e39545305ca9996d6db56f4a2",
+      "sha256NormalizedLF": "5fd2a26ea1d5024fa60eccd4706cf15efd1c54f08f2be3916d1c5f26f296245e"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/SessionManager.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/SessionManager.hpp",
+      "originalBlob": "8d64e55631fa7799183b51aa8993cd449099adeb",
+      "sha256NormalizedLF": "15628d09bbbc7763d6a103280e314eda38418075c0d6162f1dde7812144ec076"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/TerminalInput.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/TerminalInput.hpp",
+      "originalBlob": "6d7b2ae14d3678990d9b5e8d44a7d1c76383e0c8",
+      "sha256NormalizedLF": "b0000a957b4efd37048f8065418109d13117f87497f6cc83dd46ed77e1a8b636"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/UPnPHelper.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/UPnPHelper.hpp",
+      "originalBlob": "25521f8a22676bdf1de8366ee4a25fb107341920",
+      "sha256NormalizedLF": "f037689a8e51736d0ada274f0dcb11cb28608ab5e374ff03e617450fd7988cb3"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/VerificationManager.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/VerificationManager.hpp",
+      "originalBlob": "57d4996d3e71607d2dde5b199b16fe244410cc7e",
+      "sha256NormalizedLF": "531ede8eaa00236b3f2417b8e4be4863e5d96d6453f312d44cb3fd7aa0f3e7cb"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/Web3Manager.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/Web3Manager.hpp",
+      "originalBlob": "55937e1e21892e99e0e185d4a0e5117573d1e896",
+      "sha256NormalizedLF": "3999cec14d431fa513b63b0b683825f86fbe55d1e2922133e28e9f1a526c159e"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/base64.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/base64.hpp",
+      "originalBlob": "4094edbe5a5401d987562b6184842533fed745c3",
+      "sha256NormalizedLF": "9960207b7704c71b32429bdee00c456fa50bc2f5e58d379100a23ef3c16760d5"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/headers/json.hpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/headers/json.hpp",
+      "originalBlob": "8e7ac2017ec78fe61026eae37714ddb8e4a28c96",
+      "sha256NormalizedLF": "e7f40e1c377828cf8ae259fb18f854fac7839fbebf09c7aa8082e95b895e60e9"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/main.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/main.cpp",
+      "originalBlob": "ca2c9bb5a67989a25b8f6eeeb313d881d2098bf8",
+      "sha256NormalizedLF": "60eb643707f0fe73f8a4e044bc23795e4cee28aa234f3119885370f386c360a2"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/main2.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/main2.cpp",
+      "originalBlob": "cce19e74f82265ab19d2d71d172586fa8e0fa9a1",
+      "sha256NormalizedLF": "9eb4483c27aad49c128383bfc31ab7752443fd2fbd5ca56cc13a0a4d0d1d6844"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/nodes.json.bak",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/nodes.json.bak",
+      "originalBlob": "8f3371d28c153b3b885459a8f2f2c65288c4220c",
+      "sha256NormalizedLF": "af59f850d79a85d3526ebaf9980e2f59e0a799eb4ec01b957ce1e9bf717dcd06"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/shared/largefile.bin",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/shared/largefile.bin",
+      "originalBlob": "b73f7bf41cd3d64117b0e4b55e4e1bd106b5b151",
+      "sha256NormalizedLF": "5b766f6d76a999636fd93b4e039d5a32187f84a19c0950449f0c721da0223914"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/shared/test.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/shared/test.txt",
+      "originalBlob": "ce522a8dba3d615251d26a95b1fee94cd002f0ee",
+      "sha256NormalizedLF": "b8deafe9dc46f7f0510377b6fec517f8e0f8eaf6581112a1f0d00ea7198ef4e7"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/shared/testfile.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/shared/testfile.txt",
+      "originalBlob": "9b8372f0113b558b4b61e3038e5bc0b398cce3ac",
+      "sha256NormalizedLF": "0a03a944da6ba673339d4653a6f557679490510e71ec1620822b507984e0dc17"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/shared/welcome.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/shared/welcome.txt",
+      "originalBlob": "63d41ef87742d9065861b9ad134ecbe4f147bee6",
+      "sha256NormalizedLF": "59265eb3d0475afba98287575c8fbcb38c77d41a337463312c7de51aba679b78"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/system/config.json",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/system/config.json",
+      "originalBlob": "12484c911e72ff9290af9e884e21e71f9454418c",
+      "sha256NormalizedLF": "5ade56e61bb184a31b6ca29e2f47bd8b90388eb5f4cb08eb7359d8132b101f73"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/system/falcon_priv.key",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/system/falcon_priv.key",
+      "originalBlob": "a901c94e5fc228aa7b26daa6152aaa9191db3b91",
+      "sha256Raw": "e9674f28f92ac8066fd5b32f755ca87a6507a6f2685c2421f75ea26f76010d6e"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/system/falcon_pub.key",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/system/falcon_pub.key",
+      "originalBlob": "6f4e9bd24feba4409ed4590ea421aa6f94ffa61b",
+      "sha256Raw": "85f3887d3d4f431c67562b49f2b52db14821e2769647c4a38e648ece847a2631"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/system/kyber_priv.key",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/system/kyber_priv.key",
+      "originalBlob": "afb4f935da5c598e084caba86c66cbd076735033",
+      "sha256Raw": "3b0edfe01949ecc6acdcf3085dbd77a830f8f146add989ebe1b3626409773270"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/shellmap/system/kyber_pub.key",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/shellmap/system/kyber_pub.key",
+      "originalBlob": "f70e738656c9916d9ff3e187125edfecb200d92d",
+      "sha256Raw": "f608c7d82c4c4a22ba337effea40cf9f08d2187678f14557d8c5a4066fccf6ba"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/CommandHandler.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/CommandHandler.cpp",
+      "originalBlob": "fe3c9c4d7f05371a245d5b2a551a3e46bb5841e3",
+      "sha256NormalizedLF": "f1f11205123083dbcde697c897036f7174c28079f30f6f34fbce6389d7605569"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/ProtocolManager.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/ProtocolManager.cpp",
+      "originalBlob": "44bc7ef1fb7cf14f9187c7b5abb38b2b4b73db50",
+      "sha256NormalizedLF": "3c8512c73a1735c7327f35588d167e734b8e1b39d1652dc58fb0aaeba983a92f"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/ProtocolManager.cpp.bak",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/ProtocolManager.cpp.bak",
+      "originalBlob": "7ea5fbd4ab98c5a9caa9bb5f82c7f6af7d9e1d64",
+      "sha256NormalizedLF": "f69e8d7a785a7dd4963c2840ccb0b2de2d3896f2bd3ea84c84791b41ffa36376"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/RelayManager.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/RelayManager.cpp",
+      "originalBlob": "21925b872dd15d4e48043e01c3fc0b6e1c042bb3",
+      "sha256NormalizedLF": "c432ba901fd1ec1562a250e856946a535f29384888e1e3a566e2646a3caabfdd"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/SessionManager.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/SessionManager.cpp",
+      "originalBlob": "a6b9203f064637141999f8503652d0427d0379cc",
+      "sha256NormalizedLF": "027978b3584ef9fbc0f4adbb3a36a987ec59bafc6651a5c8a9cf3b4f562c90ae"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/SessionManager.cpp.bak",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/SessionManager.cpp.bak",
+      "originalBlob": "dfe880ba5f55f851b399f90fa22d6cd4d3d240df",
+      "sha256NormalizedLF": "33c99e89bd1d992d9a16c2f24407e7b03b15cc8f6247539363e2d0a7a8a67c8e"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/VerificationManager.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/VerificationManager.cpp",
+      "originalBlob": "7c53028b5c803a8974869c2581e976796247f9f1",
+      "sha256NormalizedLF": "1a48c5feecbd4e5821fce358b594f3ce02abfbcf75862bf860cff4f58fb941d3"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/src/Web3Manager.cpp",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/src/Web3Manager.cpp",
+      "originalBlob": "a2e43ae38648869cded2f38df5ce3e71a3c54438",
+      "sha256NormalizedLF": "2a8ef068d383cecb4ec2577bc48e36882ce2a91796d09af95fdc3fcad147bd70"
+    },
+    {
+      "oldPath": "reference/OLD_SHELLMAP/test_commands.txt",
+      "newPath": "docs/archive/reference/OLD_SHELLMAP/test_commands.txt",
+      "originalBlob": "880748a143dd653389c592eceb1d5f7da69e5336",
+      "sha256NormalizedLF": "49ffb9f48d492e2fe99304380897bf13597eb35fec9a36338b14ffa5462f7aa7"
+    },
+    {
+      "oldPath": "reference/REFERENCE.md",
+      "newPath": "docs/archive/reference/REFERENCE.md",
+      "originalBlob": "f1fb14df4f5d3e0b6f524ab3e180b6d8c33a64df",
+      "sha256NormalizedLF": "009be8ea4f7b7f275ff5bf81c3ffd8786bf89b320328b51a9f8b3fb8e5520aaa"
+    }
+  ]
+}

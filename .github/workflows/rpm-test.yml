@@ -9,11 +9,25 @@ on:
     inputs:
       rpm_url:
         description: 'URL to RPM file to test'
-        required: false
+        required: true
         type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test-rpm-install:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     name: Test RPM Install on Fedora ${{ matrix.fedora }}
     runs-on: ubuntu-22.04
     strategy:
@@ -35,12 +49,16 @@ jobs:
         with:
           name: smo-rpm-f${{ matrix.fedora }}
           path: rpms/
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Use provided RPM URL
         if: github.event_name == 'workflow_dispatch' && inputs.rpm_url != ''
+        env:
+          RPM_URL: ${{ inputs.rpm_url }}
         run: |
           mkdir -p rpms
-          curl -L -o rpms/smo.rpm "${{ inputs.rpm_url }}"
+          curl --fail --location -o rpms/smo.rpm "$RPM_URL"
 
       - name: List RPM files
         run: |

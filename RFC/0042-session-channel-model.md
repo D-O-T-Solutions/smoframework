@@ -355,4 +355,4 @@ Multiple invocations can be pipelined on the same channel. Correlation is done v
 - [RFC 0014 — Session Lifecycle](../RFC/0014-session-lifecycle.md)
 - [RFC 0035 — Runtime Architecture](../RFC/0035-runtime-architecture.md)
 - [RFC 0041 — Runtime Bridge](../RFC/0041-runtime-bridge.md)
-- [Discussion 0037 — Wiring Bridge](../docs/discussions/DISCUSSION_0037_WIRING_BRIDGE.md)
+- [Discussion 0037 — Wiring Bridge](../docs/archive/discussions/DISCUSSION_0037_WIRING_BRIDGE.md)

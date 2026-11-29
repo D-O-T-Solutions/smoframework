@@ -12,3 +12,8 @@ This product includes software developed by:
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
+
+Additional third-party attribution and license evidence are recorded in
+THIRD_PARTY_NOTICES.md and third_party/licenses/. External components retain
+their own license terms. Unresolved provenance and release-packaging items are
+tracked in docs/project/third-party.md; this notice does not relicense them.

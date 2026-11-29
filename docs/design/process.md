@@ -1,0 +1,39 @@
+# Design and RFC process
+
+## Separate discussion, decision and implementation
+
+A discussion explores options. An RFC proposes a specific contract or design.
+An accepted decision records the chosen approach. Implementation evidence is
+source + tests/CI on an identified commit. None of these implies the others.
+
+Use an RFC for protocol, ABI, security semantics, public API, platform boundaries
+or substantial source-layout changes. Routine documentation corrections and local
+implementation fixes can use a pull request directly.
+
+## Lifecycle
+
+`Draft` → `Review` → `Accepted` or `Rejected`; an accepted RFC can later become
+`Superseded`. “Implemented” is recorded separately with source/tests/CI evidence.
+Do not use “Frozen” as a substitute for compatibility tests or a support policy.
+
+1. Copy [the RFC template](../templates/rfc.md) to `RFC/NNNN-short-title.md`.
+2. Choose an unused number above the highest existing number. Current historical
+   documents reach `0044`; the next new RFC starts at `0045` unless another branch reserves it.
+3. Record alternatives, migration and acceptance criteria. The maintainer can work
+   directly on `main`; external contributors can propose the RFC in a pull request.
+4. Record the review decision and update the RFC register. In this single-maintainer
+   project the maintainer may accept a decision explicitly; do not invent consensus.
+5. Implement separately where useful. Link source, checks and follow-up gaps.
+6. Update current guides/specification only for behavior or decisions actually established.
+
+## Existing documents
+
+Historical RFCs contain inconsistent status words and two distinct `0032` files.
+The [register](./rfcs.md) retains their filenames and reported labels without
+retroactively accepting, rejecting or renumbering them. Their implementation status
+remains unverified unless separately linked to evidence.
+
+The old `SPEC.md` is retained under `docs/archive/specification/` as a design baseline pending a dedicated
+conformance audit. It does not erase an implementation gap or certify compliance.
+Current user/developer guides describe observed behavior. Resolve disagreements
+explicitly in a reviewed change and update both sides.

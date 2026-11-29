@@ -534,5 +534,5 @@ No feature work (Join, Bootstrap, Governance, Recovery, etc.) proceeds until Run
 
 - [RFC 0033 — Mesh Genesis & Governance](../RFC/0033-mesh-genesis-governance.md)
 - [RFC 0034 — Bootstrap Protocol](../RFC/0034-bootstrap-protocol.md)
-- [Discussion 0036 — Role Model, Join Token, Bootstrap Plane](../docs/discussions/DISCUSSION_0036_JOIN_TOKEN_BOOTSTRAP.md)
+- [Discussion 0036 — Role Model, Join Token, Bootstrap Plane](../docs/archive/discussions/DISCUSSION_0036_JOIN_TOKEN_BOOTSTRAP.md)
 - `core/runtime/` — Implementation

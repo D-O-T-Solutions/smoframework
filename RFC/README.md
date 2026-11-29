@@ -1,5 +1,10 @@
 # RFC — Request for Comments
 
+Follow the current [RFC process](../docs/design/process.md) and [RFC register](../docs/design/rfcs.md).
+
+The steps and status table below are retained historical context. Two legacy RFCs
+share ID 0032; preserve their filenames and use unique IDs for new proposals.
+
 Design changes follow the RFC process.
 
 1. Create a numbered RFC document in this directory.
@@ -7,8 +12,8 @@ Design changes follow the RFC process.
 3. Update SPEC.md to reflect the accepted design.
 4. Merge.
 
-SPEC.md is the source of truth for implementation.
-RFCs are the source of truth for design history.
+The former root SPEC.md now lives in docs/archive/specification/ as a historical design baseline pending a conformance audit.
+RFCs record design intent and history; acceptance does not prove implementation.
 
 ---
 

@@ -1,276 +1,159 @@
+<div align="center">
+  <a href="https://d-o-t-solutions.github.io/smoframework/">
+    <img src="docs/public/logo.svg" width="104" alt="Secure Mesh Operation anchor logo">
+  </a>
+  <h1>Secure Mesh Operation</h1>
+  <p><strong>Linux CLI tooling for capability-scoped mesh operations.</strong></p>
+  <p>A C++20 codebase for exploring contracts, distributed execution, and mesh networking.</p>
+</div>
+
 <p align="center">
-  <img src="docs/logo.svg" width="140" alt="SMO"><br>
-  <b>Secure Mesh Operation</b>
+  <a href="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/ci.yml"><img src="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/ci.yml/badge.svg?branch=main" alt="Runtime CI"></a>
+  <a href="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/docs.yml"><img src="https://github.com/D-O-T-Solutions/smoframework/actions/workflows/docs.yml/badge.svg?branch=main" alt="Documentation CI"></a>
+  <a href="https://github.com/D-O-T-Solutions/smoframework/releases"><img src="https://img.shields.io/github/v/release/D-O-T-Solutions/smoframework?label=published%20release" alt="Latest published release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4f46e5" alt="Project license: Apache-2.0"></a>
+  <a href="docs/development/setup.md"><img src="https://img.shields.io/badge/runtime-Linux-334155?logo=linux&logoColor=white" alt="Current runtime target: Linux"></a>
 </p>
 
 <p align="center">
-  <em>Capability-scoped distributed execution runtime for untrusted mesh environments</em>
+  <a href="#getting-started">Getting started</a> ·
+  <a href="https://d-o-t-solutions.github.io/smoframework/">Documentation</a> ·
+  <a href="docs/api/index.md">API guide</a> ·
+  <a href="docs/project/status.md">Project status</a> ·
+  <a href="docs/project/roadmap.md">Roadmap</a> ·
+  <a href="#contributing">Contributing</a> ·
+  <a href="docs/project/support.md">Donate</a>
 </p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square" alt="License"></a>
-  <a href="SPEC.md"><img src="https://img.shields.io/badge/docs-SPEC.md-blueviolet?style=flat-square" alt="Specification"></a>
-  <a href="RFC/"><img src="https://img.shields.io/badge/rfc-0001%E2%80%930044-8b5cf6?style=flat-square" alt="RFCs"></a>
-  <a href="https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2"><img src="https://img.shields.io/badge/release-v0.0.2-f97316?style=flat-square" alt="Release"></a>
-  <img src="https://img.shields.io/badge/c%2B%2B-20-00599C?style=flat-square&logo=c%2B%2B" alt="C++20">
-  <img src="https://img.shields.io/badge/build-24%2F24%20tests-brightgreen?style=flat-square" alt="24/24 tests">
-</p>
-
----
 
 ## Overview
 
-SMO is a **post-quantum secure**, **capability-scoped** distributed execution runtime designed for **untrusted mesh environments**. Nodes communicate via signed contracts, not RPC. Every operation is scoped by capability, audited by state machines, and secured by choice of classical, modern, or pure-PQC crypto suites.
+**Secure Mesh Operation (SMO)** brings together command-line applications, a
+contract runtime, network/session protocols, cryptographic providers, and
+SQLite-backed storage in a C++20 project.
 
-**Use cases:**
-- Incident response & fleet ops at scale
-- Intent-based orchestration across untrusted networks
-- Distributed contract execution with cryptographic attestation
-- Mesh governance with PKI, CRL, epoch-based authority rotation
+The current runtime targets **Linux**. Development can take place on Windows or
+Linux, with source shared through Git and runtime checks handled by the existing
+CI/CD. Native Windows support is a planned engineering workstream.
 
----
+> [!IMPORTANT]
+> **Early development.** The published release, CMake version, and development
+> milestones are not yet aligned, and baseline runtime CI is failing. Start with
+> the [project status](docs/project/status.md) for the audited source and known
+> gaps. The client SDK is still experimental.
 
-## Quick Start
+## Explore the codebase
 
-```bash
-make configure   # cmake -B build -DWITH_PQC=ON
-make build       # cmake --build build -j$(nproc)
-make test        # ctest --test-dir build --output-on-failure
+| Area | What lives here | Entry points |
+| --- | --- | --- |
+| Command-line tools | CLI, node daemon, administration and debugging tools | [`cmd/`](cmd/) |
+| Execution and contracts | Runtime kernel, plans, lifecycle and native contracts | [`core/runtime/`](core/runtime/), [`contract/`](contract/) |
+| Mesh communication | Packets, sessions, transport and network services | [`protocol/`](protocol/), [`core/network/`](core/network/) |
+| Identity and providers | Identity, capabilities and cryptographic suite implementations | [`core/identity/`](core/identity/), [`providers/`](providers/) |
+| Storage and compiler | Domain stores, intent/SMIR compilation and WASM emitter work | [`storage/`](storage/), [`compiler/`](compiler/) |
+
+See the [architecture map](docs/guide/architecture.md) for how these areas connect,
+and the [API guide](docs/api/index.md) for implemented interfaces and SDK gaps.
+
+## Getting started
+
+### Get the source
+
+```sh
+git clone https://github.com/D-O-T-Solutions/smoframework.git
+cd smoframework
 ```
 
-**Result:** 24 protocol compliance tests green (PCT-001–022, 024), all passing.
+### Linux runtime development
 
-```bash
-# Run tests
-make test        # ctest --test-dir build --output-on-failure
+The build requires **CMake 3.20+**, a **C++20** toolchain, a C compiler/assembler,
+Git, and **OpenSSL 3** development headers. CMake fetches additional dependencies.
 
-# Install system-wide
-sudo cmake --install build   # /usr/local/bin/smo-node, /usr/local/lib/libsmo_*.a
-
-# Build Debian package
-cpack -G DEB     # smo_0.0.2_amd64.deb
-
-# Build portable tarball
-cpack -G TGZ     # smo-0.0.2-x86_64.tar.gz
+```sh
+cmake -S . -B out/linux-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_PQC=ON
+cmake --build out/linux-release --parallel
+ctest --test-dir out/linux-release --output-on-failure
 ```
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `-DWITH_PQC=ON/OFF` | ON | Include ML-DSA-65 / ML-KEM-768 post-quantum suites. OFF = classical only, no liboqs |
+These commands describe the existing build path; current failures and dependency
+configuration gaps are tracked in [project status](docs/project/status.md).
+Use [Actions](https://github.com/D-O-T-Solutions/smoframework/actions) for the
+result on your exact commit. Full prerequisites are in the [setup guide](docs/development/setup.md).
 
-**Dependencies:** CMake 3.20+, C++20 compiler, OpenSSL dev headers, liboqs (optional, auto-fetched).
+### Documentation development
 
----
+With **Node.js 22+**:
 
-## Architecture
-
-```
-                    ┌──────────────────────────┐
-                    │   Runtime Kernel         │
-                    │  Pipeline │ Dispatcher    │
-                    └──────────┬───────────────┘
-                               │
-          ┌────────────────────┼────────────────────────┐
-          │                    │                        │
-    ┌─────▼──────┐      ┌─────▼──────┐          ┌──────▼───────┐
-    │  Protocol   │      │    Core    │          │   Storage    │
-    │  v1 Wire    │      │            │          │   SQLite     │
-    │  Sign/Enc   │      │ Identity   │          │   Session    │
-    │  Replay     │      │ Certificate│          │   Trust      │
-    │  Nonce      │      │ PKI/Gov    │          │   Audit      │
-    │  Dedup      │      │ Bootstrap  │          │   DAG        │
-    └─────────────┘      │ Discovery  │          │   Policy     │
-                         │ Gossip     │          └──────────────┘
-    ┌──────────────────────┤ Sessions   │
-    │  3 Crypto Suites    │ Transport  │          ┌─────────────────┐
-    │  Classical (1)      │ FSM        │          │  Native Contracts│
-    │  Modern   (2)       │ Contracts  │          │  Join, Bootstrap │
-    │  PurePQC  (3)       │ Runtime    │          │  Governance, ... │
-    └──────────────────────┤ AE        │          └─────────────────┘
-                          │ Consensus  │
-                          │ Structured │          ┌──────────────────┐
-                          │ Logging    │          │  Anti-Entropy    │
-                          │ Sync       │          │  Merkle Tree x4  │
-                          │ (Delta/    │          │  Version Vectors │
-                          │  Snapshot) │          │  Repair (500)    │
-                          └────────────┘          └──────────────────┘
+```sh
+npm ci --prefix docs
+npm run check --prefix docs
+npm run dev --prefix docs
 ```
 
-### Key Components
+On this Windows workstation, install the docs toolchain under `D:\LIB` first:
 
-| Layer | Component | Description |
-|-------|-----------|-------------|
-| **Protocol** | Packet v1 | Fixed header + variable payload, AEAD-encrypted, Ed25519-signed |
-| | Signing/Encryption | Pluggable per crypto suite (classical/modern/PQC) |
-| | Replay Protection | Nonce + sliding window |
-| **Core** | Identity | Ed25519 keypair, NodeID = Blake3(pubkey) |
-| | Certificate Chain | Leaf → Authority → Root, timelock + epoch |
-| | Governance | 2-tier (Membership/Constitution), epoch-based proposals |
-| | Bootstrap | CBOR snapshot, slot-based join, delta sync |
-| | Discovery | Ping/pong, SWIM-inspired gossip engine |
-| | FSM | Generic FSM + NodeLifecycleFSM + JoinFSM (23+12+17 states) |
-| | Consensus | RaftLog interface + InMemoryRaftLog stub (core/consensus/) |
-| | Sync Service | Delta/snapshot sync for membership, CRL, policy, contracts |
-| | Anti-Entropy | 4 Merkle trees + Version Vectors, 30-min cycle, fanout 3 |
-| | Structured Logging | JSON/plaintext, trace_id + span_id, env-configurable |
-| **Crypto** | Suite 1 (Classical) | SHA-256, Ed25519, X25519, XChaCha20-Poly1305 |
-| | Suite 2 (Modern) | BLAKE3, Ed25519, X25519, XChaCha20-Poly1305 |
-| | Suite 3 (PurePQC) | BLAKE3, ML-DSA-65, ML-KEM-768, XChaCha20-Poly1305 |
-| **Runtime** | Kernel | Pipeline orchestrator, EventBus, middleware |
-| | Contracts | 7 native: Echo, Bootstrap, Join, Governance, Recovery, File, Process |
-| | Services | 15 injected: crypto, network, storage, scheduler, identity, vault, audit, metrics, clock, history, logger, file, transport, random, storage |
-| **Storage** | SqliteStore | Session, node, DAG, audit, trust — all Go-binary → CBOR |
-| **CLI** | smo-cli | Interactive shell with intent parser |
-| | smo-node | Node daemon (discovery, gossip, sync, runtime) |
-| | smo-admin | Mesh administration (create, join, list, export) |
-
----
-
-## Project Structure
-
-```
-cmd/            CLI daemons & tooling
-├── smo-cli/    Interactive shell
-├── smo-node/   Mesh node daemon
-├── smo-admin/  Mesh administration
-└── smo-debug/  Debug utility
-
-core/           Core runtime library
-├── runtime/    Kernel, dispatcher, contracts
-├── consensus/  RaftLog interface + InMemoryRaftLog stub
-├── genesis/    SlotRing, Manifest, RecoveryPackage
-├── bootstrap/  CBOR, BootstrapSnapshot, BootstrapProtocol
-├── governance/ 2-tier proposals, GovernanceEngine
-├── recovery/   Soft/hard recovery, CRL
-├── enroll/     JoinToken v2 (CBOR + Ed25519)
-├── transport/  TCP (+framing), UDP, TransportRegistry
-├── network/    PacketDispatcher, HeartbeatService, sync (AE, Merkle, VV)
-├── fsm/        Generic FSM, NodeLifecycleFSM
-├── crypto/     Suite registry, KEM, signer providers
-├── identity/   NodeID, Identity
-├── certificate/ Certificate, CertificateChain, CSR
-├── opcode/     OpcodeRegistry
-├── storage/    SqliteStore, manifest store
-├── discovery/  SWIM gossip engine, MembershipTable
-├── session/    Session FSM, SessionManager
-├── authority/  Mesh authority, node registry
-├── mesh/       MeshManager, MeshConfig
-├── contract/   ContractID, ContractDefinition, Registry
-└── errors/     Domain error codes & categories
-
-protocol/       Wire protocol
-├── packet/     Buffer serialization
-├── signing/    Signing abstraction
-├── encryption/ AEAD encryption
-├── replay/     ReplayProtector (nonce + window)
-└── schema/     MessageType, ProtocolVersion
-
-storage/        Storage providers (session, trust, DAG, node)
-contract/       Contract ABI, ContextValue, lifecycle
-transport/      High-level TCP transport
-trust/          Trust scoring, decay, exchange
-compiler/       SMIR pipeline, DAG cache
-providers/      Crypto suite implementations
-tests/          Unit, integration, mesh, chaos, adversarial
-third_party/    Monocypher 4.0.2 (CC0), Blake3, SQLite3
+```powershell
+.\scripts\setup-docs.ps1 -LibraryRoot D:\LIB
+npm.cmd run dev --prefix docs
 ```
 
----
+The site uses VitePress, local search, light mode by default, and locally bundled
+Lucide navigation icons. It builds to static files for GitHub Pages.
 
-## Crypto Suites
+## Development roadmap
 
-| # | Suite | Hash | Sign | KEM | AEAD |
-|---|-------|------|------|-----|------|
-| 1 | Classical | SHA-256 | Ed25519 | X25519 | XChaCha20-Poly1305 |
-| 2 | Modern | BLAKE3 | Ed25519 | X25519 | XChaCha20-Poly1305 |
-| 3 | PurePQC | BLAKE3 | ML-DSA-65 | ML-KEM-768 | XChaCha20-Poly1305 |
+| Stage | Outcome |
+| --- | --- |
+| Repository foundation | Clear documentation, dependency/license evidence and handoff workflow |
+| Linux baseline | Reproducible build and test results, coherent feature flags and version metadata |
+| Platform boundaries | Isolated OS interfaces for networking, processes, files and terminal behavior |
+| Native Windows | Dedicated build/test CI, working CLI and Linux/Windows interoperability checks |
+| Developer SDK | Selected public APIs, compiled examples, package exports and release evidence |
 
-Suite negotiation happens at join time via capability bitmap (CAP_DELTA_SYNC, CAP_CRT, CAP_RUNTIME_NEGOTIATE, etc.).
+The [delivery roadmap](docs/project/roadmap.md) defines concrete tasks and exit
+criteria for each stage. Native Windows is planned; it is not a current runtime target.
 
----
+## Documentation and support
 
-## Test Suite
+| Resource | Purpose |
+| --- | --- |
+| [Documentation website](https://d-o-t-solutions.github.io/smoframework/) | Searchable developer guides and project reference |
+| [Status report](docs/project/status.md) | Audited baseline, component maturity and known gaps |
+| [History and milestones](docs/project/timeline.md) | Reconstructed commit/tag timeline and the incomplete WASM handoff |
+| [Changelog](CHANGELOG.md) | Published releases and unreleased work |
+| [Versioning policy](docs/project/versioning.md) | How tested commits become future releases |
+| [Developer setup](docs/development/setup.md) | Prerequisites and Windows/Linux workflows |
+| [API guide](docs/api/index.md) | Runtime/contract interfaces and experimental SDK surfaces |
+| [Repository layout](docs/development/repository-layout.md) | Where source, docs, tests and generated output belong |
+| [RFC process](docs/design/process.md) | How proposals become reviewed decisions |
+| [Historical archive](docs/history/index.md) | Earlier discussions, sprint plans and architecture reports |
 
-```
- 24 tests total, 0 failures (0.67s)
+Report reproducible bugs or propose focused improvements through
+[GitHub Issues](https://github.com/D-O-T-Solutions/smoframework/issues).
+Include your commit SHA, platform/toolchain, reproduction steps and relevant CI output.
 
- ── Protocol Compliance ─────
- ✓ PCT-001  JoinRequest CBOR roundtrip
- ✓ PCT-002  JoinResponse CBOR roundtrip
- ✓ PCT-003  BootstrapSyncRequest CBOR roundtrip
- ✓ PCT-004  BootstrapSyncResponse CBOR roundtrip
- ✓ PCT-005  Join FSM full flow NEW → READY
- ✓ PCT-006  Join FSM FAIL transitions
- ✓ PCT-007  Join FSM TIMEOUT transitions
- ✓ PCT-008  Join FSM persist + resume
- ✓ PCT-009  BootstrapRequest/Response CBOR
- ✓ PCT-010  GossipEngine basic operation
- ✓ PCT-011  JoinToken parse/validate
- ✓ PCT-012  Certificate encode/decode roundtrip
- ✓ PCT-013  ReplayProtector nonce detection
- ✓ PCT-014  Timestamp ±30s window
- ✓ PCT-015  MembershipEvent serialization
- ✓ PCT-016  CRL serialize/deserialize roundtrip
- ✓ PCT-017  CBOR map key forward compat
- ✓ PCT-018  Anti-entropy Merkle + version vector
- ✓ PCT-019  Gossip readiness + DEGRADED state
- ✓ PCT-020  PolicyStore CRUD
- ✓ PCT-021  JOIN_REQUEST nonce dedup
- ✓ PCT-022  Structured log format
- ✓ PCT-024  VersionVector partition + heal
+## Contributing
 
- ── Model Tests ─────────────
- ✓ Trust model              4 tests
- ✓ Governance model         3 tests
- ✓ Discovery model          8 tests
- ✓ Session model            2 tests
- ✓ FSM model                11 tests
- ✓ Certificate model        5 tests
- ✓ Identity model           3 tests
- ✓ Contract model           7 tests
- ✓ Storage model            3 tests
- ✓ Crypto model             3 tests
- ✓ Error model              2 tests
- ✓ Transport model          4 tests
- ✓ High-level transport     2 tests
- ✓ Storage stores           1 test
-```
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and choose a task from the
+[roadmap](docs/project/roadmap.md). The maintainer works directly on `main`;
+external contributors can open a focused pull request.
+Update affected docs with the implementation and record what was verified.
 
-E2E smoke test:
-```bash
-bash tests/integration/smoke_test.sh build   # 8/8 checks
-```
+For work across two machines, follow the [Git workflow](docs/development/workflow.md)
+and use the [handoff template](docs/templates/handoff.md). Source and decisions
+travel through Git; libraries, credentials and build caches stay local.
 
----
+## Support development
 
-## Documentation
-
-| Document | Purpose |
-|----------|---------|
-| [SPEC.md](SPEC.md) | Canonical specification (2744 lines) |
-| [RFC/](RFC/) | Proposals 0001–0044 |
-| [docs/MASTER_SYSTEM_MAP.md](docs/MASTER_SYSTEM_MAP.md) | Complete system map |
-| [docs/PLAN.md](docs/PLAN.md) | Sprint roadmap |
-| [docs/discussions/](docs/discussions/) | Design discussions 0033–0041 |
-| [ARCHITECTURE_SUMMARY.md](ARCHITECTURE_SUMMARY.md) | Vietnamese architecture summary |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | English architecture overview |
-
----
-
-## Release History
-
-| Tag | Date | Status | Highlights |
-|-----|------|--------|------------|
-| [v0.0.1-rc](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.1-rc) | 2026-07 | ✅ | Protocol freeze, 19/19 tests, E2E smoke pass |
-| [v0.0.2](https://github.com/D-O-T-Solutions/smoframework/releases/tag/v0.0.2) | 2026-07 | ✅ Current | Anti-entropy, gossip readiness, CI/CD, packaging, structured logging, hardening — 24/24 tests |
-| v0.0.3 | TBD | 🔄 Planned | NAT traversal, WASM runtime, plugin SDK |
-
-See [DISCUSSION_0041](docs/discussions/DISCUSSION_0041_v0.0.2_Plan.md) for the v0.0.2 roadmap.
-
----
+If SMO is useful to you, support **Nguyen Duc Canh (@dotlinux26)** through
+[GitHub Sponsors](https://github.com/sponsors/dotlinux26),
+[Ko-fi](https://ko-fi.com/dotlinux26), or [Patreon](https://www.patreon.com/dotlinux26).
+See the [support guide](docs/project/support.md) for direct-support contact details and other ways to help.
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE).
+SMO project code is licensed under [Apache-2.0](LICENSE).
+Third-party components retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
+the [dependency register](third_party/dependencies.json), and
+[open provenance items](docs/project/third-party.md).
 
 Copyright (c) 2026 Nguyen Duc Canh / Distributed Offensive Technology Solutions.
