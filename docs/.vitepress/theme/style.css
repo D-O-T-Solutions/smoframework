@@ -64,7 +64,8 @@ body { font-size: 16px; }
 .vp-doc .library-group > summary { margin: 0; padding: 16px 20px; font-weight: 600; cursor: pointer; background: var(--vp-c-bg-soft); }
 .library-group summary span { float: right; color: var(--vp-c-text-2); font-weight: 400; }
 .library-group ul { margin: 0; padding: 0 20px; list-style: none; }
-.library-group li { position: relative; padding: 16px 0; border-top: 1px solid var(--vp-c-divider); }
+.library-group li { position: relative; padding: 16px 0; }
+.library-group li + li { border-top: 1px solid var(--vp-c-divider); }
 .library-group li a { font-weight: 600; }
 .library-source { display: block; margin-top: 4px; font-family: var(--vp-font-family-mono); font-size: .875rem; color: var(--vp-c-text-2); overflow-wrap: anywhere; }
 .library-historical { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 4px; font-size: .875rem; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); }
