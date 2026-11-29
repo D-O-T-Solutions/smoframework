@@ -64,6 +64,7 @@ namespace smo::runtime {
     TEST(NextActionTest, DispatchContract)
     {
         MockDispatcher dispatcher;
+        MockAuditService audit_service;
         EventBus event_bus;
         Packet original_pkt;
         original_pkt.intent_id.fill(0xAA);
@@ -73,12 +74,18 @@ namespace smo::runtime {
         deps.send_response = [&](Packet&&) -> Result<void> { return {}; };
         deps.event_bus = &event_bus;
         deps.dispatcher = &dispatcher;
+        deps.audit_service = &audit_service;
+        deps.local_node_id = "test_node";
 
         ActionExecutor executor(deps);
 
         NextAction action = dispatch_contract("test.contract", ContractInput::method_only("test_method"));
         auto res = executor.execute(action, original_pkt);
         EXPECT_TRUE(res);
+        ASSERT_EQ(audit_service.events.size(), 1);
+        EXPECT_EQ(audit_service.events[0].event_type, "ContractDispatched");
+        EXPECT_EQ(audit_service.events[0].source_id, "test_node");
+        EXPECT_NE(audit_service.events[0].details.find("test.contract"), std::string::npos);
     }
 
     TEST(NextActionTest, ScheduleRetry)
@@ -286,6 +293,14 @@ namespace smo::runtime {
         }
 
         EXPECT_EQ(audit_service.events.size(), 7);
+        std::vector<std::string> event_types;
+        for (const auto& event : audit_service.events)
+        {
+            event_types.push_back(event.event_type);
+        }
+        EXPECT_EQ(event_types,
+                  (std::vector<std::string>{"ContractDispatched", "RetryScheduled", "Event1", "PlanSpawned",
+                                            "NotificationSent", "CompensationTriggered", "ExecutionAborted"}));
     }
 
 } // namespace smo::runtime

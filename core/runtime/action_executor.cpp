@@ -87,6 +87,9 @@ namespace smo::runtime {
         }
 
         auto& contract_result = res.value();
+        emit_audit_event("ContractDispatched", "Dispatched contract " + action.contract_id,
+                         session_id_to_hex(original_pkt.session_id()), intent_id_to_hex(original_pkt.intent_id),
+                         action.contract_id);
         if (!contract_result.next_actions.empty())
         {
             for (const auto& next_action : contract_result.next_actions)
