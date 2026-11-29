@@ -43,6 +43,11 @@ Linux milestone: required checks must pass together on one recorded commit.
 
 ### Pinned runs
 
+- [Native platform helpers at `87efa67`](https://github.com/diofteso/smoframework/actions/runs/46285743907):
+  GCC 11/Clang 14 Linux and MSVC Windows pass isolated editor/terminal/console
+  behavior and native clipboard transfers between processes. Linux jobs also pass
+  ASan/UBSan and no-X11 builds. This verifies the new helper boundary, not the
+  full Windows runtime; see the [contract and limits](../development/platform-helpers.md).
 - [RPM build at `5f7a2cf`](https://github.com/diofteso/smoframework/actions/runs/46236186124)
   and [Fedora 39/40 installation](https://github.com/diofteso/smoframework/actions/runs/46236709754):
   both distributions pass. Installed packages exclude upstream GTest/GMock/benchmark

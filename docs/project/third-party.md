@@ -25,7 +25,8 @@ external source citation was recovered within the searched scope. The maintainer
 chose removal: both old helpers are retired from the current tree/build and
 recorded in `retiredDependencies`. Newly authored Apache-2.0 project modules in
 `tooling/platform` replace them. Their [Linux/Windows contracts and verification](../development/platform-helpers.md)
-are separate from the unresolved historical origin; CI verification is in progress.
+are separate from the unresolved historical origin; native helper CI passes at
+[`87efa67`](https://github.com/diofteso/smoframework/actions/runs/46285743907).
 
 The corrected BLAKE3 and Monocypher expressions preserve the dual-license options
 in their upstream texts. SQLite's deliverable library is dedicated to the public

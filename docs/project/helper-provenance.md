@@ -16,8 +16,10 @@ copying the retired implementations; this is not a formal clean-room certificati
 
 The hashes and introduction references below describe retired historical blobs,
 not current source files. Their historical origin remains unresolved; Git history
-and the dependency register's `retiredDependencies` retain that fact. Native CI
-verification of the replacement is still in progress.
+and the dependency register's `retiredDependencies` retain that fact. Native
+[replacement CI at `87efa67`](https://github.com/diofteso/smoframework/actions/runs/46285743907)
+passes on Linux GCC/Clang and Windows MSVC. Full runtime/package integration is
+tracked separately in the [gap register](./quality-audit.md).
 
 ## Confirmed repository history
 

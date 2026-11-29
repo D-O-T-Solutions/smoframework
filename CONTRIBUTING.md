@@ -38,6 +38,33 @@ Before a change is ready:
 - For protocol/ABI, source-layout, or platform-boundary changes, use the
   [design process](docs/design/process.md). A discussion is not acceptance.
 
+## Source attribution
+
+Freshly authored C++ helpers in `tooling/platform/`, their C++ tests in
+`tests/unit/tooling/`, and the `tooling/clipboard.hpp` compatibility wrapper use
+the project's Apache-2.0 license. Begin each source or header with these lines,
+using the applicable copyright year or year range and the holders recorded in
+[NOTICE](NOTICE):
+
+```cpp
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: 2026 Nguyen Duc Canh
+// SPDX-FileCopyrightText: 2026 Distributed Offensive Technology Solutions
+```
+
+The repository checker inventories those directories recursively, including new
+C++ source/header files, and checks their leading attribution comments. This
+rule applies to the new helper code; historical source attribution and licensing
+gaps remain separately tracked in the [third-party audit](docs/project/third-party.md)
+and [helper provenance record](docs/project/helper-provenance.md). It does not
+establish provenance or change the license of older code.
+
+Keep external code under its own license and preserve its notices. Record its
+origin and license evidence in the [dependency register](third_party/dependencies.json)
+and [third-party notices](THIRD_PARTY_NOTICES.md), rather than applying this helper
+header rule to `third_party/` or copying external implementations into the new
+helper directories under project attribution.
+
 ## Checks
 
 The existing GitHub Actions workflows own C++ build, test, sanitizer, packaging,

@@ -16,6 +16,42 @@ for (const p of tracked) {
   }
 }
 
+// These directories contain the freshly authored platform helpers and their
+// tests. Inventory the filesystem so new, not-yet-tracked C++ files are covered.
+// This is deliberately not a license classification of older or external code.
+const cppExtensions = new Set(['.cpp', '.cc', '.cxx', '.c++', '.hpp', '.hh', '.hxx', '.h++', '.h', '.ipp', '.tpp', '.inl', '.ixx', '.cppm']);
+const helperSources = async dir => {
+  const result = [];
+  for (const entry of await fs.readdir(path.join(root, dir), { withFileTypes: true })) {
+    const p = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) result.push(...await helperSources(p));
+    else if (cppExtensions.has(path.extname(entry.name).toLowerCase())) result.push(p);
+  }
+  return result;
+};
+const helperFiles = ['tooling/clipboard.hpp'];
+for (const dir of ['tooling/platform', 'tests/unit/tooling']) {
+  const sources = await helperSources(dir);
+  if (!sources.length) errors.push(`Platform helper source inventory is empty: ${dir}`);
+  helperFiles.push(...sources);
+}
+const helperHeaders = [
+  ['Apache-2.0 SPDX license', /^\s*\/\/\s*SPDX-License-Identifier: Apache-2\.0\s*$/m],
+  ['Nguyen Duc Canh SPDX copyright', /^\s*\/\/\s*SPDX-FileCopyrightText: \d{4}(?:-\d{4})? Nguyen Duc Canh\s*$/m],
+  ['Distributed Offensive Technology Solutions SPDX copyright', /^\s*\/\/\s*SPDX-FileCopyrightText: \d{4}(?:-\d{4})? Distributed Offensive Technology Solutions\s*$/m]
+];
+for (const p of helperFiles) {
+  const lines = (await read(p)).replace(/^\uFEFF/, '').split(/\r?\n/);
+  const header = [];
+  for (const line of lines) {
+    if (line.trim() && !/^\s*\/\//.test(line)) break;
+    header.push(line);
+  }
+  for (const [description, pattern] of helperHeaders) {
+    if (!pattern.test(header.join('\n'))) errors.push(`${p}: missing ${description} in leading source header`);
+  }
+}
+
 const walk = async dir => {
   const result = [];
   for (const entry of await fs.readdir(path.join(root, dir), { withFileTypes: true })) {
@@ -87,5 +123,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Repository checks passed: ${pages.length} current pages, ${links} local links, ${archive.files.length} preserved archive files, ${register.dependencies.length} dependencies, ${rfcFiles.length} RFCs.`);
+  console.log(`Repository checks passed: ${pages.length} current pages, ${links} local links, ${archive.files.length} preserved archive files, ${register.dependencies.length} dependencies, ${rfcFiles.length} RFCs, ${helperFiles.length} platform helper source headers.`);
 }

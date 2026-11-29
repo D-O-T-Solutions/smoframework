@@ -82,7 +82,13 @@ disposable hosted runner for native clipboard tests. Run `smo_test_clipboard
 
 ## Verification status
 
-The local LLVM-MinGW build and both default test executables pass on Windows,
-including the hidden console tests. Linux and hosted MSVC/native clipboard
-results are pending CI. A successful helper run establishes this boundary's
-tested behavior, not a native Windows runtime or complete mesh integration.
+At [`87efa67`](https://github.com/diofteso/smoframework/actions/runs/46285743907),
+all three jobs pass: GCC 11 and Clang 14 on Linux, and MSVC on Windows. This includes
+the isolated terminal/console tests, native cross-process clipboard checks,
+Linux ASan/UBSan and no-X11 builds. Regressions cover maximum-length LF/CRLF/EOF
+history entries and adding history text that aliases an entry being evicted.
+
+The local LLVM-MinGW build and both default test executables also pass on Windows,
+including hidden console tests. Full Linux runtime/package integration is tracked
+in [CI findings](../project/ci-status.md). A successful helper run establishes this
+boundary's tested behavior, not a native Windows runtime or complete mesh integration.
