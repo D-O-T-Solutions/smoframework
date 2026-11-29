@@ -210,11 +210,25 @@ namespace smo {
         {
             void* library = nullptr;
 #define SMO_X_FUNCTIONS(X)                                                                                             \
-    X(XInitThreads)                                                                                                    \
-    X(XOpenDisplay) X(XCloseDisplay) X(XCreateSimpleWindow) X(XDestroyWindow) X(XInternAtom) X(XSetSelectionOwner)     \
-        X(XGetSelectionOwner) X(XConvertSelection) X(XChangeProperty) X(XDeleteProperty) X(XGetWindowProperty)         \
-            X(XSendEvent) X(XFlush) X(XEventsQueued) X(XNextEvent) X(XFree) X(XSetErrorHandler)
-#define SMO_X_MEMBER(name) decltype(&::name) name = nullptr;
+    X(XInitThreads);                                                                                                   \
+    X(XOpenDisplay);                                                                                                   \
+    X(XCloseDisplay);                                                                                                  \
+    X(XCreateSimpleWindow);                                                                                            \
+    X(XDestroyWindow);                                                                                                 \
+    X(XInternAtom);                                                                                                    \
+    X(XSetSelectionOwner);                                                                                             \
+    X(XGetSelectionOwner);                                                                                             \
+    X(XConvertSelection);                                                                                              \
+    X(XChangeProperty);                                                                                                \
+    X(XDeleteProperty);                                                                                                \
+    X(XGetWindowProperty);                                                                                             \
+    X(XSendEvent);                                                                                                     \
+    X(XFlush);                                                                                                         \
+    X(XEventsQueued);                                                                                                  \
+    X(XNextEvent);                                                                                                     \
+    X(XFree);                                                                                                          \
+    X(XSetErrorHandler);
+#define SMO_X_MEMBER(name) decltype(&::name) name = nullptr
             SMO_X_FUNCTIONS(SMO_X_MEMBER)
 #undef SMO_X_MEMBER
             bool load()
@@ -225,7 +239,7 @@ namespace smo {
 #define SMO_X_LOAD(name)                                                                                               \
     name = reinterpret_cast<decltype(name)>(dlsym(library, #name));                                                    \
     if (!name)                                                                                                         \
-        return false;
+    return false
                 SMO_X_FUNCTIONS(SMO_X_LOAD)
 #undef SMO_X_LOAD
                 return true;

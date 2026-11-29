@@ -632,9 +632,11 @@ namespace smo::console {
             return false;
         if (entries_.empty() || entries_.back() != line)
         {
+            // The view may refer to an entry invalidated by eviction.
+            std::string retained(line);
             if (entries_.size() == limit_)
                 entries_.erase(entries_.begin());
-            entries_.emplace_back(line);
+            entries_.push_back(std::move(retained));
         }
         reset_navigation();
         return true;
@@ -671,12 +673,14 @@ namespace smo::console {
         char c = 0;
         while (file.get(c))
         {
-            if (++bytes > max_history_file_bytes || line.size() > max_line_bytes)
+            if (++bytes > max_history_file_bytes)
                 return std::make_error_code(std::errc::value_too_large);
             if (c == '\n')
             {
                 if (!line.empty() && line.back() == '\r')
                     line.pop_back();
+                if (line.size() > max_line_bytes)
+                    return std::make_error_code(std::errc::value_too_large);
                 if (!line.empty() && !loaded.add(line))
                 {
                     if (!valid_line(line))
@@ -685,12 +689,19 @@ namespace smo::console {
                 line.clear();
             }
             else
+            {
+                // One extra byte permits CRLF after a maximum-length entry.
+                if (line.size() >= max_line_bytes + 1)
+                    return std::make_error_code(std::errc::value_too_large);
                 line += c;
+            }
         }
         if (file.bad())
             return io_error();
         if (!line.empty())
         {
+            if (line.size() > max_line_bytes)
+                return std::make_error_code(std::errc::value_too_large);
             if (!valid_line(line))
                 return std::make_error_code(std::errc::illegal_byte_sequence);
             loaded.add(line);

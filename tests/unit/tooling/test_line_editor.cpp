@@ -79,6 +79,11 @@ namespace {
         require(history.previous("ignored") == "two" && history.next("") == "three" && history.next("") == "draft",
                 "history restores draft");
         require(!history.add("bad\nentry"), "history rejects controls");
+        History aliased(2);
+        const std::string first_entry(100, 'a'), second_entry(100, 'b');
+        require(aliased.add(first_entry) && aliased.add(second_entry) && aliased.add(aliased.entries().front()) &&
+                    aliased.entries() == std::vector<std::string>{second_entry, first_entry},
+                "history copies aliased input before evicting its source");
         History disabled(0);
         require(!disabled.add("x") && disabled.previous("draft") == "draft", "disabled history");
         History capped(max_history_entries + 50);
@@ -108,6 +113,24 @@ namespace {
         }
         require(restored.load(path) == std::errc::value_too_large && restored.entries() == history.entries(),
                 "oversized history rejected transactionally");
+        const std::string boundary(max_line_bytes, 'x');
+        History boundary_history;
+        for (const auto* ending : {"\n", "\r\n", ""})
+        {
+            {
+                std::ofstream file(path, std::ios::binary);
+                file << boundary << ending;
+            }
+            require(!boundary_history.load(path) && boundary_history.entries() == std::vector<std::string>{boundary},
+                    "maximum-length history accepts LF, CRLF and unterminated EOF");
+        }
+        {
+            std::ofstream file(path, std::ios::binary);
+            file << boundary << 'x';
+        }
+        require(boundary_history.load(path) == std::errc::value_too_large &&
+                    boundary_history.entries() == std::vector<std::string>{boundary},
+                "oversized unterminated history reports size error and preserves state");
         {
             std::ofstream bad(path, std::ios::binary);
             bad << "\x1b[31m\n";
