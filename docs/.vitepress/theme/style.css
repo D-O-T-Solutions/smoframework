@@ -31,6 +31,8 @@ body { font-size: 16px; }
 .VPFeature .details { font-size: 1rem; line-height: 1.7; }
 .VPFeature .link-text .vpi-arrow-right { display: none; }
 .VPButton { border-radius: 8px !important; }
+.VPDocFooter .pager-link.prev .desc::before { content: '←'; margin-right: .5rem; }
+.VPDocFooter .pager-link.next .desc::after { content: '→'; margin-left: .5rem; }
 .home-note { max-width: 1152px; margin: 80px auto 96px; padding: 38px 40px; border-top: 1px solid var(--vp-c-divider); }
 .eyebrow { font-size: .875rem; font-weight: 650; letter-spacing: .1em; color: var(--vp-c-brand-1); }
 .home-note h2 { margin: 18px 0; font-size: 2rem; font-weight: 650; letter-spacing: -.04em; line-height: 1.25; }
