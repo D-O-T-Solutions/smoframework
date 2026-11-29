@@ -362,6 +362,8 @@ static bool test_join_request_verify_token_issue_cert()
     }
 
     // Process JOIN_REQUEST - this is C1.1
+    auto nodes_before = authority.registry().list_nodes(mesh_id);
+    ASSERT(nodes_before);
     auto resp_result = join_svc->handle_join_request(req);
     if (!resp_result)
     {
@@ -371,6 +373,16 @@ static bool test_join_request_verify_token_issue_cert()
     ASSERT(!resp_result.value().certificate_pem.empty());
     ASSERT(resp_result.value().mesh_id == mesh_id);
     ASSERT(!resp_result.value().bootstrap_ticket.empty());
+
+    auto nodes_after = authority.registry().list_nodes(mesh_id);
+    ASSERT(nodes_after && nodes_after.value().size() == nodes_before.value().size() + 1);
+    auto node_id = node_id_from_public_key(new_node.pk, suite1().hash);
+    ASSERT(node_id);
+    auto enrolled = authority.registry().get_node(node_id.value().to_string());
+    ASSERT(enrolled && enrolled.value());
+    ASSERT(enrolled.value()->display_name == csr.display_name);
+    auto duplicate = authority.registry().get_node(bytes_to_hex(new_node.pk));
+    ASSERT(duplicate && !duplicate.value());
 
     return true;
 }

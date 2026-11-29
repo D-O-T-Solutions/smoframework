@@ -1003,20 +1003,9 @@ namespace smo::join {
                                 "Failed to issue certificate: " + cert_result.error().message);
         }
 
-        // 7. Register node in registry
+        // sign_csr already atomically enrolled the node, certificate and alias.
+        // Do not insert a second record under the raw public key instead of NodeID.
         const auto& cert = cert_result.value();
-        auto hash_res = cert.cert_hash(crypto->hash);
-        std::string fp = hash_res ? bytes_to_hex(hash_res.value()) : "unknown";
-
-        authority::NodeRecord node_rec;
-        node_rec.node_id_hex = bytes_to_hex(cert.subject_pubkey);
-        node_rec.mesh_id = token.mesh_id;
-        node_rec.role = token.admission.role;
-        node_rec.status = "active";
-        node_rec.epoch = static_cast<uint64_t>(cert.epoch);
-        node_rec.last_seen = now_sec;
-        node_rec.cert_fingerprint = fp;
-        (void)authority.registry().register_node(node_rec);
 
         // 8. Build lightweight JoinResponse: certificate + mesh_id + bootstrap ticket
         JoinResponse resp;

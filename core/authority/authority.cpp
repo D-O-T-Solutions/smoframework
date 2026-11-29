@@ -333,11 +333,11 @@ namespace smo::authority {
         impl_->load_intermediate_cas();
 
         // Open registry
-        registry_ = std::make_unique<NodeRegistry>();
-        auto r = registry_->open(config.registry_path);
+        auto registry = std::make_unique<NodeRegistry>();
+        auto r = registry->open(config.registry_path);
         if (!r)
             return r;
-        impl_->registry_ = std::move(registry_);
+        impl_->registry_ = std::move(registry);
 
         initialized_ = true;
         return {};
@@ -449,11 +449,11 @@ namespace smo::authority {
         impl_->load_intermediate_cas();
 
         // Open registry
-        registry_ = std::make_unique<NodeRegistry>();
-        auto r = registry_->open(config.registry_path);
+        auto registry = std::make_unique<NodeRegistry>();
+        auto r = registry->open(config.registry_path);
         if (!r)
             return r;
-        impl_->registry_ = std::move(registry_);
+        impl_->registry_ = std::move(registry);
 
         initialized_ = true;
         return {};
@@ -571,11 +571,11 @@ namespace smo::authority {
         //    TODO: Implement RecoveryPackage (AES-256-GCM)
 
         // 7. Open registry
-        registry_ = std::make_unique<NodeRegistry>();
-        auto r = registry_->open(config.registry_path);
+        auto registry = std::make_unique<NodeRegistry>();
+        auto r = registry->open(config.registry_path);
         if (!r)
             return r;
-        impl_->registry_ = std::move(registry_);
+        impl_->registry_ = std::move(registry);
 
         // 8. Register Authority node itself
         {
@@ -961,6 +961,16 @@ namespace smo::authority {
         // Full re-issuance would iterate all active nodes and re-sign their certs
 
         return {};
+    }
+
+    NodeRegistry& MeshAuthority::registry()
+    {
+        return *impl_->registry_;
+    }
+
+    const NodeRegistry& MeshAuthority::registry() const
+    {
+        return *impl_->registry_;
     }
 
     AuthorityKeyRotation MeshAuthority::get_rotation_state() const

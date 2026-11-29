@@ -276,7 +276,9 @@ static bool test_hsm_signer_context_integration()
     Bytes test_data = {'t', 'e', 's', 't'};
     auto sig = authority2.sign_data(test_data, rng);
     ASSERT(sig);
-    ASSERT(sig.value().size() == test_data.size());
+    ASSERT(sig.value().size() == 64);
+    auto valid = crypto.signer.verify(test_data, sig.value(), hsm_kp.value().public_key);
+    ASSERT(valid && valid.value());
 
     cleanup_dir(data_dir);
     return true;

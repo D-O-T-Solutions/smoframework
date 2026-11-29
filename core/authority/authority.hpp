@@ -166,8 +166,9 @@ namespace smo::authority {
 
         // ── Accessors ────────────────────────────────────────────────
 
-        NodeRegistry& registry() { return *registry_; }
-        const NodeRegistry& registry() const { return *registry_; }
+        // Requires a successfully opened or created mesh registry.
+        NodeRegistry& registry();
+        const NodeRegistry& registry() const;
         bool is_initialized() const { return initialized_; }
         std::string mesh_id() const { return config_.mesh_id; }
         uint64_t current_epoch() const;
@@ -191,7 +192,6 @@ namespace smo::authority {
         std::unique_ptr<Impl> impl_;
         Config config_;
         bool initialized_ = false;
-        std::unique_ptr<NodeRegistry> registry_;
     };
 
 } // namespace smo::authority
