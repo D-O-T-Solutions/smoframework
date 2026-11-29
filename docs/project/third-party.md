@@ -21,6 +21,12 @@ transitive versions. This is not a complete binary SBOM or a vulnerability audit
 | Clipboard helper | Unversioned | `clipboard.cpp` says SPDX MIT | Author/upstream and standalone copyright/license text not established |
 | Readline-compatible helper | Unversioned | No standalone license/provenance header found | Origin must be confirmed; do not infer GNU Readline/GPL just from the name |
 
+The [helper provenance trace](./helper-provenance.md) records introduction
+commits, file identities and actual Internet/upstream comparisons. No exact
+external source citation was recovered within the searched scope; LIC-02 stays
+open. Both helpers are already built; the readline-compatible helper is a minimal
+stub whose history/key-binding functions do not establish full readline behavior.
+
 The corrected BLAKE3 and Monocypher expressions preserve the dual-license options
 in their upstream texts. SQLite's deliverable library is dedicated to the public
 domain; it is not relabeled as MIT or Apache. See
