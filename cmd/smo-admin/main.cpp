@@ -43,8 +43,8 @@
 namespace fs = std::filesystem;
 using smo::Bytes;
 using smo::BytesView;
-using smo::Result;
 using smo::CryptoProvider;
+using smo::Result;
 using smo::RngRef;
 
 static void print_usage(const char* prog)
@@ -217,10 +217,8 @@ static smo::CryptoSuiteID read_suite_from_mesh(const std::string& mesh_dir)
 // Format locked in SPEC §7.8 / DISCUSSION_0046 §17.9 / §26.3 — salt 32B,
 // nonce 12B, tag 16B, memory 65536 KiB, 3 passes, 4 lanes.
 // ---------------------------------------------------------------------------
-static smo::Result<Bytes> encrypt_authority_secret_key(const std::string& passphrase,
-                                                       const std::string& mesh_id,
-                                                       BytesView secret_key,
-                                                       smo::RngRef& rng)
+static smo::Result<Bytes> encrypt_authority_secret_key(const std::string& passphrase, const std::string& mesh_id,
+                                                       BytesView secret_key, smo::RngRef& rng)
 {
     using smo::crypto::RecoveryCryptoProvider;
     using smo::kdf::Argon2idParams;
@@ -228,10 +226,9 @@ static smo::Result<Bytes> encrypt_authority_secret_key(const std::string& passph
     Argon2idParams params; // locked defaults (SPEC §7.8)
     try
     {
-        return RecoveryCryptoProvider::seal(BytesView(secret_key),
-                                            BytesView(reinterpret_cast<const uint8_t*>(mesh_id.data()), mesh_id.size()),
-                                            BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()),
-                                            params, rng);
+        return RecoveryCryptoProvider::seal(
+            BytesView(secret_key), BytesView(reinterpret_cast<const uint8_t*>(mesh_id.data()), mesh_id.size()),
+            BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()), params, rng);
     }
     catch (const std::exception& e)
     {
@@ -388,8 +385,7 @@ static int cmd_sign(const std::vector<std::string>& args, const std::string& mes
             pk_out.write(reinterpret_cast<const char*>(kp.public_key.data()), kp.public_key.size());
 
             // P0-EX: Encrypt authority secret key before writing to disk
-            auto enc_res = encrypt_authority_secret_key(passphrase, mesh_id,
-                                                        BytesView(kp.secret_key), rng);
+            auto enc_res = encrypt_authority_secret_key(passphrase, mesh_id, BytesView(kp.secret_key), rng);
             if (!enc_res)
             {
                 std::fprintf(stderr, "Error: failed to encrypt authority secret key: %s\n",
@@ -1386,12 +1382,10 @@ static int cmd_mesh_init_authority(const std::vector<std::string>& args, const s
     pub_f.close();
 
     // P0-EX: Encrypt authority secret key before writing to disk
-    auto enc_res = encrypt_authority_secret_key(passphrase, mesh_id,
-                                                BytesView(auth_kp.secret_key), rng);
+    auto enc_res = encrypt_authority_secret_key(passphrase, mesh_id, BytesView(auth_kp.secret_key), rng);
     if (!enc_res)
     {
-        std::fprintf(stderr, "Error: failed to encrypt authority secret key: %s\n",
-                     enc_res.error().message.c_str());
+        std::fprintf(stderr, "Error: failed to encrypt authority secret key: %s\n", enc_res.error().message.c_str());
         return 1;
     }
     std::ofstream sec_f(auth_sec_path, std::ios::binary);

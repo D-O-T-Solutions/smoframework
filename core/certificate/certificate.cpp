@@ -209,7 +209,8 @@ namespace smo {
                 return ok.error();
             if (!ok.value())
             {
-                return SMO_ERR_CERT(204, Alert, NoRetry, None, "certificate signature invalid at index " + std::to_string(i));
+                return SMO_ERR_CERT(204, Alert, NoRetry, None,
+                                    "certificate signature invalid at index " + std::to_string(i));
             }
 
             // Chain linkage: this cert's issuer must match next cert's subject
@@ -220,7 +221,7 @@ namespace smo {
                     std::memcmp(cert.issuer_pubkey.data(), next.subject_pubkey.data(), cert.issuer_pubkey.size()) != 0)
                 {
                     return SMO_ERR_CERT(217, Error, NoRetry, ManualIntervention,
-                                       "chain linkage broken at index " + std::to_string(i));
+                                        "chain linkage broken at index " + std::to_string(i));
                 }
             }
             else
@@ -241,9 +242,8 @@ namespace smo {
 
     // Verify chain with intermediate CA support
     // intermediates: list of intermediate CA certificates (subject_pubkey, issuer_pubkey, etc.)
-    Result<void> CertificateChain::verify_with_intermediates(const CryptoProvider& crypto,
-                                                              BytesView root_pubkey,
-                                                              const std::vector<Certificate>& intermediates) const
+    Result<void> CertificateChain::verify_with_intermediates(const CryptoProvider& crypto, BytesView root_pubkey,
+                                                             const std::vector<Certificate>& intermediates) const
     {
         if (certs.empty())
         {
@@ -263,7 +263,8 @@ namespace smo {
             // Certificate doesn't have status field; assume active if temporally valid
             if (inter.is_valid_at(now_ms() / 1000))
             {
-                trusted_issuers[bytes_to_hex(inter.subject_pubkey)] = Bytes(inter.subject_pubkey.begin(), inter.subject_pubkey.end());
+                trusted_issuers[bytes_to_hex(inter.subject_pubkey)] =
+                    Bytes(inter.subject_pubkey.begin(), inter.subject_pubkey.end());
             }
         }
 
@@ -279,7 +280,8 @@ namespace smo {
                 return ok.error();
             if (!ok.value())
             {
-                return SMO_ERR_CERT(204, Alert, NoRetry, None, "certificate signature invalid at index " + std::to_string(i));
+                return SMO_ERR_CERT(204, Alert, NoRetry, None,
+                                    "certificate signature invalid at index " + std::to_string(i));
             }
 
             // Chain linkage: this cert's issuer must match next cert's subject
@@ -290,7 +292,7 @@ namespace smo {
                     std::memcmp(cert.issuer_pubkey.data(), next.subject_pubkey.data(), cert.issuer_pubkey.size()) != 0)
                 {
                     return SMO_ERR_CERT(217, Error, NoRetry, ManualIntervention,
-                                       "chain linkage broken at index " + std::to_string(i));
+                                        "chain linkage broken at index " + std::to_string(i));
                 }
             }
             else
@@ -301,7 +303,7 @@ namespace smo {
                 if (it == trusted_issuers.end())
                 {
                     return SMO_ERR_CERT(218, Alert, NoRetry, ManualIntervention,
-                                       "chain terminates at untrusted issuer: " + issuer_hex);
+                                        "chain terminates at untrusted issuer: " + issuer_hex);
                 }
             }
         }

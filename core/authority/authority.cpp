@@ -48,8 +48,7 @@ namespace smo::authority {
 
     static int64_t now_ns()
     {
-        return std::chrono::duration_cast<std::chrono::nanoseconds>(
-                   std::chrono::system_clock::now().time_since_epoch())
+        return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
             .count();
     }
 
@@ -289,7 +288,8 @@ namespace smo::authority {
             std::ifstream root_cert_file(root_cert_path, std::ios::binary);
             if (root_cert_file)
             {
-                Bytes root_cert_blob((std::istreambuf_iterator<char>(root_cert_file)), std::istreambuf_iterator<char>());
+                Bytes root_cert_blob((std::istreambuf_iterator<char>(root_cert_file)),
+                                     std::istreambuf_iterator<char>());
                 auto root_cert = Certificate::deserialize(BytesView(root_cert_blob));
                 if (root_cert)
                 {
@@ -404,7 +404,8 @@ namespace smo::authority {
             std::ifstream root_cert_file(root_cert_path, std::ios::binary);
             if (root_cert_file)
             {
-                Bytes root_cert_blob((std::istreambuf_iterator<char>(root_cert_file)), std::istreambuf_iterator<char>());
+                Bytes root_cert_blob((std::istreambuf_iterator<char>(root_cert_file)),
+                                     std::istreambuf_iterator<char>());
                 auto root_cert = Certificate::deserialize(BytesView(root_cert_blob));
                 if (root_cert)
                 {
@@ -538,11 +539,8 @@ namespace smo::authority {
             BytesView aad(reinterpret_cast<const uint8_t*>(config.mesh_id.data()), config.mesh_id.size());
 
             auto enc_res = crypto::RecoveryCryptoProvider::seal(
-                BytesView(impl_->authority_secret_key_.data(), impl_->authority_secret_key_.size()),
-                aad,
-                BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()),
-                argon_params,
-                rng);
+                BytesView(impl_->authority_secret_key_.data(), impl_->authority_secret_key_.size()), aad,
+                BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()), argon_params, rng);
 
             if (!enc_res)
             {
@@ -550,8 +548,7 @@ namespace smo::authority {
             }
 
             std::ofstream sk_file(config.data_dir + "/authority.sec", std::ios::binary);
-            sk_file.write(reinterpret_cast<const char*>(enc_res.value().data()),
-                          enc_res.value().size());
+            sk_file.write(reinterpret_cast<const char*>(enc_res.value().data()), enc_res.value().size());
         }
 
         // 5. Save root cert + authority cert
@@ -663,10 +660,10 @@ namespace smo::authority {
                 return node_id_result.error();
             std::string node_id_hex = node_id_result.value().to_string();
 
-            auto enroll = impl_->registry_->enroll_node(node_id_hex, normalized, mesh_id, "Member", fp_hex,
-                                                        smo::bytes_to_hex(impl_->authority_public_key_),
-                                                        smo::bytes_to_hex(csr.value().new_public_key), impl_->epoch_, now_ms(),
-                                                        now_ms() + 31536000000LL // +1 year
+            auto enroll = impl_->registry_->enroll_node(
+                node_id_hex, normalized, mesh_id, "Member", fp_hex, smo::bytes_to_hex(impl_->authority_public_key_),
+                smo::bytes_to_hex(csr.value().new_public_key), impl_->epoch_, now_ms(),
+                now_ms() + 31536000000LL // +1 year
             );
             if (!enroll)
             {
@@ -764,7 +761,8 @@ namespace smo::authority {
         // During bootstrap, the issuer is the Root key, not the Authority key
         if (impl_->root_public_key_.empty())
         {
-            return SMO_ERR_CERT(210, Critical, NoRetry, ManualIntervention, "root public key not loaded for bootstrap signing");
+            return SMO_ERR_CERT(210, Critical, NoRetry, ManualIntervention,
+                                "root public key not loaded for bootstrap signing");
         }
 
         Certificate cert;
@@ -820,11 +818,12 @@ namespace smo::authority {
                 return node_id_result.error();
             std::string node_id_hex = node_id_result.value().to_string();
 
-            auto enroll = impl_->registry_->enroll_node(node_id_hex, normalized, req.mesh_id, "Authority", fp_hex,
-                                                        smo::bytes_to_hex(impl_->authority_public_key_),
-                                                        smo::bytes_to_hex(csr.value().new_public_key), impl_->epoch_, now_ms(),
-                                                        now_ms() + 31536000000LL // +1 year
-            );
+            auto enroll =
+                impl_->registry_->enroll_node(node_id_hex, normalized, req.mesh_id, "Authority", fp_hex,
+                                              smo::bytes_to_hex(impl_->authority_public_key_),
+                                              smo::bytes_to_hex(csr.value().new_public_key), impl_->epoch_, now_ms(),
+                                              now_ms() + 31536000000LL // +1 year
+                );
             if (!enroll)
             {
                 return enroll.error();
@@ -836,8 +835,7 @@ namespace smo::authority {
 
     // ── Key Rotation (C7.3) ────────────────────────────────────────
 
-    Result<std::string> MeshAuthority::initiate_key_rotation(const std::string& reason,
-                                                             RngRef* rng)
+    Result<std::string> MeshAuthority::initiate_key_rotation(const std::string& reason, RngRef* rng)
     {
         if (!initialized_)
         {
@@ -920,11 +918,9 @@ namespace smo::authority {
             BytesView aad(reinterpret_cast<const uint8_t*>(config_.mesh_id.data()), config_.mesh_id.size());
 
             auto enc_res = crypto::RecoveryCryptoProvider::seal(
-                BytesView(impl_->authority_secret_key_.data(), impl_->authority_secret_key_.size()),
-                aad,
+                BytesView(impl_->authority_secret_key_.data(), impl_->authority_secret_key_.size()), aad,
                 BytesView(reinterpret_cast<const uint8_t*>(recovery_passphrase.data()), recovery_passphrase.size()),
-                argon_params,
-                impl_->rng_);
+                argon_params, impl_->rng_);
 
             if (!enc_res)
             {
@@ -932,8 +928,7 @@ namespace smo::authority {
             }
 
             std::ofstream sk_file(config_.data_dir + "/authority.sec", std::ios::binary);
-            sk_file.write(reinterpret_cast<const char*>(enc_res.value().data()),
-                          enc_res.value().size());
+            sk_file.write(reinterpret_cast<const char*>(enc_res.value().data()), enc_res.value().size());
         }
 
         // Update public key file

@@ -12,25 +12,25 @@
 
 namespace {
 
-std::string session_id_to_hex(const std::array<uint8_t, 16>& sid)
-{
-    std::ostringstream oss;
-    for (uint8_t b : sid)
+    std::string session_id_to_hex(const std::array<uint8_t, 16>& sid)
     {
-        oss << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(b);
+        std::ostringstream oss;
+        for (uint8_t b : sid)
+        {
+            oss << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(b);
+        }
+        return oss.str();
     }
-    return oss.str();
-}
 
-std::string intent_id_to_hex(const std::array<uint8_t, 16>& iid)
-{
-    std::ostringstream oss;
-    for (uint8_t b : iid)
+    std::string intent_id_to_hex(const std::array<uint8_t, 16>& iid)
     {
-        oss << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(b);
+        std::ostringstream oss;
+        for (uint8_t b : iid)
+        {
+            oss << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(b);
+        }
+        return oss.str();
     }
-    return oss.str();
-}
 
 } // anonymous namespace
 
@@ -43,9 +43,7 @@ namespace smo::runtime {
                               [&](const ActionDispatchContract& a) { return on_dispatch_contract(a, original_pkt); },
                               [&](const ActionScheduleRetry& a) { return on_schedule_retry(a, original_pkt); },
                               [&](const ActionEmitEvent& a) { return on_emit_event(a, original_pkt); },
-                              [&](const ActionStoreContext&) {
-                                  return Result<void>{};
-                              },
+                              [&](const ActionStoreContext&) { return Result<void>{}; },
                               [&](const ActionSpawnPlan& a) { return on_spawn_plan(a, original_pkt); },
                               [&](const ActionNotify& a) { return on_notify(a, original_pkt); },
                               [&](const ActionCompensate& a) { return on_compensate(a, original_pkt); },
@@ -73,7 +71,8 @@ namespace smo::runtime {
     {
         if (!dispatcher_)
         {
-            return Result<void>(static_cast<Error>(RuntimeError::internal("Dispatcher not available for DispatchContract")));
+            return Result<void>(
+                static_cast<Error>(RuntimeError::internal("Dispatcher not available for DispatchContract")));
         }
 
         RuntimeContext dummy_ctx;
@@ -107,7 +106,8 @@ namespace smo::runtime {
     {
         if (!scheduler_)
         {
-            return Result<void>(static_cast<Error>(RuntimeError::internal("Scheduler not available for ScheduleRetry")));
+            return Result<void>(
+                static_cast<Error>(RuntimeError::internal("Scheduler not available for ScheduleRetry")));
         }
 
         Task task;
@@ -115,10 +115,10 @@ namespace smo::runtime {
         task.contract_id = "system.retry";
         task.execution_id = intent_id_to_hex(original_pkt.intent_id);
         task.trace_id = session_id_to_hex(original_pkt.session_id());
-        task.deadline_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                               std::chrono::system_clock::now().time_since_epoch())
-                               .count() +
-                           static_cast<int64_t>(action.delay_ns);
+        task.deadline_ns =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count() +
+            static_cast<int64_t>(action.delay_ns);
         task.max_retries = static_cast<int32_t>(action.max_retries);
         task.priority = 50;
 
@@ -135,10 +135,9 @@ namespace smo::runtime {
         }
 
         emit_audit_event("RetryScheduled",
-                         "Scheduled retry for intent " + intent_id_to_hex(original_pkt.intent_id) +
-                             " with delay " + std::to_string(action.delay_ns) + "ns, max_retries=" + std::to_string(action.max_retries),
-                         session_id_to_hex(original_pkt.session_id()),
-                         intent_id_to_hex(original_pkt.intent_id),
+                         "Scheduled retry for intent " + intent_id_to_hex(original_pkt.intent_id) + " with delay " +
+                             std::to_string(action.delay_ns) + "ns, max_retries=" + std::to_string(action.max_retries),
+                         session_id_to_hex(original_pkt.session_id()), intent_id_to_hex(original_pkt.intent_id),
                          "system.retry");
 
         return Result<void>{};
@@ -148,7 +147,8 @@ namespace smo::runtime {
     {
         if (!dispatcher_)
         {
-            return Result<void>(static_cast<Error>(RuntimeError::internal("Dispatcher/PlanResolver not available for SpawnPlan")));
+            return Result<void>(
+                static_cast<Error>(RuntimeError::internal("Dispatcher/PlanResolver not available for SpawnPlan")));
         }
 
         RuntimeContext dummy_ctx;
@@ -180,11 +180,10 @@ namespace smo::runtime {
             }
         }
 
-        emit_audit_event("PlanSpawned",
-                         "Spawned plan " + action.plan_id + " with mode " + std::to_string(static_cast<int>(action.mode)),
-                         session_id_to_hex(original_pkt.session_id()),
-                         intent_id_to_hex(original_pkt.intent_id),
-                         action.plan_id);
+        emit_audit_event(
+            "PlanSpawned",
+            "Spawned plan " + action.plan_id + " with mode " + std::to_string(static_cast<int>(action.mode)),
+            session_id_to_hex(original_pkt.session_id()), intent_id_to_hex(original_pkt.intent_id), action.plan_id);
 
         return Result<void>{};
     }
@@ -199,19 +198,20 @@ namespace smo::runtime {
             ev.correlation_id = session_id_to_hex(original_pkt.session_id());
             ev.execution_id = intent_id_to_hex(original_pkt.intent_id);
             ev.details = action.payload;
-            ev.timestamp_ns =
-                std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
-                    .count();
+            ev.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                  std::chrono::system_clock::now().time_since_epoch())
+                                  .count();
             event_bus_->publish(ev);
         }
 
         if (event_store_)
         {
             ::smo::EventRecord record;
-            record.type = static_cast<::smo::EventType>(static_cast<uint8_t>(event_type_from_string(action.event_type)));
-            record.timestamp_ns =
-                std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
-                    .count();
+            record.type =
+                static_cast<::smo::EventType>(static_cast<uint8_t>(event_type_from_string(action.event_type)));
+            record.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                      std::chrono::system_clock::now().time_since_epoch())
+                                      .count();
             record.contract_id = "action_executor";
             record.execution_id = intent_id_to_hex(original_pkt.intent_id);
             record.trace_id = session_id_to_hex(original_pkt.session_id());
@@ -228,9 +228,9 @@ namespace smo::runtime {
             audit_ev.source_id = local_node_id_;
             audit_ev.correlation_id = session_id_to_hex(original_pkt.session_id());
             audit_ev.details = action.payload;
-            audit_ev.timestamp_ns =
-                std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
-                    .count();
+            audit_ev.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                        std::chrono::system_clock::now().time_since_epoch())
+                                        .count();
             audit_service_->emit(audit_ev);
         }
 
@@ -251,16 +251,14 @@ namespace smo::runtime {
             {
                 ev.tags[k] = v;
             }
-            ev.timestamp_ns =
-                std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
-                    .count();
+            ev.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                  std::chrono::system_clock::now().time_since_epoch())
+                                  .count();
             event_bus_->publish(ev);
         }
 
-        emit_audit_event("NotificationSent",
-                         "Notification to " + action.target + ": " + action.message,
-                         session_id_to_hex(original_pkt.session_id()),
-                         intent_id_to_hex(original_pkt.intent_id),
+        emit_audit_event("NotificationSent", "Notification to " + action.target + ": " + action.message,
+                         session_id_to_hex(original_pkt.session_id()), intent_id_to_hex(original_pkt.intent_id),
                          "action_executor");
 
         return Result<void>{};
@@ -289,8 +287,7 @@ namespace smo::runtime {
 
         emit_audit_event("CompensationTriggered",
                          "Triggered compensation plan " + action.compensation_plan_id + " for reason: " + action.reason,
-                         session_id_to_hex(original_pkt.session_id()),
-                         intent_id_to_hex(original_pkt.intent_id),
+                         session_id_to_hex(original_pkt.session_id()), intent_id_to_hex(original_pkt.intent_id),
                          action.compensation_plan_id);
 
         return Result<void>{};
@@ -311,18 +308,16 @@ namespace smo::runtime {
             (void)dispatcher_->execute("system.compensation", cin, dummy_ctx);
         }
 
-        emit_audit_event("ExecutionAborted",
-                         "Aborted execution for intent " + intent_id_to_hex(original_pkt.intent_id) + ": " + action.reason,
-                         session_id_to_hex(original_pkt.session_id()),
-                         intent_id_to_hex(original_pkt.intent_id),
-                         "action_executor");
+        emit_audit_event(
+            "ExecutionAborted",
+            "Aborted execution for intent " + intent_id_to_hex(original_pkt.intent_id) + ": " + action.reason,
+            session_id_to_hex(original_pkt.session_id()), intent_id_to_hex(original_pkt.intent_id), "action_executor");
 
         return Result<void>{};
     }
 
     Result<void> ActionExecutor::emit_audit_event(const std::string& event_type, const std::string& details,
-                                                  const std::string& correlation_id,
-                                                  const std::string& execution_id,
+                                                  const std::string& correlation_id, const std::string& execution_id,
                                                   const std::string& contract_id)
     {
         if (audit_service_)
@@ -332,9 +327,9 @@ namespace smo::runtime {
             audit_ev.source_id = local_node_id_;
             audit_ev.correlation_id = correlation_id;
             audit_ev.details = details;
-            audit_ev.timestamp_ns =
-                std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
-                    .count();
+            audit_ev.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                        std::chrono::system_clock::now().time_since_epoch())
+                                        .count();
             audit_service_->emit(audit_ev);
         }
         return Result<void>{};

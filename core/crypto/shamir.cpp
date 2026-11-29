@@ -62,7 +62,8 @@ namespace smo {
         Result<Bytes> ShamirShare::serialize() const
         {
             if (y.size() != 32)
-                return SMO_ERR_CRYPTO(160, Error, NoRetry, ManualIntervention, "ShamirShare: y-coordinate must be 32 bytes");
+                return SMO_ERR_CRYPTO(160, Error, NoRetry, ManualIntervention,
+                                      "ShamirShare: y-coordinate must be 32 bytes");
 
             Bytes out(33);
             out[0] = index;
@@ -88,7 +89,8 @@ namespace smo {
             if (secret.size() != 32)
                 return SMO_ERR_CRYPTO(163, Error, NoRetry, ManualIntervention, "shamir_split: secret must be 32 bytes");
             if (M == 0 || M > N)
-                return SMO_ERR_CRYPTO(164, Error, NoRetry, ManualIntervention, "shamir_split: invalid threshold (1 <= M <= N)");
+                return SMO_ERR_CRYPTO(164, Error, NoRetry, ManualIntervention,
+                                      "shamir_split: invalid threshold (1 <= M <= N)");
             if (N > 255)
                 return SMO_ERR_CRYPTO(165, Error, NoRetry, ManualIntervention, "shamir_split: N cannot exceed 255");
 
@@ -144,9 +146,11 @@ namespace smo {
         Result<Bytes> shamir_recover(const std::vector<ShamirShare>& shares, uint8_t M)
         {
             if (shares.size() < M)
-                return SMO_ERR_CRYPTO(166, Error, NoRetry, ManualIntervention, "shamir_recover: insufficient shares (need at least M)");
+                return SMO_ERR_CRYPTO(166, Error, NoRetry, ManualIntervention,
+                                      "shamir_recover: insufficient shares (need at least M)");
             if (M == 0)
-                return SMO_ERR_CRYPTO(167, Error, NoRetry, ManualIntervention, "shamir_recover: threshold M must be >= 1");
+                return SMO_ERR_CRYPTO(167, Error, NoRetry, ManualIntervention,
+                                      "shamir_recover: threshold M must be >= 1");
             if (shares.size() > 255)
                 return SMO_ERR_CRYPTO(168, Error, NoRetry, ManualIntervention, "shamir_recover: too many shares");
 
@@ -154,9 +158,11 @@ namespace smo {
             for (const auto& s : shares)
             {
                 if (s.y.size() != 32)
-                    return SMO_ERR_CRYPTO(169, Error, NoRetry, ManualIntervention, "shamir_recover: share y-coordinate must be 32 bytes");
+                    return SMO_ERR_CRYPTO(169, Error, NoRetry, ManualIntervention,
+                                          "shamir_recover: share y-coordinate must be 32 bytes");
                 if (s.index == 0)
-                    return SMO_ERR_CRYPTO(170, Error, NoRetry, ManualIntervention, "shamir_recover: share index cannot be 0");
+                    return SMO_ERR_CRYPTO(170, Error, NoRetry, ManualIntervention,
+                                          "shamir_recover: share index cannot be 0");
             }
 
             // Check for duplicate indices
@@ -165,7 +171,8 @@ namespace smo {
                 for (size_t j = i + 1; j < shares.size(); ++j)
                 {
                     if (shares[i].index == shares[j].index)
-                        return SMO_ERR_CRYPTO(171, Error, NoRetry, ManualIntervention, "shamir_recover: duplicate share indices");
+                        return SMO_ERR_CRYPTO(171, Error, NoRetry, ManualIntervention,
+                                              "shamir_recover: duplicate share indices");
                 }
             }
 

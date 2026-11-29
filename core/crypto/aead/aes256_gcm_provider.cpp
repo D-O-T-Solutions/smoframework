@@ -109,8 +109,7 @@ namespace smo {
 
                 if (ct_len > 0)
                 {
-                    if (EVP_DecryptUpdate(ctx, result.data(), &len, ciphertext.data(),
-                                          static_cast<int>(ct_len)) != 1)
+                    if (EVP_DecryptUpdate(ctx, result.data(), &len, ciphertext.data(), static_cast<int>(ct_len)) != 1)
                         throw std::runtime_error("AES-256-GCM: decrypt failed");
                 }
 

@@ -130,7 +130,9 @@ static Result<Bytes> mock_kem_decapsulate(BytesView privkey, BytesView ciphertex
 
 static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView aad, BytesView pt)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     Bytes ct(pt.size() + 16);
     std::copy(pt.begin(), pt.end(), ct.begin());
     return ct;
@@ -138,9 +140,12 @@ static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView
 
 static Result<Bytes> mock_aead_decrypt(BytesView key, BytesView nonce, BytesView aad, BytesView ct)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     if (ct.size() < 16)
-        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None), "ct too short", __FILE__, __LINE__);
+        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None),
+                     "ct too short", __FILE__, __LINE__);
     return Bytes(ct.begin(), ct.end() - 16);
 }
 
@@ -309,7 +314,7 @@ static bool test_handshake_initiator_flow()
     config.local_mesh_id = "mesh-a";
     config.local_gateway_node_id = "gateway-a";
     config.local_identity_key = Bytes(32, 0x42);
-    
+
     // Create a minimal certificate for testing
     Certificate test_cert;
     test_cert.subject_pubkey = Bytes(32, 0x01);
@@ -320,7 +325,7 @@ static bool test_handshake_initiator_flow()
     test_cert.not_before = 1000;
     test_cert.not_after = 2000;
     config.local_certificate_data = test_cert.serialize();
-    
+
     config.trust_anchors_dir = "/tmp/trust_anchors";
     config.handshake_timeout_ns = 30'000'000'000LL;
 
@@ -358,7 +363,7 @@ static bool test_handshake_responder_flow()
     config.local_mesh_id = "mesh-b";
     config.local_gateway_node_id = "gateway-b";
     config.local_identity_key = Bytes(32, 0x43);
-    
+
     // Create a minimal certificate for testing
     Certificate test_cert;
     test_cert.subject_pubkey = Bytes(32, 0x01);
@@ -370,12 +375,12 @@ static bool test_handshake_responder_flow()
     test_cert.not_before = 1000;
     test_cert.not_after = 2000;
     config.local_certificate_data = test_cert.serialize();
-    
+
     config.trust_anchors_dir = "/tmp/trust_anchors";
     config.handshake_timeout_ns = 30'000'000'000LL;
-    
+
     federation::FederationHandshake handshake(config, kCryptoProvider, kRng);
-    
+
     // Create a hello message from initiator
     federation::FederationHello hello;
     hello.local_mesh_id = "mesh-a";
@@ -385,21 +390,22 @@ static bool test_handshake_responder_flow()
     hello.root_pubkey = "root-pubkey";
     hello.epoch = 1;
     hello.timestamp = now_ns();
-    
+
     Bytes hello_data = hello.serialize();
     Bytes msg;
     msg.push_back(0x01);
     msg.insert(msg.end(), hello_data.begin(), hello_data.end());
-    
+
     std::vector<Bytes> sent_messages;
-    
+
     auto send_fn = [&](BytesView data) -> Result<void> {
         sent_messages.push_back(Bytes(data.begin(), data.end()));
         return {};
     };
-    
+
     auto res = handshake.handle_message(msg, send_fn);
-    if (!res) {
+    if (!res)
+    {
         printf("ERROR: %s\n", res.error().message.c_str());
     }
     ASSERT(res);

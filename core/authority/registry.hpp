@@ -120,16 +120,16 @@ namespace smo::authority {
     struct IntermediateCARecord
     {
         int64_t id = 0;
-        std::string ca_id;                 // Unique identifier
-        std::string cert_fingerprint;      // Certificate fingerprint (Blake3)
-        std::string issuer_pubkey_hex;     // Issuer public key
-        std::string subject_pubkey_hex;    // Subject public key
-        std::string certificate_blob;      // Full serialized certificate (hex)
-        uint64_t epoch = 0;                // Authority epoch when created
-        int64_t created_at = 0;            // Unix timestamp
-        int64_t expires_at = 0;            // Unix timestamp
-        std::string status;                // "active", "revoked", "expired"
-        std::string revocation_reason;     // If revoked
+        std::string ca_id;              // Unique identifier
+        std::string cert_fingerprint;   // Certificate fingerprint (Blake3)
+        std::string issuer_pubkey_hex;  // Issuer public key
+        std::string subject_pubkey_hex; // Subject public key
+        std::string certificate_blob;   // Full serialized certificate (hex)
+        uint64_t epoch = 0;             // Authority epoch when created
+        int64_t created_at = 0;         // Unix timestamp
+        int64_t expires_at = 0;         // Unix timestamp
+        std::string status;             // "active", "revoked", "expired"
+        std::string revocation_reason;  // If revoked
     };
 
     // ---------------------------------------------------------------------------

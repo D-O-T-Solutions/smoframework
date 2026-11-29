@@ -627,7 +627,8 @@ namespace smo::enroll {
                         else if (mt2 == 2)
                             decode_bytes(data, off);
                         else
-                            return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Unsupported array element type");
+                            return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention,
+                                                "Unsupported array element type");
                     }
                 }
                 else if (mt == 5)
@@ -654,10 +655,12 @@ namespace smo::enroll {
                             for (size_t k = 0; k < m; ++k)
                             {
                                 if (off >= data.size())
-                                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Truncated deep nested map key");
+                                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention,
+                                                        "Truncated deep nested map key");
                                 decode_uint(data, off);
                                 if (off >= data.size())
-                                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Truncated deep nested map value");
+                                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention,
+                                                        "Truncated deep nested map value");
                                 uint8_t ib4 = data[off];
                                 uint8_t mt4 = ib4 >> 5;
                                 if (mt4 == 0 || mt4 == 1)
@@ -667,19 +670,21 @@ namespace smo::enroll {
                                 else if (mt4 == 2)
                                     decode_bytes(data, off);
                                 else
-                                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Unsupported deep nested value type");
+                                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention,
+                                                        "Unsupported deep nested value type");
                             }
                         }
                         else
                         {
-                            return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Unsupported nested map value type");
+                            return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention,
+                                                "Unsupported nested map value type");
                         }
                     }
                 }
-else
-                    {
-                        return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Unsupported value type");
-                    }
+                else
+                {
+                    return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Unsupported value type");
+                }
             }
             return off;
         };
@@ -695,7 +700,8 @@ else
         if (payload_len + 2 > raw.size())
             return SMO_ERR_CERT(212, Error, NoRetry, ManualIntervention, "Token too short for sig_len");
 
-        unsigned int sig_len = (static_cast<unsigned int>(raw[payload_len]) << 8) | static_cast<unsigned int>(raw[payload_len + 1]);
+        unsigned int sig_len =
+            (static_cast<unsigned int>(raw[payload_len]) << 8) | static_cast<unsigned int>(raw[payload_len + 1]);
 
         if (sig_len < 8 || sig_len > 8192)
         {

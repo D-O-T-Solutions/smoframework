@@ -22,45 +22,45 @@
 
 namespace smo::runtime {
 
-class EventRegistryService
-{
-public:
-    struct Dependencies
+    class EventRegistryService
     {
-        EventBus& event_bus;
-        SessionManager& session_mgr;
-        PeerStore& peer_store;
-        MeshManager& mesh_manager;
-        authority::MeshAuthority& authority;
-        recovery::CRL& crl;
-        DiscoveryEngine& discovery;
-        GossipEngine& gossip;
-        Telemetry& telemetry;
-        OutputManager& output_mgr;
-        TrustManager& trust_mgr;
-        GovernanceEngine& governance_engine;
-        network::transport::AddressResolver& address_resolver;
-        network::udp::HeartbeatService& heartbeat;
-        MembershipTable& membership;
+    public:
+        struct Dependencies
+        {
+            EventBus& event_bus;
+            SessionManager& session_mgr;
+            PeerStore& peer_store;
+            MeshManager& mesh_manager;
+            authority::MeshAuthority& authority;
+            recovery::CRL& crl;
+            DiscoveryEngine& discovery;
+            GossipEngine& gossip;
+            Telemetry& telemetry;
+            OutputManager& output_mgr;
+            TrustManager& trust_mgr;
+            GovernanceEngine& governance_engine;
+            network::transport::AddressResolver& address_resolver;
+            network::udp::HeartbeatService& heartbeat;
+            MembershipTable& membership;
+        };
+
+        explicit EventRegistryService(const Dependencies& deps);
+        ~EventRegistryService() = default;
+
+        EventRegistryService(const EventRegistryService&) = delete;
+        EventRegistryService& operator=(const EventRegistryService&) = delete;
+        EventRegistryService(EventRegistryService&&) = delete;
+        EventRegistryService& operator=(EventRegistryService&&) = delete;
+
+        void register_all();
+        void start_anti_entropy(sync::SyncBackend& backend);
+
+        std::unique_ptr<smo::sync::AntiEntropyService>& anti_entropy() { return anti_entropy_; }
+
+    private:
+        Dependencies deps_;
+        sync::SyncBackend* sync_backend_ = nullptr;
+        std::unique_ptr<smo::sync::AntiEntropyService> anti_entropy_;
     };
-
-    explicit EventRegistryService(const Dependencies& deps);
-    ~EventRegistryService() = default;
-
-    EventRegistryService(const EventRegistryService&) = delete;
-    EventRegistryService& operator=(const EventRegistryService&) = delete;
-    EventRegistryService(EventRegistryService&&) = delete;
-    EventRegistryService& operator=(EventRegistryService&&) = delete;
-
-    void register_all();
-    void start_anti_entropy(sync::SyncBackend& backend);
-
-    std::unique_ptr<smo::sync::AntiEntropyService>& anti_entropy() { return anti_entropy_; }
-
-private:
-    Dependencies deps_;
-    sync::SyncBackend* sync_backend_ = nullptr;
-    std::unique_ptr<smo::sync::AntiEntropyService> anti_entropy_;
-};
 
 } // namespace smo::runtime

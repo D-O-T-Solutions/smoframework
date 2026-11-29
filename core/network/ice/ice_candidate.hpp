@@ -15,9 +15,9 @@ namespace smo::network::ice {
     // ── Candidate Type (ICE RFC 8445 §5.1.1) ───────────────────────────────────
     enum class CandidateType : uint8_t
     {
-        Host = 0,         // Local interface address (highest priority)
+        Host = 0,            // Local interface address (highest priority)
         ServerReflexive = 1, // STUN-mapped address (medium priority)
-        Relayed = 2,      // Relay/TURN address (lowest priority)
+        Relayed = 2,         // Relay/TURN address (lowest priority)
     };
 
     inline const char* to_string(CandidateType t) noexcept
@@ -39,11 +39,11 @@ namespace smo::network::ice {
     struct Candidate
     {
         CandidateType type = CandidateType::Host;
-        std::string foundation;  // Unique identifier for this candidate's base
-        std::string ip;          // IP address (IPv4 or IPv6)
-        uint16_t port = 0;       // Port
+        std::string foundation; // Unique identifier for this candidate's base
+        std::string ip;         // IP address (IPv4 or IPv6)
+        uint16_t port = 0;      // Port
         bool is_ipv6 = false;
-        uint32_t priority = 0;   // RFC 8445 priority formula
+        uint32_t priority = 0;    // RFC 8445 priority formula
         std::string related_addr; // For srflx/relay: the base address
         uint16_t related_port = 0;
         int64_t discovered_at = 0; // Timestamp when discovered
@@ -55,15 +55,15 @@ namespace smo::network::ice {
             if (empty())
                 return "";
             std::string base = (is_ipv6 ? "[" + ip + "]" : ip) + ":" + std::to_string(port);
-            return base + " " + ::smo::network::ice::to_string(type) + " prio=" + std::to_string(priority)
-                 + " foundation=" + foundation;
+            return base + " " + ::smo::network::ice::to_string(type) + " prio=" + std::to_string(priority) +
+                   " foundation=" + foundation;
         }
 
         // Equality for deduplication
         bool operator==(const Candidate& other) const noexcept
         {
-            return type == other.type && ip == other.ip && port == other.port
-                 && is_ipv6 == other.is_ipv6 && foundation == other.foundation;
+            return type == other.type && ip == other.ip && port == other.port && is_ipv6 == other.is_ipv6 &&
+                   foundation == other.foundation;
         }
     };
 
@@ -83,8 +83,8 @@ namespace smo::network::ice {
     // ── ICE Role (RFC 8445 §5.2) ────────────────────────────────────────────────
     enum class IceRole : uint8_t
     {
-        Controlling = 0,  // Initiator, uses USE-CANDIDATE to nominate
-        Controlled = 1,   // Responder, waits for USE-CANDIDATE
+        Controlling = 0, // Initiator, uses USE-CANDIDATE to nominate
+        Controlled = 1,  // Responder, waits for USE-CANDIDATE
     };
 
     // ── ICE Configuration ─────────────────────────────────────────────────────
@@ -98,7 +98,7 @@ namespace smo::network::ice {
         uint32_t connectivity_check_timeout_ms = 5000;
         uint32_t max_checks_per_pair = 3;
         IceRole role = IceRole::Controlling; // Default to controlling (initiator)
-        uint64_t tie_breaker = 0; // Random tie-breaker for role conflict resolution
+        uint64_t tie_breaker = 0;            // Random tie-breaker for role conflict resolution
     };
 
     // ── Priority Calculation (RFC 8445 §5.1.2) ────────────────────────────────
@@ -225,17 +225,14 @@ namespace smo::network::ice {
         std::vector<Candidate> gather_relay_candidates(const Endpoint& relay_endpoint);
 
         // Perform a single STUN binding check to a remote candidate
-        smo::Result<double> check_connectivity(const Endpoint& local_bind,
-                                               const Candidate& remote_cand,
-                                               const Candidate& local_cand,
-                                               bool use_candidate);
+        smo::Result<double> check_connectivity(const Endpoint& local_bind, const Candidate& remote_cand,
+                                               const Candidate& local_cand, bool use_candidate);
 
         // Build STUN binding request for connectivity check
         Bytes build_check_request(std::array<uint8_t, 12>& out_tid, bool use_candidate) const;
 
         // Parse STUN binding response
-        std::optional<double> parse_check_response(BytesView data,
-                                                   const std::array<uint8_t, 12>& expected_tid,
+        std::optional<double> parse_check_response(BytesView data, const std::array<uint8_t, 12>& expected_tid,
                                                    int64_t sent_time_ns) const;
 
         // Handle role conflict (RFC 8445 §7.3.1.1)

@@ -26,122 +26,144 @@
 // Mock implementations for testing
 namespace smo::runtime {
 
-class MockCryptoService : public CryptoService
-{
-public:
-    Result<Signature> sign(const std::vector<uint8_t>&, const KeyID&) override { return Signature{}; }
-    Result<bool> verify(const std::vector<uint8_t>&, const Signature&, const PublicKey&) override { return true; }
-    Result<std::vector<uint8_t>> encrypt(const std::vector<uint8_t>&, const PublicKey&) override { return std::vector<uint8_t>{}; }
-    Result<std::vector<uint8_t>> decrypt(const std::vector<uint8_t>&, const KeyID&) override { return std::vector<uint8_t>{}; }
-    Result<KeyID> generate_key(KeyType) override { return KeyID{"mock_key"}; }
-};
+    class MockCryptoService : public CryptoService
+    {
+    public:
+        Result<Signature> sign(const std::vector<uint8_t>&, const KeyID&) override { return Signature{}; }
+        Result<bool> verify(const std::vector<uint8_t>&, const Signature&, const PublicKey&) override { return true; }
+        Result<std::vector<uint8_t>> encrypt(const std::vector<uint8_t>&, const PublicKey&) override
+        {
+            return std::vector<uint8_t>{};
+        }
+        Result<std::vector<uint8_t>> decrypt(const std::vector<uint8_t>&, const KeyID&) override
+        {
+            return std::vector<uint8_t>{};
+        }
+        Result<KeyID> generate_key(KeyType) override { return KeyID{"mock_key"}; }
+    };
 
-class MockIdentityService : public IdentityService
-{
-public:
-    Result<std::string> node_id() const override { return std::string{"test_node"}; }
-    Result<std::string> mesh_id() const override { return std::string{"test_mesh"}; }
-    Result<PublicKey> public_key() const override { return PublicKey{}; }
-    Result<std::string> fingerprint() const override { return std::string{"test_fp"}; }
-};
+    class MockIdentityService : public IdentityService
+    {
+    public:
+        Result<std::string> node_id() const override { return std::string{"test_node"}; }
+        Result<std::string> mesh_id() const override { return std::string{"test_mesh"}; }
+        Result<PublicKey> public_key() const override { return PublicKey{}; }
+        Result<std::string> fingerprint() const override { return std::string{"test_fp"}; }
+    };
 
-class MockStorageService : public StorageService
-{
-public:
-    Result<void> put(const std::string&, const Bytes&) override { return {}; }
-    Result<Bytes> get(const std::string&) override { return Bytes{}; }
-    Result<void> erase(const std::string&) override { return {}; }
-    Result<bool> exists(const std::string&) override { return false; }
-    Result<std::vector<std::string>> list(const std::string&) override { return {}; }
-};
+    class MockStorageService : public StorageService
+    {
+    public:
+        Result<void> put(const std::string&, const Bytes&) override { return {}; }
+        Result<Bytes> get(const std::string&) override { return Bytes{}; }
+        Result<void> erase(const std::string&) override { return {}; }
+        Result<bool> exists(const std::string&) override { return false; }
+        Result<std::vector<std::string>> list(const std::string&) override { return {}; }
+    };
 
-class MockVaultService : public VaultService
-{
-public:
-    Result<void> store(const std::string&, const Bytes&) override { return {}; }
-    Result<Bytes> retrieve(const std::string&) override { return Bytes{}; }
-    Result<void> delete_key(const std::string&) override { return {}; }
-    Result<bool> exists(const std::string&) override { return false; }
-};
+    class MockVaultService : public VaultService
+    {
+    public:
+        Result<void> store(const std::string&, const Bytes&) override { return {}; }
+        Result<Bytes> retrieve(const std::string&) override { return Bytes{}; }
+        Result<void> delete_key(const std::string&) override { return {}; }
+        Result<bool> exists(const std::string&) override { return false; }
+    };
 
-class MockFileService : public FileService
-{
-public:
-    Result<std::string> read_text(const std::string&) override { return std::string{}; }
-    Result<Bytes> read_binary(const std::string&) override { return Bytes{}; }
-    Result<void> write_text(const std::string&, const std::string&) override { return {}; }
-    Result<void> write_binary(const std::string&, const Bytes&) override { return {}; }
-    Result<bool> exists(const std::string&) override { return false; }
-};
+    class MockFileService : public FileService
+    {
+    public:
+        Result<std::string> read_text(const std::string&) override { return std::string{}; }
+        Result<Bytes> read_binary(const std::string&) override { return Bytes{}; }
+        Result<void> write_text(const std::string&, const std::string&) override { return {}; }
+        Result<void> write_binary(const std::string&, const Bytes&) override { return {}; }
+        Result<bool> exists(const std::string&) override { return false; }
+    };
 
-class MockNetworkService : public NetworkService
-{
-public:
-    Result<void> send(const std::string&, const std::vector<uint8_t>&) override { return {}; }
-    Result<std::vector<uint8_t>> request(const std::string&, const std::vector<uint8_t>&, uint64_t) override { return std::vector<uint8_t>{}; }
-};
+    class MockNetworkService : public NetworkService
+    {
+    public:
+        Result<void> send(const std::string&, const std::vector<uint8_t>&) override { return {}; }
+        Result<std::vector<uint8_t>> request(const std::string&, const std::vector<uint8_t>&, uint64_t) override
+        {
+            return std::vector<uint8_t>{};
+        }
+    };
 
-class MockTransportService : public TransportService
-{
-public:
-    Result<void> send_message(const std::string&, const std::string&, const std::vector<uint8_t>&) override { return {}; }
-    Result<std::vector<uint8_t>> send_request(const std::string&, const std::string&, const std::vector<uint8_t>&, uint64_t) override { return std::vector<uint8_t>{}; }
-    Result<void> broadcast(const std::string&, const std::vector<uint8_t>&) override { return {}; }
-};
+    class MockTransportService : public TransportService
+    {
+    public:
+        Result<void> send_message(const std::string&, const std::string&, const std::vector<uint8_t>&) override
+        {
+            return {};
+        }
+        Result<std::vector<uint8_t>> send_request(const std::string&, const std::string&, const std::vector<uint8_t>&,
+                                                  uint64_t) override
+        {
+            return std::vector<uint8_t>{};
+        }
+        Result<void> broadcast(const std::string&, const std::vector<uint8_t>&) override { return {}; }
+    };
 
-class MockSchedulerService : public SchedulerService
-{
-public:
-    Result<void> schedule_retry(const std::string&, const std::string&, uint64_t) override { return {}; }
-    Result<void> cancel_scheduled(const std::string&) override { return {}; }
-};
+    class MockSchedulerService : public SchedulerService
+    {
+    public:
+        Result<void> schedule_retry(const std::string&, const std::string&, uint64_t) override { return {}; }
+        Result<void> cancel_scheduled(const std::string&) override { return {}; }
+    };
 
-class MockAuditService : public AuditService
-{
-public:
-    void emit(const AuditEvent&) override {}
-};
+    class MockAuditService : public AuditService
+    {
+    public:
+        void emit(const AuditEvent&) override {}
+    };
 
-class MockHistoryService : public HistoryService
-{
-public:
-    Result<void> record_execution(const std::string&, const std::string&, bool, const std::string&) override { return {}; }
-    Result<std::vector<std::string>> get_history(const std::string&, size_t) override { return std::vector<std::string>{}; }
-};
+    class MockHistoryService : public HistoryService
+    {
+    public:
+        Result<void> record_execution(const std::string&, const std::string&, bool, const std::string&) override
+        {
+            return {};
+        }
+        Result<std::vector<std::string>> get_history(const std::string&, size_t) override
+        {
+            return std::vector<std::string>{};
+        }
+    };
 
-class MockMetricsService : public MetricsService
-{
-public:
-    void increment(const std::string&, int64_t) override {}
-    void gauge(const std::string&, double) override {}
-    void histogram(const std::string&, double) override {}
-    void timing(const std::string&, uint64_t) override {}
-};
+    class MockMetricsService : public MetricsService
+    {
+    public:
+        void increment(const std::string&, int64_t) override {}
+        void gauge(const std::string&, double) override {}
+        void histogram(const std::string&, double) override {}
+        void timing(const std::string&, uint64_t) override {}
+    };
 
-class MockLoggerService : public LoggerService
-{
-public:
-    void debug(const std::string&) override {}
-    void info(const std::string&) override {}
-    void warn(const std::string&) override {}
-    void error(const std::string&) override {}
-};
+    class MockLoggerService : public LoggerService
+    {
+    public:
+        void debug(const std::string&) override {}
+        void info(const std::string&) override {}
+        void warn(const std::string&) override {}
+        void error(const std::string&) override {}
+    };
 
-class MockClockService : public ClockService
-{
-public:
-    uint64_t now_ns() override { return 1000; }
-    uint64_t wall_clock_ns() override { return 1000; }
-    void advance(uint64_t) override {}
-};
+    class MockClockService : public ClockService
+    {
+    public:
+        uint64_t now_ns() override { return 1000; }
+        uint64_t wall_clock_ns() override { return 1000; }
+        void advance(uint64_t) override {}
+    };
 
-class MockRandomService : public RandomService
-{
-public:
-    Bytes random_bytes(size_t) override { return Bytes{}; }
-    uint64_t random_u64() override { return 42; }
-    void seed(const Bytes&) override {}
-};
+    class MockRandomService : public RandomService
+    {
+    public:
+        Bytes random_bytes(size_t) override { return Bytes{}; }
+        uint64_t random_u64() override { return 42; }
+        void seed(const Bytes&) override {}
+    };
 
 } // namespace smo::runtime
 
@@ -184,7 +206,7 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a) != (b))                                                                                                \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -267,11 +289,8 @@ static bool test_builder_with_execution_info()
     info.execution_id = 12345;
     info.contract_id = "test_contract";
 
-    auto ctx_result = make_runtime_context()
-                          .with_crypto(crypto.get())
-                          .with_policy(policy.get())
-                          .with_execution_info(info)
-                          .build();
+    auto ctx_result =
+        make_runtime_context().with_crypto(crypto.get()).with_policy(policy.get()).with_execution_info(info).build();
 
     ASSERT(ctx_result);
     auto ctx = ctx_result.value();
@@ -291,11 +310,8 @@ static bool test_builder_without_contract_id_fails()
     info.execution_id = 12345;
     // contract_id intentionally not set
 
-    auto ctx_result = make_runtime_context()
-                          .with_crypto(crypto.get())
-                          .with_policy(policy.get())
-                          .with_execution_info(info)
-                          .build();
+    auto ctx_result =
+        make_runtime_context().with_crypto(crypto.get()).with_policy(policy.get()).with_execution_info(info).build();
 
     ASSERT(!ctx_result);
     ASSERT_EQ(ctx_result.error().code.code, 1001);
@@ -310,16 +326,13 @@ static bool test_builder_with_zero_execution_id_works()
     auto policy = std::make_unique<smo::acl::PolicyEngine>();
 
     ExecutionInfo info;
-    info.execution_id = 0;  // No execution_id
-    info.contract_id = "";  // No contract_id either
+    info.execution_id = 0; // No execution_id
+    info.contract_id = ""; // No contract_id either
 
-    auto ctx_result = make_runtime_context()
-                          .with_crypto(crypto.get())
-                          .with_policy(policy.get())
-                          .with_execution_info(info)
-                          .build();
+    auto ctx_result =
+        make_runtime_context().with_crypto(crypto.get()).with_policy(policy.get()).with_execution_info(info).build();
 
-    ASSERT(ctx_result);  // Should work when execution_id is 0
+    ASSERT(ctx_result); // Should work when execution_id is 0
     return true;
 }
 
@@ -334,11 +347,8 @@ static bool test_has_capability()
     caps.set(static_cast<size_t>(ContractCapability::Crypto));
     caps.set(static_cast<size_t>(ContractCapability::Storage));
 
-    auto ctx_result = make_runtime_context()
-                          .with_crypto(crypto.get())
-                          .with_policy(policy.get())
-                          .with_capabilities(caps)
-                          .build();
+    auto ctx_result =
+        make_runtime_context().with_crypto(crypto.get()).with_policy(policy.get()).with_capabilities(caps).build();
 
     ASSERT(ctx_result);
     auto ctx = ctx_result.value();

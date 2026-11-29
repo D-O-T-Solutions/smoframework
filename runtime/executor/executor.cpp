@@ -22,7 +22,8 @@ namespace smo {
 
         if (!AbiRegistry::instance().verify_compatibility(id, "3.0.0"))
         {
-            telemetry.increment_counter("smo_contract_exec_total", "contract=" + id.to_hex() + ",result=version_mismatch");
+            telemetry.increment_counter("smo_contract_exec_total",
+                                        "contract=" + id.to_hex() + ",result=version_mismatch");
             return SMO_ERR_RUNTIME(15, Error, NoRetry, None, "runtime version incompatible with contract ABI");
         }
 
@@ -35,7 +36,8 @@ namespace smo {
 
         auto end_ns = std::chrono::steady_clock::now().time_since_epoch().count();
         telemetry.increment_counter("smo_contract_exec_total", "contract=" + id.to_hex() + ",result=success");
-        telemetry.record_histogram("smo_contract_exec_duration_ns", static_cast<double>(end_ns - start_ns), "contract=" + id.to_hex());
+        telemetry.record_histogram("smo_contract_exec_duration_ns", static_cast<double>(end_ns - start_ns),
+                                   "contract=" + id.to_hex());
 
         return result;
     }

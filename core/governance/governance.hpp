@@ -285,8 +285,7 @@ namespace smo {
         // Authority public key resolver: given NodeID, returns public key if authority
         using AuthorityResolver = std::function<Result<BytesView>(NodeID)>;
 
-        explicit GovernanceEngine(AuthorityResolver resolver = {})
-            : resolver_(std::move(resolver)) {}
+        explicit GovernanceEngine(AuthorityResolver resolver = {}) : resolver_(std::move(resolver)) {}
 
         // Submit a new proposal (enters Signing state)
         Result<ProposalID> submit(GovernanceProposal proposal);

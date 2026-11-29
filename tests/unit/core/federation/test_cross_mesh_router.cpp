@@ -130,7 +130,9 @@ static Result<Bytes> mock_kem_decapsulate(BytesView privkey, BytesView ciphertex
 
 static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView aad, BytesView pt)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     Bytes ct(pt.size() + 16);
     std::copy(pt.begin(), pt.end(), ct.begin());
     return ct;
@@ -138,9 +140,12 @@ static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView
 
 static Result<Bytes> mock_aead_decrypt(BytesView key, BytesView nonce, BytesView aad, BytesView ct)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     if (ct.size() < 16)
-        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None), "ct too short", __FILE__, __LINE__);
+        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None),
+                     "ct too short", __FILE__, __LINE__);
     return Bytes(ct.begin(), ct.end() - 16);
 }
 
@@ -186,7 +191,9 @@ static bool test_router_add_route()
     config.local_gateway_node_id = "gateway-local";
 
     bool execute_called = false;
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string&, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string&, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         execute_called = true;
         runtime::ContractResult result;
         result.binary = Bytes{0x01, 0x02, 0x03};
@@ -194,12 +201,14 @@ static bool test_router_add_route()
     };
 
     bool send_called = false;
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&, BytesView) -> Result<void> {
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&,
+                                                                BytesView) -> Result<void> {
         send_called = true;
         return {};
     };
 
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&, const federation::CrossMeshExecutionResponse&) {};
+    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&,
+                                                                const federation::CrossMeshExecutionResponse&) {};
 
     federation::CrossMeshRouter router(config, execute_local, send_remote, on_response);
 
@@ -227,14 +236,18 @@ static bool test_router_remove_route()
     config.local_mesh_id = "mesh-local";
     config.local_gateway_node_id = "gateway-local";
 
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string&, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string&, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         runtime::ContractResult result;
         return result;
     };
 
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&, BytesView) -> Result<void> { return {}; };
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&,
+                                                                BytesView) -> Result<void> { return {}; };
 
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&, const federation::CrossMeshExecutionResponse&) {};
+    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&,
+                                                                const federation::CrossMeshExecutionResponse&) {};
 
     federation::CrossMeshRouter router(config, execute_local, send_remote, on_response);
 
@@ -258,14 +271,18 @@ static bool test_router_find_unknown_route_fails()
     config.local_mesh_id = "mesh-local";
     config.local_gateway_node_id = "gateway-local";
 
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string&, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string&, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         runtime::ContractResult result;
         return result;
     };
 
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&, BytesView) -> Result<void> { return {}; };
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&,
+                                                                BytesView) -> Result<void> { return {}; };
 
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&, const federation::CrossMeshExecutionResponse&) {};
+    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&,
+                                                                const federation::CrossMeshExecutionResponse&) {};
 
     federation::CrossMeshRouter router(config, execute_local, send_remote, on_response);
 
@@ -282,7 +299,9 @@ static bool test_router_execute_cross_mesh()
     config.local_gateway_node_id = "gateway-local";
 
     bool execute_called = false;
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string&, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string&, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         execute_called = true;
         runtime::ContractResult result;
         return result;
@@ -290,16 +309,16 @@ static bool test_router_execute_cross_mesh()
 
     bool send_called = false;
     std::string sent_dest_mesh;
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string& dest_mesh, const std::string&, BytesView) -> Result<void> {
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string& dest_mesh, const std::string&,
+                                                                BytesView) -> Result<void> {
         send_called = true;
         sent_dest_mesh = dest_mesh;
         return {};
     };
 
     bool response_received = false;
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&, const federation::CrossMeshExecutionResponse&) {
-        response_received = true;
-    };
+    federation::CrossMeshRouter::OnResponseFn on_response =
+        [&](const std::string&, const federation::CrossMeshExecutionResponse&) { response_received = true; };
 
     federation::CrossMeshRouter router(config, execute_local, send_remote, on_response);
 
@@ -333,7 +352,9 @@ static bool test_router_execute_local_mesh()
     config.local_gateway_node_id = "gateway-local";
 
     bool execute_called = false;
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string& contract_id, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string& contract_id, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         execute_called = true;
         ASSERT_STREQ(contract_id, "echo");
         runtime::ContractResult result;
@@ -341,11 +362,13 @@ static bool test_router_execute_local_mesh()
         return result;
     };
 
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&, BytesView) -> Result<void> { return {}; };
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&,
+                                                                BytesView) -> Result<void> { return {}; };
 
     federation::CrossMeshExecutionResponse received_response;
     bool response_received = false;
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&, const federation::CrossMeshExecutionResponse& resp) {
+    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&,
+                                                                const federation::CrossMeshExecutionResponse& resp) {
         response_received = true;
         received_response = resp;
     };
@@ -378,16 +401,20 @@ static bool test_router_handle_response()
     config.local_mesh_id = "mesh-local";
     config.local_gateway_node_id = "gateway-local";
 
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string&, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string&, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         runtime::ContractResult result;
         return result;
     };
 
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&, BytesView) -> Result<void> { return {}; };
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&,
+                                                                BytesView) -> Result<void> { return {}; };
 
     federation::CrossMeshExecutionResponse received_response;
     bool response_received = false;
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string& req_id, const federation::CrossMeshExecutionResponse& resp) {
+    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string& req_id,
+                                                                const federation::CrossMeshExecutionResponse& resp) {
         response_received = true;
         received_response = resp;
         ASSERT_STREQ(req_id, "test-req-id");
@@ -407,16 +434,20 @@ static bool test_router_timeout()
     config.local_mesh_id = "mesh-local";
     config.local_gateway_node_id = "gateway-local";
 
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local = [&](const std::string&, const runtime::ContractInput&, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local =
+        [&](const std::string&, const runtime::ContractInput&,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         runtime::ContractResult result;
         return result;
     };
 
-    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&, BytesView) -> Result<void> { return {}; };
+    federation::CrossMeshRouter::SendRemoteFn send_remote = [&](const std::string&, const std::string&,
+                                                                BytesView) -> Result<void> { return {}; };
 
     federation::CrossMeshExecutionResponse received_response;
     bool response_received = false;
-    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&, const federation::CrossMeshExecutionResponse& resp) {
+    federation::CrossMeshRouter::OnResponseFn on_response = [&](const std::string&,
+                                                                const federation::CrossMeshExecutionResponse& resp) {
         response_received = true;
         received_response = resp;
     };

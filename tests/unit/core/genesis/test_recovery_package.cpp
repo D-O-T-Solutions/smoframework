@@ -44,9 +44,7 @@ static int failures = 0;
 
 static RngRef make_test_rng()
 {
-    return RngRef(nullptr, [](void*, uint8_t* buf, size_t len) {
-        random::fill(BytesMutView{buf, len});
-    });
+    return RngRef(nullptr, [](void*, uint8_t* buf, size_t len) { random::fill(BytesMutView{buf, len}); });
 }
 
 // Fast Argon2id params for tests (still >= 8 * lanes KiB).
@@ -114,9 +112,8 @@ static bool test_recovery_package_seal_unlock_roundtrip()
 
     // SignerImpl table for unlock() RootSession construction.
     smo::SignerImpl signer_impl;
-    signer_impl.generate_keypair = +[](RngRef& r) -> Result<KeypairResult> {
-        return signer::Ed25519Provider::generate_keypair(r);
-    };
+    signer_impl.generate_keypair =
+        +[](RngRef& r) -> Result<KeypairResult> { return signer::Ed25519Provider::generate_keypair(r); };
     signer_impl.sign = +[](BytesView msg, BytesView sk, RngRef& r) -> Result<Bytes> {
         return signer::Ed25519Provider::sign(msg, sk, r);
     };
@@ -145,9 +142,8 @@ static bool test_recovery_package_legacy_rejected()
     // schema "recovery_passphrase_hash") plus a non-versioned cipher blob.
     // The new deserializer must not accept the hash as verification authority,
     // and a raw (magic-less) blob must be rejected.
-    std::string legacy_json =
-        "{\"mesh_id\":\"M\",\"root_public_key\":\"00\",\"root_keypair_encrypted\":"
-        "\"0000000000000000000000000000000000000000000000000000000000000000\"}";
+    std::string legacy_json = "{\"mesh_id\":\"M\",\"root_public_key\":\"00\",\"root_keypair_encrypted\":"
+                              "\"0000000000000000000000000000000000000000000000000000000000000000\"}";
     auto depkg_res = genesis::RecoveryPackage::deserialize(
         BytesView(reinterpret_cast<const uint8_t*>(legacy_json.data()), legacy_json.size()));
     ASSERT(depkg_res);

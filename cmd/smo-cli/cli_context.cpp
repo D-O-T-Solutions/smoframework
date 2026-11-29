@@ -763,9 +763,9 @@ namespace smo {
         return {};
     }
 
-Result<std::string> CLIContextManager::network_execute(const std::string& node_address, uint32_t opcode,
-                                                            const std::string& method,
-                                                            const std::unordered_map<std::string, std::string>& args)
+    Result<std::string> CLIContextManager::network_execute(const std::string& node_address, uint32_t opcode,
+                                                           const std::string& method,
+                                                           const std::unordered_map<std::string, std::string>& args)
     {
         // Ensure crypto providers are registered (lazy init for REPL)
         ensure_crypto_registered();
@@ -846,7 +846,8 @@ Result<std::string> CLIContextManager::network_execute(const std::string& node_a
         auto route_opt = smo::packet_route::to_packet_route(opcode);
         if (!route_opt)
         {
-            return SMO_ERR_PROTOCOL(604, Error, NoRetry, None, "Opcode not packet-capable: 0x" + std::to_string(opcode));
+            return SMO_ERR_PROTOCOL(604, Error, NoRetry, None,
+                                    "Opcode not packet-capable: 0x" + std::to_string(opcode));
         }
 
         // 7. Build packet with G3 header fields

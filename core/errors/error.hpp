@@ -76,25 +76,25 @@ namespace smo {
     // ---------------------------------------------------------------------------
     enum class ErrorCategory : uint8_t
     {
-        Crypto = 1,      // core/identity/ + protocol/signing/ + protocol/encryption/
-        Identity = 2,    // core/identity/ — keypair lifecycle
-        Certificate = 3, // core/mesh/ + core/enroll/ — cert chain, enrollment
-        Transport = 4,   // transport/tcp/, transport/udp/, transport/framing/
-        Discovery = 5,   // protocol/discovery/ + routing
-        Session = 6,     // core/session/ + protocol/control/ (SESSION_OPEN/CLOSE)
-        Protocol = 7,    // protocol/* — message serialization, opcode dispatch
-        Runtime = 8,     // runtime/* — scheduler, FSM, executor, audit, sandbox
-        Governance = 9,  // protocol/control/ (GOVERNANCE_PROPOSAL), acl/policy/
-        Storage = 10,    // storage/* — all 8 stores
-        Internal = 11,   // Unexpected invariant violation, resource exhaustion, bug
-        Compiler = 12,   // compiler/* — parse, plan, validate, DAG build
-        Trust = 13,      // trust/* + consensus/* — scoring, witness
-        Contract = 14,   // contract/* — registry, ABI, factory, deployment
-        Genesis = 15,    // genesis/* — bootstrap, slots, recovery package
-        Recovery = 16,   // recovery/* — soft/hard recovery, CRL, revocation
-        Bootstrap = 17,  // bootstrap/* — bootstrap protocol, snapshot
-        Sync = 18,       // sync/* — version vectors, merkle trees, anti-entropy
-        Federation = 19, // federation/* — cross-mesh routing, handshake, policy sync
+        Crypto = 1,         // core/identity/ + protocol/signing/ + protocol/encryption/
+        Identity = 2,       // core/identity/ — keypair lifecycle
+        Certificate = 3,    // core/mesh/ + core/enroll/ — cert chain, enrollment
+        Transport = 4,      // transport/tcp/, transport/udp/, transport/framing/
+        Discovery = 5,      // protocol/discovery/ + routing
+        Session = 6,        // core/session/ + protocol/control/ (SESSION_OPEN/CLOSE)
+        Protocol = 7,       // protocol/* — message serialization, opcode dispatch
+        Runtime = 8,        // runtime/* — scheduler, FSM, executor, audit, sandbox
+        Governance = 9,     // protocol/control/ (GOVERNANCE_PROPOSAL), acl/policy/
+        Storage = 10,       // storage/* — all 8 stores
+        Internal = 11,      // Unexpected invariant violation, resource exhaustion, bug
+        Compiler = 12,      // compiler/* — parse, plan, validate, DAG build
+        Trust = 13,         // trust/* + consensus/* — scoring, witness
+        Contract = 14,      // contract/* — registry, ABI, factory, deployment
+        Genesis = 15,       // genesis/* — bootstrap, slots, recovery package
+        Recovery = 16,      // recovery/* — soft/hard recovery, CRL, revocation
+        Bootstrap = 17,     // bootstrap/* — bootstrap protocol, snapshot
+        Sync = 18,          // sync/* — version vectors, merkle trees, anti-entropy
+        Federation = 19,    // federation/* — cross-mesh routing, handshake, policy sync
         Serialization = 20, // serialization/* — CBOR, JSON, binary serialization
     };
 

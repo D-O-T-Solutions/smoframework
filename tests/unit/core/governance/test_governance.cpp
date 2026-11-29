@@ -266,7 +266,8 @@ static bool test_engine_sign_and_commit()
 {
     auto& reg = CryptoRegistry::instance();
     auto crypto_res = reg.get_suite(kSuiteClassical);
-    if (!crypto_res) return false;
+    if (!crypto_res)
+        return false;
     const auto* crypto = crypto_res.value();
 
     // Create three test authority keypairs (need 3 for Constitution quorum: ceil(3*3/4)=3)
@@ -274,7 +275,8 @@ static bool test_engine_sign_and_commit()
     auto kp1_res = crypto->signer.generate_keypair(rng);
     auto kp2_res = crypto->signer.generate_keypair(rng);
     auto kp3_res = crypto->signer.generate_keypair(rng);
-    if (!kp1_res || !kp2_res || !kp3_res) return false;
+    if (!kp1_res || !kp2_res || !kp3_res)
+        return false;
     auto kp1 = std::move(kp1_res).value();
     auto kp2 = std::move(kp2_res).value();
     auto kp3 = std::move(kp3_res).value();
@@ -284,9 +286,12 @@ static bool test_engine_sign_and_commit()
 
     // Create authority resolver
     GovernanceEngine::AuthorityResolver resolver = [&](NodeID id) -> Result<BytesView> {
-        if (id == authority_id1) return BytesView(kp1.public_key);
-        if (id == authority_id2) return BytesView(kp2.public_key);
-        if (id == authority_id3) return BytesView(kp3.public_key);
+        if (id == authority_id1)
+            return BytesView(kp1.public_key);
+        if (id == authority_id2)
+            return BytesView(kp2.public_key);
+        if (id == authority_id3)
+            return BytesView(kp3.public_key);
         return SMO_ERR_GOVERNANCE(800, Error, NoRetry, GovernanceVote, "authority not found");
     };
 
@@ -312,7 +317,8 @@ static bool test_engine_sign_and_commit()
     auto payload1 = payload_prop1.serialize();
 
     auto sig1_res = crypto->signer.sign(BytesView(payload1), BytesView(kp1.secret_key), rng);
-    if (!sig1_res) return false;
+    if (!sig1_res)
+        return false;
     auto sig1 = std::move(sig1_res).value();
 
     ASSERT(engine.sign(id, authority_id1, sig1, 500));
@@ -323,7 +329,8 @@ static bool test_engine_sign_and_commit()
     auto payload2 = payload_prop2.serialize();
 
     auto sig2_res = crypto->signer.sign(BytesView(payload2), BytesView(kp2.secret_key), rng);
-    if (!sig2_res) return false;
+    if (!sig2_res)
+        return false;
     auto sig2 = std::move(sig2_res).value();
 
     ASSERT(engine.sign(id, authority_id2, sig2, 600));
@@ -334,7 +341,8 @@ static bool test_engine_sign_and_commit()
     auto payload3 = payload_prop3.serialize();
 
     auto sig3_res = crypto->signer.sign(BytesView(payload3), BytesView(kp3.secret_key), rng);
-    if (!sig3_res) return false;
+    if (!sig3_res)
+        return false;
     auto sig3 = std::move(sig3_res).value();
 
     ASSERT(engine.sign(id, authority_id3, sig3, 700));
@@ -354,7 +362,8 @@ static bool test_engine_sign_threshold_not_met()
 {
     auto& reg = CryptoRegistry::instance();
     auto crypto_res = reg.get_suite(kSuiteClassical);
-    if (!crypto_res) return false;
+    if (!crypto_res)
+        return false;
     const auto* crypto = crypto_res.value();
 
     // Create test authority keypairs
@@ -366,15 +375,19 @@ static bool test_engine_sign_threshold_not_met()
     auto kp1_res = crypto->signer.generate_keypair(rng);
     auto kp2_res = crypto->signer.generate_keypair(rng);
     auto kp3_res = crypto->signer.generate_keypair(rng);
-    if (!kp1_res || !kp2_res || !kp3_res) return false;
+    if (!kp1_res || !kp2_res || !kp3_res)
+        return false;
     auto kp1 = std::move(kp1_res).value();
     auto kp2 = std::move(kp2_res).value();
     auto kp3 = std::move(kp3_res).value();
 
     GovernanceEngine::AuthorityResolver resolver = [&](NodeID id) -> Result<BytesView> {
-        if (id == auth1) return BytesView(kp1.public_key);
-        if (id == auth2) return BytesView(kp2.public_key);
-        if (id == auth3) return BytesView(kp3.public_key);
+        if (id == auth1)
+            return BytesView(kp1.public_key);
+        if (id == auth2)
+            return BytesView(kp2.public_key);
+        if (id == auth3)
+            return BytesView(kp3.public_key);
         return SMO_ERR_GOVERNANCE(800, Error, NoRetry, GovernanceVote, "authority not found");
     };
 
@@ -398,7 +411,8 @@ static bool test_engine_sign_threshold_not_met()
     payload_prop1.signatures.clear();
     auto payload1 = payload_prop1.serialize();
     auto sig1_res = crypto->signer.sign(BytesView(payload1), BytesView(kp1.secret_key), rng);
-    if (!sig1_res) return false;
+    if (!sig1_res)
+        return false;
     ASSERT(engine.sign(id.value(), auth1, sig1_res.value(), 100));
 
     // Sign with auth2
@@ -406,7 +420,8 @@ static bool test_engine_sign_threshold_not_met()
     payload_prop2.signatures.clear();
     auto payload2 = payload_prop2.serialize();
     auto sig2_res = crypto->signer.sign(BytesView(payload2), BytesView(kp2.secret_key), rng);
-    if (!sig2_res) return false;
+    if (!sig2_res)
+        return false;
     ASSERT(engine.sign(id.value(), auth2, sig2_res.value(), 200));
 
     // Commit should fail — only 2/3
@@ -421,19 +436,22 @@ static bool test_engine_duplicate_signer()
 {
     auto& reg = CryptoRegistry::instance();
     auto crypto_res = reg.get_suite(kSuiteClassical);
-    if (!crypto_res) return false;
+    if (!crypto_res)
+        return false;
     const auto* crypto = crypto_res.value();
 
     // Create test authority keypair
     auto rng = crypto->default_rng();
     auto kp_res = crypto->signer.generate_keypair(rng);
-    if (!kp_res) return false;
+    if (!kp_res)
+        return false;
     auto kp = std::move(kp_res).value();
     NodeID authority_id = make_node_id(0x01);
 
     // Create authority resolver
     GovernanceEngine::AuthorityResolver resolver = [&](NodeID id) -> Result<BytesView> {
-        if (id == authority_id) return BytesView(kp.public_key);
+        if (id == authority_id)
+            return BytesView(kp.public_key);
         return SMO_ERR_GOVERNANCE(800, Error, NoRetry, GovernanceVote, "authority not found");
     };
 
@@ -456,12 +474,14 @@ static bool test_engine_duplicate_signer()
     auto payload = payload_prop.serialize();
 
     auto sig_res = crypto->signer.sign(BytesView(payload), BytesView(kp.secret_key), rng);
-    if (!sig_res) return false;
+    if (!sig_res)
+        return false;
     ASSERT(engine.sign(id.value(), authority_id, sig_res.value(), 100));
 
     // Same authority signs again — should fail
     auto sig_res2 = crypto->signer.sign(BytesView(payload), BytesView(kp.secret_key), rng);
-    if (!sig_res2) return false;
+    if (!sig_res2)
+        return false;
     auto res = engine.sign(id.value(), authority_id, sig_res2.value(), 200);
     ASSERT(!res);
 

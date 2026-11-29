@@ -130,7 +130,9 @@ static Result<Bytes> mock_kem_decapsulate(BytesView privkey, BytesView ciphertex
 
 static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView aad, BytesView pt)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     Bytes ct(pt.size() + 16);
     std::copy(pt.begin(), pt.end(), ct.begin());
     return ct;
@@ -138,9 +140,12 @@ static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView
 
 static Result<Bytes> mock_aead_decrypt(BytesView key, BytesView nonce, BytesView aad, BytesView ct)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     if (ct.size() < 16)
-        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None), "ct too short", __FILE__, __LINE__);
+        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None),
+                     "ct too short", __FILE__, __LINE__);
     return Bytes(ct.begin(), ct.end() - 16);
 }
 

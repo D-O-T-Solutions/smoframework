@@ -2,15 +2,16 @@
 
 #include <core/runtime/structured_logger.hpp>
 
-namespace { auto& LOG = smo::runtime::global_logger(); }
+namespace {
+    auto& LOG = smo::runtime::global_logger();
+}
 
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
 #include <thread>
 
-namespace smo::network
-{
+namespace smo::network {
     // =========================================================================
     // ConnectionManager implementation — Phase 2
     // -------------------------------------------------------------------------
@@ -26,13 +27,9 @@ namespace smo::network
     //      hooks rather than through this class's members.
     // =========================================================================
     ConnectionManager::ConnectionManager(Config config, AcceptFn accept, Hook on_secure)
-        : config_(std::move(config)),
-          accept_(std::move(accept)),
-          on_secure_(std::move(on_secure))
+        : config_(std::move(config)), accept_(std::move(accept)), on_secure_(std::move(on_secure))
     {
     }
-
-
 
     // One non-blocking accept attempt. Returns true if a session was accepted
     // (and handed to the plain or secure hook); false if nothing was waiting
@@ -57,8 +54,7 @@ namespace smo::network
         if (colon != std::string::npos)
         {
             remote_ep.host = remote_str.substr(0, colon);
-            remote_ep.port =
-                static_cast<uint16_t>(std::strtoul(remote_str.substr(colon + 1).c_str(), nullptr, 10));
+            remote_ep.port = static_cast<uint16_t>(std::strtoul(remote_str.substr(colon + 1).c_str(), nullptr, 10));
         }
         else
         {
@@ -81,11 +77,11 @@ namespace smo::network
         stop_requested_.store(true);
     }
 
-bool ConnectionManager::stop_requested() const
-{
-    return stop_requested_.load();
-}
+    bool ConnectionManager::stop_requested() const
+    {
+        return stop_requested_.load();
+    }
 
-ConnectionManager::~ConnectionManager() = default;
+    ConnectionManager::~ConnectionManager() = default;
 
 } // namespace smo::network

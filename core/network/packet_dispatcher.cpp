@@ -9,7 +9,7 @@
 
 namespace smo::network {
 
-using smo::Packet;
+    using smo::Packet;
 
     // Uses send_framed/recv_framed + packet AEAD (no inner FrameHeader, B5)
     class PacketSessionTransport final : public hl::Transport
@@ -17,10 +17,7 @@ using smo::Packet;
     public:
         PacketSessionTransport(SecureSession& sec, const hl::Endpoint& remote) : sec_(&sec), remote_(remote) {}
 
-        std::error_code listen(const hl::Endpoint&, hl::PacketHandler, hl::ErrorHandler) override
-        {
-            return {};
-        }
+        std::error_code listen(const hl::Endpoint&, hl::PacketHandler, hl::ErrorHandler) override { return {}; }
 
         std::error_code connect(const hl::Endpoint&) override { return {}; }
 
@@ -37,7 +34,11 @@ using smo::Packet;
             bool session_id_zero = true;
             for (uint8_t b : pkt.header.session_id)
             {
-                if (b != 0) { session_id_zero = false; break; }
+                if (b != 0)
+                {
+                    session_id_zero = false;
+                    break;
+                }
             }
             if (session_id_zero || pkt.header.nonce == 0)
             {
@@ -102,7 +103,11 @@ using smo::Packet;
                 bool session_id_zero = true;
                 for (uint8_t b : pkt.header.session_id)
                 {
-                    if (b != 0) { session_id_zero = false; break; }
+                    if (b != 0)
+                    {
+                        session_id_zero = false;
+                        break;
+                    }
                 }
                 if (session_id_zero)
                 {
@@ -308,7 +313,7 @@ using smo::Packet;
         {
             return SMO_ERR_PROTOCOL(604, Error, NoRetry, None,
                                     "Opcode not packet-capable: ns=" + std::to_string(pkt.header.ns) +
-                                    " mid=" + std::to_string(pkt.header.message_id));
+                                        " mid=" + std::to_string(pkt.header.message_id));
         }
 
         // 4. Look up session by session_id from packet header
@@ -325,7 +330,8 @@ using smo::Packet;
         uint64_t sequence = pkt.header.nonce;
         if (!session->security_state().rx_window.is_acceptable(sequence))
         {
-            return SMO_ERR_PROTOCOL(606, Error, NoRetry, None, "Replay window check failed for sequence " + std::to_string(sequence));
+            return SMO_ERR_PROTOCOL(606, Error, NoRetry, None,
+                                    "Replay window check failed for sequence " + std::to_string(sequence));
         }
 
         // 6. Open packet with AEAD (PacketRxKey)
@@ -338,7 +344,8 @@ using smo::Packet;
         // 7. Replay commit ONLY after AEAD success
         if (!session->security_state().rx_window.commit(sequence))
         {
-            return SMO_ERR_PROTOCOL(606, Error, NoRetry, None, "Replay commit failed for sequence " + std::to_string(sequence));
+            return SMO_ERR_PROTOCOL(606, Error, NoRetry, None,
+                                    "Replay commit failed for sequence " + std::to_string(sequence));
         }
 
         // 8. Node lifecycle state check (using mapped opcode)
@@ -354,8 +361,7 @@ using smo::Packet;
         auto it = handlers_.find(opcode_id);
         if (it == handlers_.end())
         {
-            return SMO_ERR_PROTOCOL(604, Error, NoRetry, None,
-                                    "No handler for opcode 0x" + std::to_string(opcode_id));
+            return SMO_ERR_PROTOCOL(604, Error, NoRetry, None, "No handler for opcode 0x" + std::to_string(opcode_id));
         }
 
         // 11. Create transport adapter for response (uses packet path)

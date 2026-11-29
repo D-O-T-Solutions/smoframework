@@ -1023,7 +1023,11 @@ namespace smo::join {
         resp.nonce = req.nonce;
         resp.certificate_pem = bytes_to_hex(cert.serialize_full());
         resp.mesh_id = token.mesh_id;
-        resp.capability_bitmap = req.capability_bitmap & (join::CAP_DELTA_SYNC | join::CAP_COMPRESSION | join::CAP_CRT | join::CAP_CONTRACT_SYNC | join::CAP_ANTI_ENTROPY | join::CAP_COMPRESSION_ZSTD | join::CAP_COMPRESSION_BROTLI | join::CAP_STREAM_CONTRACT | join::CAP_FILE_VAULT | join::CAP_GPU_COMPUTE | join::CAP_RUNTIME_NEGOTIATE | join::CAP_ICE_LITE);
+        resp.capability_bitmap =
+            req.capability_bitmap & (join::CAP_DELTA_SYNC | join::CAP_COMPRESSION | join::CAP_CRT |
+                                     join::CAP_CONTRACT_SYNC | join::CAP_ANTI_ENTROPY | join::CAP_COMPRESSION_ZSTD |
+                                     join::CAP_COMPRESSION_BROTLI | join::CAP_STREAM_CONTRACT | join::CAP_FILE_VAULT |
+                                     join::CAP_GPU_COMPUTE | join::CAP_RUNTIME_NEGOTIATE | join::CAP_ICE_LITE);
 
         // N4: Include authority's ICE candidates in response if client supports ICE
         if (req.capability_bitmap & join::CAP_ICE_LITE)

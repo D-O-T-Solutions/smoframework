@@ -50,7 +50,7 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a) != (b))                                                                                                \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -72,7 +72,7 @@ static int failures = 0;
     {                                                                                                                  \
         if (!((a) > (b)))                                                                                              \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s > %s\n", __FILE__, __LINE__, #a, #b);                         \
+            printf("\n    ASSERTION FAILED at %s:%d: %s > %s\n", __FILE__, __LINE__, #a, #b);                          \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -82,7 +82,7 @@ static int failures = 0;
     {                                                                                                                  \
         if (!((a) >= (b)))                                                                                             \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s >= %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s >= %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -92,16 +92,16 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a).size() != (b).size())                                                                                  \
         {                                                                                                              \
-            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n",                           \
-                   __FILE__, __LINE__, #a, (a).size(), #b, (b).size());                                                \
+            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n", __FILE__, __LINE__, #a,    \
+                   (a).size(), #b, (b).size());                                                                        \
             return false;                                                                                              \
         }                                                                                                              \
-        for (size_t i = 0; i < (a).size(); ++i)                                                                       \
+        for (size_t i = 0; i < (a).size(); ++i)                                                                        \
         {                                                                                                              \
             if ((a)[i] != (b)[i])                                                                                      \
             {                                                                                                          \
-                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n",                          \
-                       __FILE__, __LINE__, #a, i, (a)[i].c_str(), #b, i, (b)[i].c_str());                             \
+                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n", __FILE__, __LINE__, #a,   \
+                       i, (a)[i].c_str(), #b, i, (b)[i].c_str());                                                      \
                 return false;                                                                                          \
             }                                                                                                          \
         }                                                                                                              \
@@ -135,9 +135,9 @@ static EventRecord make_event(uint64_t seq, const std::string& exec_id, const st
     EventRecord e;
     e.sequence = seq;
     e.type = type;
-    e.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    e.timestamp_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     e.contract_id = contract_id;
     e.execution_id = exec_id;
     e.trace_id = trace_id;
@@ -165,9 +165,9 @@ static ExecutionRecord make_execution(const std::string& exec_id, const std::str
     r.policy_name = "default";
     r.control_level = 1;
     r.scope = 1;
-    r.created_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                       std::chrono::system_clock::now().time_since_epoch())
-                       .count();
+    r.created_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     r.started_ns = 0;
     r.completed_ns = 0;
     r.timeout_ns = 30'000'000'000;
@@ -294,8 +294,7 @@ static bool test_query_range()
     EventStore store(config);
     ASSERT(store.open());
 
-    auto now = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                   std::chrono::system_clock::now().time_since_epoch())
+    auto now = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
                    .count();
     store.append(make_event(0, "exec1", "trace1", "contract1", EventType::Created));
     std::this_thread::sleep_for(std::chrono::milliseconds(10));

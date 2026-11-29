@@ -1,16 +1,15 @@
 #pragma once
 
-#include <core/errors/error.hpp>              // smo::Result
-#include <core/transport/transport.hpp>       // smo::SessionPtr, smo::Endpoint
-#include <core/types.hpp>                     // smo::Bytes
+#include <core/errors/error.hpp>        // smo::Result
+#include <core/transport/transport.hpp> // smo::SessionPtr, smo::Endpoint
+#include <core/types.hpp>               // smo::Bytes
 
 #include <atomic>
 #include <functional>
 #include <memory>
 #include <string>
 
-namespace smo::network
-{
+namespace smo::network {
 
     // =========================================================================
     // UdpServer — UDP datagram read-loop owner (Phase 3)
@@ -31,8 +30,7 @@ namespace smo::network
         };
 
         using RecvFn = std::function<smo::Result<smo::SessionPtr>()>;
-        using Hook   = std::function<smo::Result<void>(smo::SessionPtr&,
-                                                       const smo::Endpoint&)>;
+        using Hook = std::function<smo::Result<void>(smo::SessionPtr&, const smo::Endpoint&)>;
 
         UdpServer(Config config, RecvFn recv_fn, Hook on_datagram);
         ~UdpServer();

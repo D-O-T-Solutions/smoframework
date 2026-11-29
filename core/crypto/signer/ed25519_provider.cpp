@@ -38,8 +38,7 @@ namespace smo {
         {
             if (seed.size() != 32)
             {
-                return SMO_ERR_CRYPTO(172, Error, NoRetry, ManualIntervention,
-                                      "Ed25519 seed must be 32 bytes");
+                return SMO_ERR_CRYPTO(172, Error, NoRetry, ManualIntervention, "Ed25519 seed must be 32 bytes");
             }
 
             Bytes public_key(32);

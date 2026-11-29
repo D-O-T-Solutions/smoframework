@@ -23,7 +23,7 @@ namespace smo::bootstrap {
         constexpr uint64_t K_RESP_SNAPSHOT = 3;
     } // namespace
 
-namespace hl = smo::network::hl;
+    namespace hl = smo::network::hl;
 
     // ── BootstrapRequest ──────────────────────────────────────────────────
 
@@ -179,10 +179,10 @@ namespace hl = smo::network::hl;
 
     // ── Handler ───────────────────────────────────────────────────────────
 
-Result<BootstrapResponse> handle_bootstrap_request(const BootstrapRequest& req, MeshManager& mesh_mgr,
-                                                   authority::MeshAuthority& authority,
-                                                   GovernanceEngine* governance, recovery::CRL* crl,
-                                                   mesh::MeshFsm* mesh_fsm)
+    Result<BootstrapResponse> handle_bootstrap_request(const BootstrapRequest& req, MeshManager& mesh_mgr,
+                                                       authority::MeshAuthority& authority,
+                                                       GovernanceEngine* governance, recovery::CRL* crl,
+                                                       mesh::MeshFsm* mesh_fsm)
     {
         BootstrapResponse resp;
         resp.version = kProtocolVersion;
@@ -323,45 +323,44 @@ Result<BootstrapResponse> handle_bootstrap_request(const BootstrapRequest& req, 
         return resp;
     }
 
-// ── Dispatcher registration ──────────────────────────────────────────
+    // ── Dispatcher registration ──────────────────────────────────────────
 
     void register_bootstrap_handler(network::PacketDispatcher& dispatcher, MeshManager& mesh_mgr,
                                     authority::MeshAuthority& authority, GovernanceEngine* governance,
-                                    recovery::CRL* crl, hl::Transport* transport,
-                                    mesh::MeshFsm* mesh_fsm = nullptr)
+                                    recovery::CRL* crl, hl::Transport* transport, mesh::MeshFsm* mesh_fsm = nullptr)
     {
-        dispatcher.register_handler(kOpcodeBootstrapRequest,
-                                    [&mesh_mgr, &authority, governance, crl, mesh_fsm](Packet&& pkt, const smo::Endpoint& remote,
-                                                                                         hl::Transport& t) -> Result<void> {
-                                        (void)remote;
-                                        auto req = BootstrapRequest::decode_cbor(pkt.payload);
-                                        if (!req)
-                                            return req.error();
+        dispatcher.register_handler(
+            kOpcodeBootstrapRequest,
+            [&mesh_mgr, &authority, governance, crl, mesh_fsm](Packet&& pkt, const smo::Endpoint& remote,
+                                                               hl::Transport& t) -> Result<void> {
+                (void)remote;
+                auto req = BootstrapRequest::decode_cbor(pkt.payload);
+                if (!req)
+                    return req.error();
 
-                                        auto resp =
-                                            handle_bootstrap_request(req.value(), mesh_mgr, authority, governance, crl, mesh_fsm);
-                                        if (!resp)
-                                            return resp.error();
+                auto resp = handle_bootstrap_request(req.value(), mesh_mgr, authority, governance, crl, mesh_fsm);
+                if (!resp)
+                    return resp.error();
 
-                                        auto resp_bytes = resp.value().encode_cbor();
+                auto resp_bytes = resp.value().encode_cbor();
 
-                                        Packet resp_pkt;
-                                        resp_pkt.header.protocol_version = kPacketProtocolVersion;
-                                        resp_pkt.opcode_id = kOpcodeBootstrapResponse;
-                                        resp_pkt.session_id() = pkt.session_id();
-                                        resp_pkt.intent_id = pkt.intent_id;
-                                        resp_pkt.timestamp() = pkt.timestamp();
-                                        resp_pkt.header.nonce = pkt.header.nonce;
-                                        resp_pkt.payload = std::move(resp_bytes);
+                Packet resp_pkt;
+                resp_pkt.header.protocol_version = kPacketProtocolVersion;
+                resp_pkt.opcode_id = kOpcodeBootstrapResponse;
+                resp_pkt.session_id() = pkt.session_id();
+                resp_pkt.intent_id = pkt.intent_id;
+                resp_pkt.timestamp() = pkt.timestamp();
+                resp_pkt.header.nonce = pkt.header.nonce;
+                resp_pkt.payload = std::move(resp_bytes);
 
-                                        std::error_code ec = t.send(std::move(resp_pkt), static_cast<const hl::Endpoint&>(remote));
-                                        if (ec)
-                                        {
-                                            return SMO_ERR_TRANSPORT(static_cast<int>(ec.value()), Error, RetrySafe,
-                                                                     None, "Failed to send bootstrap response");
-                                        }
-                                        return {};
-                                    });
+                std::error_code ec = t.send(std::move(resp_pkt), static_cast<const hl::Endpoint&>(remote));
+                if (ec)
+                {
+                    return SMO_ERR_TRANSPORT(static_cast<int>(ec.value()), Error, RetrySafe, None,
+                                             "Failed to send bootstrap response");
+                }
+                return {};
+            });
 
         (void)transport;
     }

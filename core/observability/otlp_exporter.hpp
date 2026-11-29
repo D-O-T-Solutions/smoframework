@@ -74,9 +74,7 @@ namespace smo::observability {
     {
         static OtlpExporter* exporter = nullptr;
         static std::once_flag init_flag;
-        std::call_once(init_flag, []() {
-            exporter = new OtlpExporter(OtlpExporter::Config{});
-        });
+        std::call_once(init_flag, []() { exporter = new OtlpExporter(OtlpExporter::Config{}); });
         return *exporter;
     }
 
@@ -85,9 +83,7 @@ namespace smo::observability {
     {
         static OtlpExporter* exporter = nullptr;
         static std::once_flag init_flag;
-        std::call_once(init_flag, [&config]() {
-            exporter = new OtlpExporter(config);
-        });
+        std::call_once(init_flag, [&config]() { exporter = new OtlpExporter(config); });
     }
 
 } // namespace smo::observability

@@ -153,9 +153,9 @@ namespace smo::runtime {
                 if (it != async_executions_.end())
                 {
                     it->second->result = result;
-                    it->second->completed_at_ns =
-                        std::chrono::duration_cast<std::chrono::nanoseconds>(
-                            std::chrono::steady_clock::now().time_since_epoch()).count();
+                    it->second->completed_at_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                                      std::chrono::steady_clock::now().time_since_epoch())
+                                                      .count();
                     if (result.status == RuntimeResult::Status::Success)
                     {
                         it->second->state = AsyncExecution::State::Completed;
@@ -202,9 +202,9 @@ namespace smo::runtime {
                     it->second->result = exec_result.value();
                     it->second->result.execution_id = execution_id;
                     it->second->state = AsyncExecution::State::Completed;
-                    it->second->completed_at_ns =
-                        std::chrono::duration_cast<std::chrono::nanoseconds>(
-                            std::chrono::steady_clock::now().time_since_epoch()).count();
+                    it->second->completed_at_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                                      std::chrono::steady_clock::now().time_since_epoch())
+                                                      .count();
                 }
             }
             promise->set_value(exec_result.value());
@@ -223,7 +223,8 @@ namespace smo::runtime {
             auto it = async_executions_.find(execution_id);
             if (it == async_executions_.end())
             {
-                return Result<RuntimeResult>(static_cast<Error>(RuntimeError::not_found("async execution not found: " + execution_id)));
+                return Result<RuntimeResult>(
+                    static_cast<Error>(RuntimeError::not_found("async execution not found: " + execution_id)));
             }
             async_exec = it->second.get();
         }
@@ -256,12 +257,12 @@ namespace smo::runtime {
         auto it = async_executions_.find(execution_id);
         if (it == async_executions_.end())
         {
-            return Result<void>(static_cast<Error>(RuntimeError::not_found("async execution not found: " + execution_id)));
+            return Result<void>(
+                static_cast<Error>(RuntimeError::not_found("async execution not found: " + execution_id)));
         }
 
         auto& exec = *it->second;
-        if (exec.state == AsyncExecution::State::Completed ||
-            exec.state == AsyncExecution::State::Failed ||
+        if (exec.state == AsyncExecution::State::Completed || exec.state == AsyncExecution::State::Failed ||
             exec.state == AsyncExecution::State::Cancelled)
         {
             return Result<void>(static_cast<Error>(RuntimeError::internal("execution already in terminal state")));
@@ -269,7 +270,8 @@ namespace smo::runtime {
 
         exec.state = AsyncExecution::State::Cancelled;
         exec.completed_at_ns =
-            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count();
 
         // Note: We can't actually cancel a running std::future/task in C++ without
         // cooperative cancellation. The task will complete but its result will be ignored.
@@ -284,7 +286,8 @@ namespace smo::runtime {
         auto it = async_executions_.find(execution_id);
         if (it == async_executions_.end())
         {
-            return Result<AsyncExecution::State>(static_cast<Error>(RuntimeError::not_found("async execution not found: " + execution_id)));
+            return Result<AsyncExecution::State>(
+                static_cast<Error>(RuntimeError::not_found("async execution not found: " + execution_id)));
         }
         return it->second->state;
     }

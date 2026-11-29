@@ -56,12 +56,11 @@ namespace smo {
         struct termios orig_termios_;
 
         static constexpr const char* kCommands_[] = {
-            "ls",      "cd",      "pwd",      "info",    "exec",       "ping",     "ps",      "kill",
-            "top",     "deploy",  "undeploy", "status",  "history",    "trace",    "select",  "use",
-            "policy",  "control", "mesh",     "genesis", "governance", "recovery", "connect", "disconnect",
-            "context", "help",    "exit",     "quit",    "clear",      "get",      "put",     "sync",
-            "cat",     "echo",    "touch",    "mkdir",   "rm",         "cp",       "mv",      "stat",
-            nullptr};
+            "ls",     "cd",       "pwd",        "info",     "exec",    "ping",       "ps",      "kill",   "top",
+            "deploy", "undeploy", "status",     "history",  "trace",   "select",     "use",     "policy", "control",
+            "mesh",   "genesis",  "governance", "recovery", "connect", "disconnect", "context", "help",   "exit",
+            "quit",   "clear",    "get",        "put",      "sync",    "cat",        "echo",    "touch",  "mkdir",
+            "rm",     "cp",       "mv",         "stat",     nullptr};
 
         Impl() { parser_ = std::make_unique<IntentParser>(); }
 
@@ -361,7 +360,8 @@ namespace smo {
                        "    Show recovery status\n"
                        "  recovery split --threshold M --shares N --output FILE --mesh ID --passphrases P1,P2,...\n"
                        "    Split root key into M-of-N Shamir shares\n"
-                       "  recovery combine --input SHARE1.pkg SHARE2.pkg ... --output root.key --passphrases 1:P1,2:P2,...\n"
+                       "  recovery combine --input SHARE1.pkg SHARE2.pkg ... --output root.key --passphrases "
+                       "1:P1,2:P2,...\n"
                        "    Combine M shares to recover root key\n\n"
                        "Split flags:\n"
                        "  --threshold M      Minimum shares to recover (M)\n"
@@ -373,10 +373,10 @@ namespace smo {
                        "  --input FILE1 FILE2...  Input share package files\n"
                        "  --output FILE      Output root private key file\n"
                        "  --passphrases I1:P1,I2:P2...  Shareholder index:passphrase pairs\n";
-                return "Usage:\n"
-                       "  governance propose <action> [--tier membership|constitution]\n"
-                       "  governance list\n"
-                       "  governance status\n";
+            return "Usage:\n"
+                   "  governance propose <action> [--tier membership|constitution]\n"
+                   "  governance list\n"
+                   "  governance status\n";
             return parser_->generate_usage(cmd);
         }
 
@@ -709,9 +709,8 @@ namespace smo {
                 auto sel = context_.get_selection();
                 if (sel)
                 {
-                    std::cerr
-                        << "Filesystem operation requires an active session for the selected nodes. "
-                           "Use 'connect <host>:<port>' first.\n";
+                    std::cerr << "Filesystem operation requires an active session for the selected nodes. "
+                                 "Use 'connect <host>:<port>' first.\n";
                     return 1;
                 }
                 return handle_local_filesystem(intent);
@@ -744,9 +743,8 @@ namespace smo {
                 auto sel = context_.get_selection();
                 if (sel)
                 {
-                    std::cerr
-                        << "Process operation requires an active session for the selected nodes. "
-                           "Use 'connect <host>:<port>' first.\n";
+                    std::cerr << "Process operation requires an active session for the selected nodes. "
+                                 "Use 'connect <host>:<port>' first.\n";
                     return 1;
                 }
                 return handle_local_process(intent);
@@ -1604,19 +1602,18 @@ namespace smo {
 
                 // ── Real GenesisCryptoProvider (RecoveryDomain: Argon2id + AES-256-GCM) ──
                 smo::genesis::GenesisCryptoProvider crypto_provider;
-                crypto_provider.encrypt_keypair =
-                    [crypto, &rng, mesh_id = name](BytesView plaintext, const std::string& passphrase,
-                                                   BytesView aad) -> Result<Bytes> {
-                        // P0-EX: dedicated recovery domain — Argon2id (Monocypher)
-                        // + AES-256-GCM (OpenSSL EVP via RecoveryCryptoProvider).
-                        // No suite AEAD (XChaCha20) here (SPEC §7.8, §26.3).
-                        (void)crypto;
-                        smo::kdf::Argon2idParams params;
-                        return smo::crypto::RecoveryCryptoProvider::seal(
-                            plaintext, aad,
-                            BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()),
-                            params, rng);
-                    };
+                crypto_provider.encrypt_keypair = [crypto, &rng, mesh_id = name](BytesView plaintext,
+                                                                                 const std::string& passphrase,
+                                                                                 BytesView aad) -> Result<Bytes> {
+                    // P0-EX: dedicated recovery domain — Argon2id (Monocypher)
+                    // + AES-256-GCM (OpenSSL EVP via RecoveryCryptoProvider).
+                    // No suite AEAD (XChaCha20) here (SPEC §7.8, §26.3).
+                    (void)crypto;
+                    smo::kdf::Argon2idParams params;
+                    return smo::crypto::RecoveryCryptoProvider::seal(
+                        plaintext, aad,
+                        BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()), params, rng);
+                };
                 crypto_provider.verify = [crypto](BytesView data, BytesView sig, BytesView pubkey) -> Result<bool> {
                     return crypto->signer.verify(data, sig, pubkey);
                 };
@@ -2017,7 +2014,8 @@ namespace smo {
             std::cout << "  recovery force --passphrase PHRASE\n";
             std::cout << "  recovery status\n";
             std::cout << "  recovery split --threshold M --shares N --output FILE --passphrases PASS1,PASS2,...\n";
-            std::cout << "  recovery combine --input SHARE1.pkg SHARE2.pkg ... --output root.key --passphrases PASS1,PASS2,...\n";
+            std::cout << "  recovery combine --input SHARE1.pkg SHARE2.pkg ... --output root.key --passphrases "
+                         "PASS1,PASS2,...\n";
             return 0;
         }
 
@@ -2032,8 +2030,15 @@ namespace smo {
 
             if (intent.flags.count("threshold"))
             {
-                try { threshold = static_cast<uint8_t>(std::stoi(intent.flags.at("threshold"))); }
-                catch (...) { std::cerr << "Invalid threshold value\n"; return 1; }
+                try
+                {
+                    threshold = static_cast<uint8_t>(std::stoi(intent.flags.at("threshold")));
+                }
+                catch (...)
+                {
+                    std::cerr << "Invalid threshold value\n";
+                    return 1;
+                }
             }
             else
             {
@@ -2043,8 +2048,15 @@ namespace smo {
 
             if (intent.flags.count("shares"))
             {
-                try { total_shares = static_cast<uint8_t>(std::stoi(intent.flags.at("shares"))); }
-                catch (...) { std::cerr << "Invalid shares value\n"; return 1; }
+                try
+                {
+                    total_shares = static_cast<uint8_t>(std::stoi(intent.flags.at("shares")));
+                }
+                catch (...)
+                {
+                    std::cerr << "Invalid shares value\n";
+                    return 1;
+                }
             }
             else
             {
@@ -2093,7 +2105,8 @@ namespace smo {
 
             if (passphrases.size() != total_shares)
             {
-                std::cerr << "Passphrase count (" << passphrases.size() << ") must equal total_shares (" << static_cast<int>(total_shares) << ")\n";
+                std::cerr << "Passphrase count (" << passphrases.size() << ") must equal total_shares ("
+                          << static_cast<int>(total_shares) << ")\n";
                 return 1;
             }
 
@@ -2127,7 +2140,8 @@ namespace smo {
                     std::cerr << "Failed to read root key files\n";
                     return 1;
                 }
-                keypair.secret_key.assign((std::istreambuf_iterator<char>(priv_file)), std::istreambuf_iterator<char>());
+                keypair.secret_key.assign((std::istreambuf_iterator<char>(priv_file)),
+                                          std::istreambuf_iterator<char>());
                 keypair.public_key.assign((std::istreambuf_iterator<char>(pub_file)), std::istreambuf_iterator<char>());
             }
             else
@@ -2159,7 +2173,8 @@ namespace smo {
                 return 1;
             }
             auto rng = crypto->default_rng();
-            auto pkg_res = smo::genesis::RecoveryPackageV2::create(mesh_id, keypair, threshold, total_shares, params, passphrases, rng);
+            auto pkg_res = smo::genesis::RecoveryPackageV2::create(mesh_id, keypair, threshold, total_shares, params,
+                                                                   passphrases, rng);
             if (!pkg_res)
             {
                 std::cerr << "Failed to create recovery package: " << pkg_res.error().message << "\n";
@@ -2186,7 +2201,8 @@ namespace smo {
 
             std::cout << "Recovery package created: " << output_file << "\n";
             std::cout << "  Mesh ID: " << mesh_id << "\n";
-            std::cout << "  Threshold: " << static_cast<int>(threshold) << " of " << static_cast<int>(total_shares) << " shares\n";
+            std::cout << "  Threshold: " << static_cast<int>(threshold) << " of " << static_cast<int>(total_shares)
+                      << " shares\n";
             std::cout << "  Root public key: " << bytes_to_hex(keypair.public_key).substr(0, 16) << "...\n";
 
             return 0;
@@ -2350,7 +2366,8 @@ namespace smo {
 
             std::cout << "Root key recovered: " << output_file << "\n";
             std::cout << "  Public key: " << bytes_to_hex(keypair.public_key).substr(0, 16) << "...\n";
-            std::cout << "  Used " << passphrases.size() << " shares (threshold: " << static_cast<int>(merged_pkg.threshold) << ")\n";
+            std::cout << "  Used " << passphrases.size()
+                      << " shares (threshold: " << static_cast<int>(merged_pkg.threshold) << ")\n";
 
             return 0;
         }
@@ -2791,7 +2808,8 @@ namespace smo {
                 fs::copy(arg(0), arg(1), opts, ec);
                 if (ec)
                 {
-                    std::cerr << "Error: cannot copy '" << arg(0) << "' -> '" << arg(1) << "': " << ec.message() << "\n";
+                    std::cerr << "Error: cannot copy '" << arg(0) << "' -> '" << arg(1) << "': " << ec.message()
+                              << "\n";
                     return 1;
                 }
                 return 0;
@@ -2803,7 +2821,8 @@ namespace smo {
                 fs::rename(arg(0), arg(1), ec);
                 if (ec)
                 {
-                    std::cerr << "Error: cannot move '" << arg(0) << "' -> '" << arg(1) << "': " << ec.message() << "\n";
+                    std::cerr << "Error: cannot move '" << arg(0) << "' -> '" << arg(1) << "': " << ec.message()
+                              << "\n";
                     return 1;
                 }
                 return 0;
@@ -2988,7 +3007,8 @@ namespace smo {
             if (cmd == "ps")
             {
                 std::cout << std::left << std::setw(8) << "PID" << std::setw(8) << "PPID" << std::setw(10) << "USER"
-                          << std::setw(6) << "STAT" << "COMMAND\n";
+                          << std::setw(6) << "STAT"
+                          << "COMMAND\n";
                 for (long pid : numeric_proc_pids())
                 {
                     LocalProcStat st;
@@ -3054,9 +3074,8 @@ namespace smo {
                     e.ticks = st.utime + st.stime;
                     entries.push_back(std::move(e));
                 }
-                std::sort(entries.begin(), entries.end(), [](const TopEntry& a, const TopEntry& b) {
-                    return a.ticks > b.ticks;
-                });
+                std::sort(entries.begin(), entries.end(),
+                          [](const TopEntry& a, const TopEntry& b) { return a.ticks > b.ticks; });
                 std::cout << "PID     PPID    STAT  TICKS     COMMAND\n";
                 const size_t limit = std::min<size_t>(10, entries.size());
                 for (size_t i = 0; i < limit; ++i)

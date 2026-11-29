@@ -49,7 +49,7 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a) != (b))                                                                                                \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -71,16 +71,16 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a).size() != (b).size())                                                                                  \
         {                                                                                                              \
-            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n",                           \
-                   __FILE__, __LINE__, #a, (a).size(), #b, (b).size());                                                \
+            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n", __FILE__, __LINE__, #a,    \
+                   (a).size(), #b, (b).size());                                                                        \
             return false;                                                                                              \
         }                                                                                                              \
-        for (size_t i = 0; i < (a).size(); ++i)                                                                       \
+        for (size_t i = 0; i < (a).size(); ++i)                                                                        \
         {                                                                                                              \
             if ((a)[i] != (b)[i])                                                                                      \
             {                                                                                                          \
-                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n",                          \
-                       __FILE__, __LINE__, #a, i, (a)[i].c_str(), #b, i, (b)[i].c_str());                             \
+                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n", __FILE__, __LINE__, #a,   \
+                       i, (a)[i].c_str(), #b, i, (b)[i].c_str());                                                      \
                 return false;                                                                                          \
             }                                                                                                          \
         }                                                                                                              \
@@ -90,9 +90,9 @@ static int failures = 0;
 // Helpers
 // ==========================================================================
 
-static ExecutionContext make_context(const std::string& contract_id = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-                                     const std::string& execution_id = "",
-                                     const std::string& trace_id = "trace1")
+static ExecutionContext
+make_context(const std::string& contract_id = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+             const std::string& execution_id = "", const std::string& trace_id = "trace1")
 {
     ExecutionContext ctx;
     ctx.contract_id = ContractID{}; // Will be overwritten
@@ -231,7 +231,8 @@ static bool test_get_result()
     auto result = engine.get_result("exec_result_test");
     ASSERT(result);
     ASSERT_STREQ(result.value().execution_id.c_str(), "exec_result_test");
-    ASSERT_STREQ(result.value().contract_id.c_str(), "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+    ASSERT_STREQ(result.value().contract_id.c_str(),
+                 "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
     ASSERT_STREQ(result.value().trace_id.c_str(), "trace1");
     ASSERT_STREQ(result.value().status.c_str(), "created");
     ASSERT_EQ(result.value().retry_count, 0);

@@ -52,7 +52,7 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a) != (b))                                                                                                \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -74,16 +74,16 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a).size() != (b).size())                                                                                  \
         {                                                                                                              \
-            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n",                           \
-                   __FILE__, __LINE__, #a, (a).size(), #b, (b).size());                                                \
+            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n", __FILE__, __LINE__, #a,    \
+                   (a).size(), #b, (b).size());                                                                        \
             return false;                                                                                              \
         }                                                                                                              \
-        for (size_t i = 0; i < (a).size(); ++i)                                                                       \
+        for (size_t i = 0; i < (a).size(); ++i)                                                                        \
         {                                                                                                              \
             if ((a)[i] != (b)[i])                                                                                      \
             {                                                                                                          \
-                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n",                          \
-                       __FILE__, __LINE__, #a, i, (a)[i].c_str(), #b, i, (b)[i].c_str());                             \
+                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n", __FILE__, __LINE__, #a,   \
+                       i, (a)[i].c_str(), #b, i, (b)[i].c_str());                                                      \
                 return false;                                                                                          \
             }                                                                                                          \
         }                                                                                                              \
@@ -94,7 +94,7 @@ static int failures = 0;
     {                                                                                                                  \
         if (!((a) >= (b)))                                                                                             \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s >= %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s >= %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -128,7 +128,7 @@ static bool test_retry_engine_custom_policy()
 {
     RetryPolicy policy;
     policy.max_attempts = 5;
-    policy.base_delay_ns = 100'000'000; // 100ms
+    policy.base_delay_ns = 100'000'000;  // 100ms
     policy.max_delay_ns = 1'000'000'000; // 1s
     policy.backoff_multiplier = 2.0;
     policy.jitter_factor = 0.0; // No jitter for deterministic test
@@ -175,12 +175,14 @@ static bool test_retry_engine_execute_with_retry_success()
     RetryEngine engine(policy);
 
     int attempt_count = 0;
-    auto result = engine.execute_with_retry([&]() -> Result<std::string> {
-        ++attempt_count;
-        if (attempt_count >= 2)
-            return std::string("success");
-        return SMO_ERR_RUNTIME(1001, Error, RetrySafe, RetryOperation, "temporary error");
-    }, "test_context");
+    auto result = engine.execute_with_retry(
+        [&]() -> Result<std::string> {
+            ++attempt_count;
+            if (attempt_count >= 2)
+                return std::string("success");
+            return SMO_ERR_RUNTIME(1001, Error, RetrySafe, RetryOperation, "temporary error");
+        },
+        "test_context");
 
     ASSERT(result);
     ASSERT_STREQ(result.value().c_str(), "success");
@@ -198,10 +200,12 @@ static bool test_retry_engine_execute_with_retry_max_exceeded()
     RetryEngine engine(policy);
 
     int attempt_count = 0;
-    auto result = engine.execute_with_retry([&]() -> Result<std::string> {
-        ++attempt_count;
-        return SMO_ERR_RUNTIME(1001, Error, RetrySafe, RetryOperation, "always fails");
-    }, "test_context");
+    auto result = engine.execute_with_retry(
+        [&]() -> Result<std::string> {
+            ++attempt_count;
+            return SMO_ERR_RUNTIME(1001, Error, RetrySafe, RetryOperation, "always fails");
+        },
+        "test_context");
 
     ASSERT(!result);
     ASSERT_EQ(attempt_count, 3);
@@ -219,10 +223,12 @@ static bool test_retry_engine_execute_with_retry_non_retryable()
     RetryEngine engine(policy);
 
     int attempt_count = 0;
-    auto result = engine.execute_with_retry([&]() -> Result<std::string> {
-        ++attempt_count;
-        return SMO_ERR_RUNTIME(9999, Error, NoRetry, None, "permanent error");
-    }, "test_context");
+    auto result = engine.execute_with_retry(
+        [&]() -> Result<std::string> {
+            ++attempt_count;
+            return SMO_ERR_RUNTIME(9999, Error, NoRetry, None, "permanent error");
+        },
+        "test_context");
 
     ASSERT(!result);
     ASSERT_EQ(attempt_count, 1); // Should not retry non-retryable errors

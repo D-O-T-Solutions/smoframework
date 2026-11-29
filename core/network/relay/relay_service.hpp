@@ -19,9 +19,9 @@ namespace smo::network::relay {
     // Relay session state for a single peer
     struct RelaySession
     {
-        NodeID peer_id;               // Target peer
-        NodeID relay_node_id;         // Relay node (with relay:true capability)
-        Endpoint relay_endpoint;      // Relay node's endpoint (TCP)
+        NodeID peer_id;          // Target peer
+        NodeID relay_node_id;    // Relay node (with relay:true capability)
+        Endpoint relay_endpoint; // Relay node's endpoint (TCP)
         int64_t created_at_ns = 0;
         int64_t last_activity_ns = 0;
         uint64_t bytes_forwarded = 0;
@@ -34,7 +34,7 @@ namespace smo::network::relay {
         struct Config
         {
             uint64_t bandwidth_bps_per_peer = 1'000'000; // 1 Mbps default
-            uint32_t session_timeout_ms = 300000;         // 5 min default
+            uint32_t session_timeout_ms = 300000;        // 5 min default
             uint32_t max_sessions = 100;
         };
 

@@ -90,9 +90,8 @@ static KeyPair make_identity()
 
 static Bytes make_cert_blob(BytesView subject_pk, const std::string& mesh, uint64_t epoch = 1)
 {
-    const auto now = std::chrono::duration_cast<std::chrono::seconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    const auto now =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 
     Certificate cert;
     cert.mesh_id.assign(mesh.begin(), mesh.end());
@@ -170,13 +169,9 @@ struct SessionPair
 };
 
 // Helper to create a test mesh with authority
-static bool setup_test_mesh(const std::string& test_name,
-                            const std::string& base_data_dir,
-                            MeshManager& mesh_mgr,
-                            authority::MeshAuthority& authority,
-                            std::unique_ptr<join::JoinService>& join_svc,
-                            std::shared_ptr<MeshContext>& mesh_ctx_out,
-                            std::string& mesh_id_out)
+static bool setup_test_mesh(const std::string& test_name, const std::string& base_data_dir, MeshManager& mesh_mgr,
+                            authority::MeshAuthority& authority, std::unique_ptr<join::JoinService>& join_svc,
+                            std::shared_ptr<MeshContext>& mesh_ctx_out, std::string& mesh_id_out)
 {
     MeshConfig mesh_cfg;
     mesh_cfg.display_name = test_name;
@@ -277,18 +272,13 @@ static bool test_join_request_verify_token_issue_cert()
     auto issuer_kp = suite1().signer.generate_keypair(rng);
     ASSERT(issuer_kp);
 
-    auto token_result = enroll::generate_token(
-        mesh_id,
-        1, // mesh_epoch
-        static_cast<int>(kSuitePurePQC),
-        mesh_ctx->config.bootstrap_endpoints,
-        admission,
-        0, // no expiry
-        "authority:" + bytes_to_hex(issuer_kp.value().public_key).substr(0, 16),
-        suite1().signer,
-        BytesView(issuer_kp.value().secret_key),
-        rng
-    );
+    auto token_result =
+        enroll::generate_token(mesh_id,
+                               1, // mesh_epoch
+                               static_cast<int>(kSuitePurePQC), mesh_ctx->config.bootstrap_endpoints, admission,
+                               0, // no expiry
+                               "authority:" + bytes_to_hex(issuer_kp.value().public_key).substr(0, 16), suite1().signer,
+                               BytesView(issuer_kp.value().secret_key), rng);
 
     if (!token_result)
     {
@@ -305,7 +295,8 @@ static bool test_join_request_verify_token_issue_cert()
     ASSERT(parsed.value().mesh_id == mesh_id);
 
     // Verify token signature
-    auto validate = enroll::validate_token(parsed.value(), suite1().signer, issuer_kp.value().public_key, suite1().hash);
+    auto validate =
+        enroll::validate_token(parsed.value(), suite1().signer, issuer_kp.value().public_key, suite1().hash);
     ASSERT(validate);
 
     // Create a CSR for a new node
@@ -316,9 +307,8 @@ static bool test_join_request_verify_token_issue_cert()
     csr.display_name = "test-node";
     csr.platform = "linux";
     csr.version = "0.1.0";
-    csr.timestamp = std::chrono::duration_cast<std::chrono::seconds>(
-                        std::chrono::system_clock::now().time_since_epoch())
-                        .count();
+    csr.timestamp =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     csr.old_cert_hash = Bytes(32, 0);
 
     auto csr_body = csr.serialize_body();
@@ -334,7 +324,8 @@ static bool test_join_request_verify_token_issue_cert()
     req.nonce.fill(0);
     rng.fill(BytesMutView(req.nonce.data(), req.nonce.size()));
 
-    auto hash_result = suite1().hash.hash(BytesView(reinterpret_cast<const uint8_t*>(req.csr_pem.data()), req.csr_pem.size()));
+    auto hash_result =
+        suite1().hash.hash(BytesView(reinterpret_cast<const uint8_t*>(req.csr_pem.data()), req.csr_pem.size()));
     ASSERT(hash_result);
     req.csr_hash = std::move(hash_result.value());
 
@@ -490,18 +481,12 @@ static bool test_e2e_fresh_node_join_session()
     auto issuer_kp = suite1().signer.generate_keypair(rng);
     ASSERT(issuer_kp);
 
-    auto token_result = enroll::generate_token(
-        mesh_id,
-        1, // mesh_epoch
-        static_cast<int>(kSuitePurePQC),
-        mesh_ctx->config.bootstrap_endpoints,
-        admission,
-        0,
-        "authority:" + bytes_to_hex(issuer_kp.value().public_key).substr(0, 16),
-        suite1().signer,
-        BytesView(issuer_kp.value().secret_key),
-        rng
-    );
+    auto token_result =
+        enroll::generate_token(mesh_id,
+                               1, // mesh_epoch
+                               static_cast<int>(kSuitePurePQC), mesh_ctx->config.bootstrap_endpoints, admission, 0,
+                               "authority:" + bytes_to_hex(issuer_kp.value().public_key).substr(0, 16), suite1().signer,
+                               BytesView(issuer_kp.value().secret_key), rng);
 
     if (!token_result)
     {
@@ -516,7 +501,8 @@ static bool test_e2e_fresh_node_join_session()
     auto parsed = enroll::parse_token(token_wire);
     ASSERT(parsed);
 
-    auto validate = enroll::validate_token(parsed.value(), suite1().signer, issuer_kp.value().public_key, suite1().hash);
+    auto validate =
+        enroll::validate_token(parsed.value(), suite1().signer, issuer_kp.value().public_key, suite1().hash);
     ASSERT(validate);
 
     // --- Node side: create CSR and send JOIN_REQUEST ---
@@ -527,9 +513,8 @@ static bool test_e2e_fresh_node_join_session()
     csr.display_name = "e2e-test-node";
     csr.platform = "linux";
     csr.version = "0.1.0";
-    csr.timestamp = std::chrono::duration_cast<std::chrono::seconds>(
-                        std::chrono::system_clock::now().time_since_epoch())
-                        .count();
+    csr.timestamp =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     csr.old_cert_hash = Bytes(32, 0);
 
     auto csr_body = csr.serialize_body();
@@ -544,7 +529,8 @@ static bool test_e2e_fresh_node_join_session()
     req.nonce.fill(0);
     rng.fill(BytesMutView(req.nonce.data(), req.nonce.size()));
 
-    auto hash_result = suite1().hash.hash(BytesView(reinterpret_cast<const uint8_t*>(req.csr_pem.data()), req.csr_pem.size()));
+    auto hash_result =
+        suite1().hash.hash(BytesView(reinterpret_cast<const uint8_t*>(req.csr_pem.data()), req.csr_pem.size()));
     ASSERT(hash_result);
     req.csr_hash = std::move(hash_result.value());
 
@@ -600,7 +586,8 @@ static bool test_e2e_fresh_node_join_session()
     SecureSession::Config server_cfg;
     server_cfg.role = SecureSession::Role::Server;
     server_cfg.server_cert = make_cert_blob(authority.authority_public_key(), mesh_id, 1);
-    server_cfg.signing_secret_key = Bytes(authority.authority_public_key().begin(), authority.authority_public_key().end());
+    server_cfg.signing_secret_key =
+        Bytes(authority.authority_public_key().begin(), authority.authority_public_key().end());
     server_cfg.mesh_id = mesh_id;
     server_cfg.current_epoch = 1;
 
@@ -638,10 +625,12 @@ int main(int, char*[])
     TEST("C1.2 SecureSession handshake with valid certs") END_TEST(test_secure_session_handshake_with_valid_certs());
 
     // C1.3
-    TEST("C1.3 Capability Epoch revocation (epoch < current_epoch rejected)") END_TEST(test_capability_epoch_revocation());
+    TEST("C1.3 Capability Epoch revocation (epoch < current_epoch rejected)")
+    END_TEST(test_capability_epoch_revocation());
 
     // C1.4
-    TEST("C1.4 E2E fresh node -> token verify -> cert issue -> SecureSession") END_TEST(test_e2e_fresh_node_join_session());
+    TEST("C1.4 E2E fresh node -> token verify -> cert issue -> SecureSession")
+    END_TEST(test_e2e_fresh_node_join_session());
 
     printf("\n");
     if (failures == 0)

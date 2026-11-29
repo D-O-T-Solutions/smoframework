@@ -66,7 +66,7 @@ static Packet make_packet(const SessionId& sid, const std::string& payload)
     p.header.protocol_version = kPacketProtocolVersion;
     p.header.suite_id = 1;
     p.header.ns = packet_route::kNamespaceExecution;
-    p.header.message_id = 0x0201;  // EXEC in Execution namespace per RFC 0020
+    p.header.message_id = 0x0201; // EXEC in Execution namespace per RFC 0020
     p.header.session_id = sid.bytes;
     p.header.timestamp = 1234567890;
     p.payload.assign(payload.begin(), payload.end());
@@ -87,7 +87,7 @@ static bool test_seal_open_roundtrip_via_wire()
     ASSERT(packet_seal_data(p, sender.packet_tx_key(), 1));
     ASSERT_EQ(p.header.nonce, 1U);
     ASSERT_EQ(p.header.payload_length, 10U);
-    ASSERT_EQ(p.auth.size(), 16U); // AEAD tag
+    ASSERT_EQ(p.auth.size(), 16U);    // AEAD tag
     ASSERT_EQ(p.payload.size(), 10U); // stream cipher: ct len == pt len
 
     std::vector<uint8_t> wire;

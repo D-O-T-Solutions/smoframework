@@ -52,12 +52,12 @@ namespace smo {
             Bytes signing_secret_key; // identity key matching cert's pubkey
 
             // Client authentication (required for Role::Client)
-            Bytes client_cert;        // signed certificate to present
+            Bytes client_cert;               // signed certificate to present
             Bytes client_signing_secret_key; // identity key matching cert's pubkey
 
             // Trust & authorization (used by both Client and Server)
-            Bytes root_public_key;    // mesh root public key for chain verification
-            std::string mesh_id;      // mesh ID for authorization
+            Bytes root_public_key;      // mesh root public key for chain verification
+            std::string mesh_id;        // mesh ID for authorization
             uint64_t current_epoch = 1; // Capability Epoch (C1.3): certs with epoch < current_epoch are revoked
         };
 
@@ -106,7 +106,10 @@ namespace smo {
 #ifdef SMO_TEST
         // Test access to verify_peer_certificate
     public:
-        Result<void> test_verify_peer_certificate(BytesView cert_blob) const { return verify_peer_certificate(cert_blob); }
+        Result<void> test_verify_peer_certificate(BytesView cert_blob) const
+        {
+            return verify_peer_certificate(cert_blob);
+        }
 #endif
 
         // Handshake transcript state

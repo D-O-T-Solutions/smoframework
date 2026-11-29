@@ -6,9 +6,10 @@
 
 namespace smo {
 
-class GraphBuilder {
-public:
-    Result<ExecutionGraph> build(const ExecutionPlan& plan);
-};
+    class GraphBuilder
+    {
+    public:
+        Result<ExecutionGraph> build(const ExecutionPlan& plan);
+    };
 
 } // namespace smo

@@ -2,15 +2,16 @@
 
 #include <core/runtime/structured_logger.hpp>
 
-namespace { auto& LOG = smo::runtime::global_logger(); }
+namespace {
+    auto& LOG = smo::runtime::global_logger();
+}
 
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
 #include <thread>
 
-namespace smo::network
-{
+namespace smo::network {
 
     // =========================================================================
     // UdpServer implementation — Phase 3
@@ -23,13 +24,9 @@ namespace smo::network
     //   3. dispatch via injected on_datagram hook (DiscoveryEngine path)
     // =========================================================================
     UdpServer::UdpServer(Config config, RecvFn recv_fn, Hook on_datagram)
-        : config_(std::move(config)),
-          recv_fn_(std::move(recv_fn)),
-          on_datagram_(std::move(on_datagram))
+        : config_(std::move(config)), recv_fn_(std::move(recv_fn)), on_datagram_(std::move(on_datagram))
     {
     }
-
-
 
     // One non-blocking recv attempt. Returns true if a datagram was received
     // (and handed to the datagram hook); false if nothing was waiting
@@ -54,8 +51,7 @@ namespace smo::network
         if (colon != std::string::npos)
         {
             remote_ep.host = remote_str.substr(0, colon);
-            remote_ep.port =
-                static_cast<uint16_t>(std::strtoul(remote_str.substr(colon + 1).c_str(), nullptr, 10));
+            remote_ep.port = static_cast<uint16_t>(std::strtoul(remote_str.substr(colon + 1).c_str(), nullptr, 10));
         }
         else
         {
@@ -77,11 +73,11 @@ namespace smo::network
         stop_requested_.store(true);
     }
 
-bool UdpServer::stop_requested() const
-{
-    return stop_requested_.load();
-}
+    bool UdpServer::stop_requested() const
+    {
+        return stop_requested_.load();
+    }
 
-UdpServer::~UdpServer() = default;
+    UdpServer::~UdpServer() = default;
 
 } // namespace smo::network

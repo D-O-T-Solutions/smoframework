@@ -50,7 +50,7 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a) != (b))                                                                                                \
         {                                                                                                              \
-            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                        \
+            printf("\n    ASSERTION FAILED at %s:%d: %s != %s\n", __FILE__, __LINE__, #a, #b);                         \
             return false;                                                                                              \
         }                                                                                                              \
     } while (false)
@@ -72,16 +72,16 @@ static int failures = 0;
     {                                                                                                                  \
         if ((a).size() != (b).size())                                                                                  \
         {                                                                                                              \
-            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n",                           \
-                   __FILE__, __LINE__, #a, (a).size(), #b, (b).size());                                                \
+            printf("\n    VECTOR SIZE MISMATCH at %s:%d: %s.size()=%zu vs %s.size()=%zu\n", __FILE__, __LINE__, #a,    \
+                   (a).size(), #b, (b).size());                                                                        \
             return false;                                                                                              \
         }                                                                                                              \
-        for (size_t i = 0; i < (a).size(); ++i)                                                                       \
+        for (size_t i = 0; i < (a).size(); ++i)                                                                        \
         {                                                                                                              \
             if ((a)[i] != (b)[i])                                                                                      \
             {                                                                                                          \
-                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n",                          \
-                       __FILE__, __LINE__, #a, i, (a)[i].c_str(), #b, i, (b)[i].c_str());                             \
+                printf("\n    VECTOR ELEMENT MISMATCH at %s:%d: %s[%zu]=%s vs %s[%zu]=%s\n", __FILE__, __LINE__, #a,   \
+                       i, (a)[i].c_str(), #b, i, (b)[i].c_str());                                                      \
                 return false;                                                                                          \
             }                                                                                                          \
         }                                                                                                              \
@@ -118,9 +118,9 @@ static ContractHistoryEntry make_contract_entry(const std::string& contract_id)
     e.publisher = "test_publisher";
     e.abi_hash = "abi_hash_123";
     e.semantic_hash = "semantic_hash_456";
-    e.published_at = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    e.published_at =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     e.publisher_id = "publisher_1";
     return e;
 }
@@ -136,9 +136,9 @@ static ExecutionHistoryEntry make_execution_entry(const std::string& execution_i
     e.responder_id = "responder1";
     e.witness_ids = {"witness1", "witness2"};
     e.selected_nodes = {"node1", "node2"};
-    e.created_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                       std::chrono::system_clock::now().time_since_epoch())
-                       .count();
+    e.created_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     e.started_ns = e.created_ns + 1000;
     e.completed_ns = e.started_ns + 1000;
     e.timeout_ns = 30'000'000'000;
@@ -157,9 +157,9 @@ static ExecutionEventEntry make_event_entry(uint64_t sequence, const std::string
     ExecutionEventEntry e;
     e.sequence = sequence;
     e.event_type = event_type;
-    e.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    e.timestamp_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     e.execution_id = execution_id;
     e.trace_id = trace_id;
     e.contract_id = contract_id;
@@ -182,9 +182,9 @@ static NodeHistoryEntry make_node_entry(const std::string& node_id, const std::s
     e.platform = "linux";
     e.arch = "x86_64";
     e.version = "1.0.0";
-    e.last_seen = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                      std::chrono::system_clock::now().time_since_epoch())
-                      .count();
+    e.last_seen =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     e.ping_misses = 0;
     e.rtt_ms = 10.5;
     return e;
@@ -198,9 +198,9 @@ static PolicyHistoryEntry make_policy_entry(uint64_t sequence, const std::string
     e.actor_id = "actor1";
     e.target_id = "target1";
     e.details = "policy check passed";
-    e.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    e.timestamp_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     return e;
 }
 
@@ -212,9 +212,9 @@ static MeshHistoryEntry make_mesh_entry(const std::string& mesh_id, const std::s
     e.epoch = 1;
     e.authority = "authority1";
     e.action = "mesh_created";
-    e.timestamp_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    e.timestamp_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     return e;
 }
 
@@ -309,8 +309,7 @@ static bool test_failed_executions()
     HistoryService service(config);
     ASSERT(service.open());
 
-    auto now = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                   std::chrono::system_clock::now().time_since_epoch())
+    auto now = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch())
                    .count();
     auto result = service.get_failed_executions(now - 1000000, now + 1000000, 10);
     ASSERT(result);

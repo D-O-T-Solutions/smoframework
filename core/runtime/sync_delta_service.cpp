@@ -10,27 +10,18 @@ namespace smo::runtime {
         auto& LOG = smo::runtime::global_logger();
     }
 
-    SyncDeltaService::SyncDeltaService(
-        Config config,
-        smo::sync::SyncService& sync_service,
-        smo::GossipEngine& gossip,
-        smo::recovery::CRL& crl,
-        smo::ManifestStore& manifest_store,
-        smo::PolicyStore& policy_store)
-        : config_(std::move(config)),
-          sync_service_(sync_service),
-          gossip_(gossip),
-          crl_(crl),
-          manifest_store_(manifest_store),
-          policy_store_(policy_store),
-          last_crl_epoch_(0),
-          last_policy_version_(0),
-          last_manifest_epoch_(0) {}
+    SyncDeltaService::SyncDeltaService(Config config, smo::sync::SyncService& sync_service, smo::GossipEngine& gossip,
+                                       smo::recovery::CRL& crl, smo::ManifestStore& manifest_store,
+                                       smo::PolicyStore& policy_store)
+        : config_(std::move(config)), sync_service_(sync_service), gossip_(gossip), crl_(crl),
+          manifest_store_(manifest_store), policy_store_(policy_store), last_crl_epoch_(0), last_policy_version_(0),
+          last_manifest_epoch_(0)
+    {
+    }
 
     SyncDeltaService::~SyncDeltaService() = default;
 
     SyncDeltaService::SyncDeltaService(SyncDeltaService&&) noexcept = default;
-    
 
     void SyncDeltaService::register_delta_handlers()
     {
@@ -131,14 +122,10 @@ namespace smo::runtime {
         });
 
         // Routing delta: stub (routing table not yet implemented)
-        sync_service_.on_delta("routing", [](const std::string&) -> smo::Result<void> {
-            return {};
-        });
+        sync_service_.on_delta("routing", [](const std::string&) -> smo::Result<void> { return {}; });
 
         // Contracts delta: stub (contracts store not yet implemented)
-        sync_service_.on_delta("contracts", [](const std::string&) -> smo::Result<void> {
-            return {};
-        });
+        sync_service_.on_delta("contracts", [](const std::string&) -> smo::Result<void> { return {}; });
 
         // Register receive-side delta handlers in GossipEngine
         gossip_.set_delta_handler(smo::DeltaType::Manifest, [&](smo::BytesView payload) -> smo::Result<void> {

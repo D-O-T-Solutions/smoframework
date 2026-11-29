@@ -368,7 +368,8 @@ namespace smo {
         auto pubkey_res = resolver_(authority);
         if (!pubkey_res)
         {
-            return SMO_ERR_GOVERNANCE(800, Error, NoRetry, GovernanceVote, "authority not found: " + pubkey_res.error().message);
+            return SMO_ERR_GOVERNANCE(800, Error, NoRetry, GovernanceVote,
+                                      "authority not found: " + pubkey_res.error().message);
         }
         BytesView pubkey = pubkey_res.value();
 

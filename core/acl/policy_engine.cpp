@@ -268,12 +268,9 @@ namespace smo::acl {
                         highest_deny_rule = &rule;
                     }
                 }
-                else if (rule.effect == PolicyDecision::Allow ||
-                         rule.effect == PolicyDecision::Audit ||
-                         rule.effect == PolicyDecision::Sandbox ||
-                         rule.effect == PolicyDecision::RateLimit ||
-                         rule.effect == PolicyDecision::ReadOnly ||
-                         rule.effect == PolicyDecision::Conditional)
+                else if (rule.effect == PolicyDecision::Allow || rule.effect == PolicyDecision::Audit ||
+                         rule.effect == PolicyDecision::Sandbox || rule.effect == PolicyDecision::RateLimit ||
+                         rule.effect == PolicyDecision::ReadOnly || rule.effect == PolicyDecision::Conditional)
                 {
                     if (rule.priority > highest_allow_priority)
                     {
@@ -287,9 +284,8 @@ namespace smo::acl {
             if (highest_allow_priority > highest_deny_priority && highest_allow_rule)
             {
                 decision.decision = highest_allow_rule->effect;
-                decision.reason = highest_allow_rule->description.empty()
-                                    ? highest_allow_rule->name
-                                    : highest_allow_rule->description;
+                decision.reason = highest_allow_rule->description.empty() ? highest_allow_rule->name
+                                                                          : highest_allow_rule->description;
                 if (highest_allow_rule->effect == PolicyDecision::Audit)
                     decision.metadata["audit"] = "true";
                 else if (highest_allow_rule->effect == PolicyDecision::Sandbox)
@@ -303,9 +299,8 @@ namespace smo::acl {
             else if (highest_deny_priority != INT_MIN && highest_deny_rule)
             {
                 decision.decision = PolicyDecision::Deny;
-                decision.reason = highest_deny_rule->description.empty()
-                                    ? highest_deny_rule->name
-                                    : highest_deny_rule->description;
+                decision.reason =
+                    highest_deny_rule->description.empty() ? highest_deny_rule->name : highest_deny_rule->description;
                 return decision;
             }
 

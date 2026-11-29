@@ -60,7 +60,7 @@ Options:
   --version         Show version
   --help            Show this help
 )",
-                   prog, prog, prog, prog, prog, prog, prog);
+                 prog, prog, prog, prog, prog, prog, prog);
 }
 
 int main(int argc, char* argv[])

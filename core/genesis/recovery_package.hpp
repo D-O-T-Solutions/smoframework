@@ -31,7 +31,7 @@ namespace smo::genesis {
     {
         std::string mesh_id;
         std::string root_public_key;
-        Bytes root_keypair_encrypted;         // Versioned RecoveryDomain envelope (Argon2id + AES-256-GCM)
+        Bytes root_keypair_encrypted; // Versioned RecoveryDomain envelope (Argon2id + AES-256-GCM)
         uint32_t manifest_revision = 1;
         uint32_t manifest_schema = 1;
         std::string genesis_manifest_json;
@@ -50,8 +50,8 @@ namespace smo::genesis {
     // Shamir-encrypted share for a single shareholder
     struct ShamirSharePackage
     {
-        uint8_t shareholder_index;        // 1..N (matches Shamir x-coordinate)
-        Bytes encrypted_share;            // Versioned RecoveryDomain envelope containing 32-byte share
+        uint8_t shareholder_index;           // 1..N (matches Shamir x-coordinate)
+        Bytes encrypted_share;               // Versioned RecoveryDomain envelope containing 32-byte share
         smo::kdf::Argon2idParams kdf_params; // Per-shareholder Argon2id params (can vary)
 
         Result<Bytes> serialize() const;
@@ -69,12 +69,12 @@ namespace smo::genesis {
         std::string mesh_id;
         std::string root_public_key;
         uint32_t manifest_revision = 1;
-        uint32_t manifest_schema = 2;     // Schema version 2 = Shamir SSS
+        uint32_t manifest_schema = 2; // Schema version 2 = Shamir SSS
         std::string genesis_manifest_json;
         uint64_t created_at = 0;
 
-        uint8_t threshold = 0;            // M (minimum shares to recover)
-        uint8_t total_shares = 0;         // N (total shares generated)
+        uint8_t threshold = 0;                  // M (minimum shares to recover)
+        uint8_t total_shares = 0;               // N (total shares generated)
         std::vector<ShamirSharePackage> shares; // N share packages
 
         // Global KDF params (used as default if share doesn't specify)
@@ -84,19 +84,18 @@ namespace smo::genesis {
         static Result<RecoveryPackageV2> deserialize(BytesView data);
 
         // Verify passphrase for a specific shareholder index
-        Result<crypto::ShamirShare> verify_and_unlock_share(uint8_t shareholder_index, const std::string& passphrase) const;
+        Result<crypto::ShamirShare> verify_and_unlock_share(uint8_t shareholder_index,
+                                                            const std::string& passphrase) const;
 
         // Recover root keypair from M shareholder passphrases
         // passphrases: vector of (shareholder_index, passphrase) pairs, size >= threshold
         Result<UnlockedKeypair> recover(const std::vector<std::pair<uint8_t, std::string>>& passphrases) const;
 
         // Create a v2 package from a root keypair (split + encrypt)
-        static Result<RecoveryPackageV2> create(const std::string& mesh_id,
-                                                 const UnlockedKeypair& keypair,
-                                                 uint8_t threshold, uint8_t total_shares,
-                                                 const smo::kdf::Argon2idParams& default_kdf_params,
-                                                 const std::vector<std::string>& shareholder_passphrases,
-                                                 RngRef& rng);
+        static Result<RecoveryPackageV2> create(const std::string& mesh_id, const UnlockedKeypair& keypair,
+                                                uint8_t threshold, uint8_t total_shares,
+                                                const smo::kdf::Argon2idParams& default_kdf_params,
+                                                const std::vector<std::string>& shareholder_passphrases, RngRef& rng);
     };
 
     // Legacy alias for backward compatibility

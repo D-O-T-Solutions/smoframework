@@ -46,13 +46,9 @@ namespace smo::runtime {
         };
 
         explicit ActionExecutor(const Dependencies& deps)
-            : send_response_(std::move(deps.send_response))
-            , event_bus_(deps.event_bus)
-            , event_store_(deps.event_store)
-            , dispatcher_(deps.dispatcher)
-            , scheduler_(deps.scheduler)
-            , audit_service_(deps.audit_service)
-            , local_node_id_(std::move(deps.local_node_id))
+            : send_response_(std::move(deps.send_response)), event_bus_(deps.event_bus), event_store_(deps.event_store),
+              dispatcher_(deps.dispatcher), scheduler_(deps.scheduler), audit_service_(deps.audit_service),
+              local_node_id_(std::move(deps.local_node_id))
         {
         }
 
@@ -78,8 +74,7 @@ namespace smo::runtime {
         Result<void> on_abort(const ActionAbort& action, const Packet& original_pkt);
 
         Result<void> emit_audit_event(const std::string& event_type, const std::string& details,
-                                      const std::string& correlation_id = "",
-                                      const std::string& execution_id = "",
+                                      const std::string& correlation_id = "", const std::string& execution_id = "",
                                       const std::string& contract_id = "");
         uint64_t generate_execution_id();
     };

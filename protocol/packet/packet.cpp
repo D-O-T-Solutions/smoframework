@@ -30,7 +30,8 @@ namespace smo {
 
     size_t expected_auth_length(uint8_t ns, uint8_t suite_id) noexcept
     {
-        if (ns == packet_route::kNamespaceDiscovery || ns == packet_route::kNamespaceExecution || ns == packet_route::kNamespaceData)
+        if (ns == packet_route::kNamespaceDiscovery || ns == packet_route::kNamespaceExecution ||
+            ns == packet_route::kNamespaceData)
             return kAeadTagLen;
 
         if (ns == packet_route::kNamespaceControl)
@@ -125,8 +126,7 @@ namespace smo {
 
         pkt.payload.assign(wire.begin() + static_cast<ptrdiff_t>(kHeaderSize),
                            wire.begin() + static_cast<ptrdiff_t>(kHeaderSize + pkt.header.payload_length));
-        pkt.auth.assign(wire.begin() + static_cast<ptrdiff_t>(kHeaderSize + pkt.header.payload_length),
-                        wire.end());
+        pkt.auth.assign(wire.begin() + static_cast<ptrdiff_t>(kHeaderSize + pkt.header.payload_length), wire.end());
 
         const auto route = packet_route::from_packet_route(pkt.header.ns, pkt.header.message_id);
         pkt.opcode_id = route ? static_cast<uint32_t>(*route) : 0;

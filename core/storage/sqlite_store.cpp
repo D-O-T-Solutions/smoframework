@@ -54,7 +54,8 @@ namespace smo {
         {
             // Fallback to generic KV schema
             MigrationRunner mig(db_);
-            r = mig.ensure_schema(info, "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;");
+            r = mig.ensure_schema(
+                info, "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;");
             if (!r)
             {
                 db_.close();

@@ -101,18 +101,18 @@ namespace smo::mesh {
     {
         if (!authority_)
         {
-            return Result<smo::Certificate>(smo::Error(
-                smo::ErrorCode(smo::ErrorCategory::Internal, 1, smo::Severity::Error,
-                               smo::RetryClass::NoRetry, smo::Recovery::ManualIntervention),
-                "MeshFsm: authority not set for sign_bootstrap_csr"));
+            return Result<smo::Certificate>(
+                smo::Error(smo::ErrorCode(smo::ErrorCategory::Internal, 1, smo::Severity::Error,
+                                          smo::RetryClass::NoRetry, smo::Recovery::ManualIntervention),
+                           "MeshFsm: authority not set for sign_bootstrap_csr"));
         }
         if (current_state() != MeshState::Genesis && current_state() != MeshState::Bootstrap)
         {
-            return Result<smo::Certificate>(smo::Error(
-                smo::ErrorCode(smo::ErrorCategory::Internal, 2, smo::Severity::Error,
-                               smo::RetryClass::NoRetry, smo::Recovery::ManualIntervention),
-                "MeshFsm: sign_bootstrap_csr only allowed in Genesis or Bootstrap state, current: " +
-                    to_string(current_state())));
+            return Result<smo::Certificate>(
+                smo::Error(smo::ErrorCode(smo::ErrorCategory::Internal, 2, smo::Severity::Error,
+                                          smo::RetryClass::NoRetry, smo::Recovery::ManualIntervention),
+                           "MeshFsm: sign_bootstrap_csr only allowed in Genesis or Bootstrap state, current: " +
+                               to_string(current_state())));
         }
         return authority_->sign_bootstrap_csr(req);
     }

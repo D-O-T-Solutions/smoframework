@@ -55,7 +55,7 @@ namespace smo {
     // Mapped address from STUN (RFC 5389) — the public IP:port as seen by STUN server
     struct MappedAddress
     {
-        std::string ip;       // IPv4 or IPv6
+        std::string ip; // IPv4 or IPv6
         uint16_t port = 0;
         bool is_ipv6 = false;
         int64_t discovered_at = 0; // timestamp when discovered
@@ -85,12 +85,12 @@ namespace smo {
         std::string location;             // optional physical/logical location
         std::vector<std::string> aliases; // alternative names
         Endpoint endpoint;
-        MappedAddress mapped_address;     // STUN-discovered public address
-        bool relay_capable = false;       // N3: node can act as relay (relay:true)
+        MappedAddress mapped_address; // STUN-discovered public address
+        bool relay_capable = false;   // N3: node can act as relay (relay:true)
         PeerState state = PeerState::Unknown;
         int64_t last_seen = 0;
         int ping_misses = 0;
-        double rtt_ms = 0.0;              // moving average RTT
+        double rtt_ms = 0.0;                                 // moving average RTT
         std::vector<network::ice::Candidate> ice_candidates; // N4: ICE candidates
 
         Bytes serialize() const;

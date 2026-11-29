@@ -7,7 +7,8 @@ namespace smo::sync {
 
     AntiEntropyService::AntiEntropyService(MembershipTable& table, GossipEngine& gossip, SyncBackend& backend,
                                            Config cfg, runtime::Telemetry* telemetry)
-        : table_(table), gossip_(gossip), backend_(backend), config_(cfg), rng_(std::random_device{}()), telemetry_(telemetry)
+        : table_(table), gossip_(gossip), backend_(backend), config_(cfg), rng_(std::random_device{}()),
+          telemetry_(telemetry)
     {
         next_exchange_ns_ = 0;
     }
@@ -59,12 +60,21 @@ namespace smo::sync {
                 std::string tree_name;
                 switch (tree.id)
                 {
-                    case TreeID::Membership: tree_name = "membership"; break;
-                    case TreeID::CRL: tree_name = "crl"; break;
-                    case TreeID::Policy: tree_name = "policy"; break;
-                    case TreeID::Contract: tree_name = "contract"; break;
+                case TreeID::Membership:
+                    tree_name = "membership";
+                    break;
+                case TreeID::CRL:
+                    tree_name = "crl";
+                    break;
+                case TreeID::Policy:
+                    tree_name = "policy";
+                    break;
+                case TreeID::Contract:
+                    tree_name = "contract";
+                    break;
                 }
-                telemetry_->set_gauge("smo_anti_entropy_tree_buckets", static_cast<double>(tree.buckets.size()), "tree=" + tree_name);
+                telemetry_->set_gauge("smo_anti_entropy_tree_buckets", static_cast<double>(tree.buckets.size()),
+                                      "tree=" + tree_name);
             }
             telemetry_->increment_counter("smo_anti_entropy_cycles_total", "");
         }
@@ -98,8 +108,8 @@ namespace smo::sync {
             if (telemetry_)
             {
                 telemetry_->increment_counter("smo_anti_entropy_exchanges_total", "peer=" + peer.display_name);
-                telemetry_->record_histogram("smo_anti_entropy_payload_size_bytes",
-                                             static_cast<double>(payload.size()), "peer=" + peer.display_name);
+                telemetry_->record_histogram("smo_anti_entropy_payload_size_bytes", static_cast<double>(payload.size()),
+                                             "peer=" + peer.display_name);
             }
 
             // Check each tree — if roots differ, request repair

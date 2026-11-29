@@ -17,7 +17,7 @@ namespace smo::network::relay {
             }
             return key;
         }
-    }
+    } // namespace
 
     RelayService::Config RelayService::default_config()
     {
@@ -104,11 +104,8 @@ namespace smo::network::relay {
             sessions_[key] = std::move(session);
         }
 
-        std::printf("[smo-relay] Allocated relay session for %s via %s (%s:%u)\n",
-                    peer_id.to_string().c_str(),
-                    relay_id.to_string().c_str(),
-                    relay_ep.host.c_str(),
-                    static_cast<unsigned>(relay_ep.port));
+        std::printf("[smo-relay] Allocated relay session for %s via %s (%s:%u)\n", peer_id.to_string().c_str(),
+                    relay_id.to_string().c_str(), relay_ep.host.c_str(), static_cast<unsigned>(relay_ep.port));
 
         // Update metrics
         if (metrics_)
@@ -174,12 +171,11 @@ namespace smo::network::relay {
             // Update metrics
             if (metrics_)
             {
-                metrics_->increment_counter("smo_relay_bytes_total", "direction=out,peer=" + peer_id.to_string(), frame.size());
+                metrics_->increment_counter("smo_relay_bytes_total", "direction=out,peer=" + peer_id.to_string(),
+                                            frame.size());
             }
 
-            std::printf("[smo-relay] Forwarded %zu bytes to %s via %s\n",
-                        frame.size(),
-                        peer_id.to_string().c_str(),
+            std::printf("[smo-relay] Forwarded %zu bytes to %s via %s\n", frame.size(), peer_id.to_string().c_str(),
                         session->relay_node_id.to_string().c_str());
         }
 
@@ -196,11 +192,12 @@ namespace smo::network::relay {
         total_bytes_forwarded_.fetch_add(frame.size(), std::memory_order_relaxed);
         if (metrics_)
         {
-            metrics_->increment_counter("smo_relay_bytes_total", "direction=in,relay=" + from_relay.to_string(), frame.size());
+            metrics_->increment_counter("smo_relay_bytes_total", "direction=in,relay=" + from_relay.to_string(),
+                                        frame.size());
         }
 
-        std::printf("[smo-relay] Received relayed frame from %s (%zu bytes)\n",
-                    from_relay.to_string().c_str(), frame.size());
+        std::printf("[smo-relay] Received relayed frame from %s (%zu bytes)\n", from_relay.to_string().c_str(),
+                    frame.size());
 
         // Frame dispatch is handled by the caller (PacketDispatcher)
         return {};

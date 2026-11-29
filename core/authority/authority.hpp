@@ -19,12 +19,12 @@ namespace smo::authority {
     // ---------------------------------------------------------------------------
     struct AuthorityKeyRotation
     {
-        uint64_t epoch = 1;                    // Current authority epoch
-        Bytes previous_authority_pubkey;       // Previous authority public key
-        Bytes current_authority_pubkey;        // Current authority public key
-        int64_t rotated_at = 0;                // Unix timestamp of rotation
-        std::string rotation_reason;           // "scheduled", "compromise", "hsm_migration"
-        bool rotation_pending = false;         // True if rotation in progress
+        uint64_t epoch = 1;              // Current authority epoch
+        Bytes previous_authority_pubkey; // Previous authority public key
+        Bytes current_authority_pubkey;  // Current authority public key
+        int64_t rotated_at = 0;          // Unix timestamp of rotation
+        std::string rotation_reason;     // "scheduled", "compromise", "hsm_migration"
+        bool rotation_pending = false;   // True if rotation in progress
     };
 
     // ---------------------------------------------------------------------------
@@ -32,14 +32,14 @@ namespace smo::authority {
     // ---------------------------------------------------------------------------
     struct IntermediateCA
     {
-        std::string ca_id;                     // Unique identifier
-        Bytes subject_pubkey;                  // Intermediate CA public key
-        Bytes issuer_pubkey;                   // Issuer public key (root or another intermediate)
-        Certificate certificate;               // Full certificate
-        uint64_t epoch = 1;                    // Authority epoch when created
-        int64_t created_at = 0;                // Unix timestamp
-        int64_t expires_at = 0;                // Unix timestamp
-        std::string status;                    // "active", "revoked", "expired"
+        std::string ca_id;       // Unique identifier
+        Bytes subject_pubkey;    // Intermediate CA public key
+        Bytes issuer_pubkey;     // Issuer public key (root or another intermediate)
+        Certificate certificate; // Full certificate
+        uint64_t epoch = 1;      // Authority epoch when created
+        int64_t created_at = 0;  // Unix timestamp
+        int64_t expires_at = 0;  // Unix timestamp
+        std::string status;      // "active", "revoked", "expired"
     };
 
     // ---------------------------------------------------------------------------
@@ -103,8 +103,7 @@ namespace smo::authority {
         // Initiate authority key rotation
         // Generates new authority keypair, signs new authority cert with root (offline)
         // Returns new authority public key hex for out-of-band root signing
-        Result<std::string> initiate_key_rotation(const std::string& reason = "scheduled",
-                                                  RngRef* rng = nullptr);
+        Result<std::string> initiate_key_rotation(const std::string& reason = "scheduled", RngRef* rng = nullptr);
 
         // Complete key rotation after root signs new authority certificate
         // root_signed_auth_cert: root-signed authority certificate (from offline CA)

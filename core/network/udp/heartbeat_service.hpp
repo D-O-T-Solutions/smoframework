@@ -24,7 +24,7 @@ namespace smo::network::udp {
             uint32_t ping_interval_ms = 5000;
             uint32_t ping_timeout_ms = 3000;
             int max_misses = 3;
-            uint16_t local_port = 0; // 0 = auto
+            uint16_t local_port = 0;       // 0 = auto
             bool enable_hole_punch = true; // N2: enable UDP hole punching
         };
         explicit HeartbeatService(const Config& cfg);

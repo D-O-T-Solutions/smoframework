@@ -33,8 +33,8 @@ namespace smo {
             return kdf::argon2id_derive(passphrase, salt, params, kKeySize);
         }
 
-        Bytes RecoveryCryptoProvider::build_envelope(const kdf::Argon2idParams& params, BytesView salt,
-                                                     BytesView nonce, BytesView ciphertext)
+        Bytes RecoveryCryptoProvider::build_envelope(const kdf::Argon2idParams& params, BytesView salt, BytesView nonce,
+                                                     BytesView ciphertext)
         {
             Bytes envelope(kEnvelopeHeaderSize + ciphertext.size());
             uint8_t* p = envelope.data();
@@ -87,7 +87,8 @@ namespace smo {
             }
             catch (const std::exception& e)
             {
-                return SMO_ERR_CRYPTO(151, Error, NoRetry, ManualIntervention, std::string("recovery seal failed: ") + e.what());
+                return SMO_ERR_CRYPTO(151, Error, NoRetry, ManualIntervention,
+                                      std::string("recovery seal failed: ") + e.what());
             }
         }
 

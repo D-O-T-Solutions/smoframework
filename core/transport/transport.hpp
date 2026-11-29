@@ -88,14 +88,8 @@ namespace smo {
 
         // G3 Packet path: framing only (no AEAD). Default implementation falls back to send/recv.
         // Override for transports that support frame-only mode (e.g., SecureSession after handshake).
-        virtual Result<void> send_framed(BytesView payload)
-        {
-            return send(payload);
-        }
-        virtual Result<Bytes> recv_framed(size_t max_bytes = 65536)
-        {
-            return recv(max_bytes);
-        }
+        virtual Result<void> send_framed(BytesView payload) { return send(payload); }
+        virtual Result<Bytes> recv_framed(size_t max_bytes = 65536) { return recv(max_bytes); }
 
         // Close the session gracefully.
         virtual Result<void> close() = 0;
@@ -141,9 +135,7 @@ namespace smo {
 
         // Connect to a remote endpoint. Returns a Session.
         virtual Result<SessionPtr> connect(const Endpoint& ep) = 0;
-        virtual Result<SessionPtr> connect(const Endpoint& ep, ConnectionType conn_type) {
-            return connect(ep);
-        }
+        virtual Result<SessionPtr> connect(const Endpoint& ep, ConnectionType conn_type) { return connect(ep); }
     };
 
     // ---------------------------------------------------------------------------

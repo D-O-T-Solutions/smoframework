@@ -57,16 +57,13 @@ static int failures = 0;
 
 static int64_t now_ms()
 {
-    return std::chrono::duration_cast<std::chrono::milliseconds>(
-               std::chrono::system_clock::now().time_since_epoch())
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
         .count();
 }
 
 static RngRef make_test_rng()
 {
-    return RngRef(nullptr, [](void*, uint8_t* buf, size_t len) {
-        random::fill(BytesMutView{buf, len});
-    });
+    return RngRef(nullptr, [](void*, uint8_t* buf, size_t len) { random::fill(BytesMutView{buf, len}); });
 }
 
 static kdf::Argon2idParams fast_params()
@@ -109,7 +106,8 @@ static CryptoProvider make_mock_crypto()
         return KeypairResult{std::move(pk), std::move(sk)};
     };
     crypto.signer.sign = [](BytesView msg, BytesView sk, RngRef& rng) -> Result<Bytes> {
-        (void)sk; (void)rng;
+        (void)sk;
+        (void)rng;
         Bytes sig(msg.size());
         for (size_t i = 0; i < msg.size(); ++i)
             sig[i] = static_cast<uint8_t>(msg[i] ^ 0x42);
@@ -117,9 +115,11 @@ static CryptoProvider make_mock_crypto()
     };
     crypto.signer.verify = [](BytesView msg, BytesView sig, BytesView pk) -> Result<bool> {
         (void)pk;
-        if (sig.size() != msg.size()) return false;
+        if (sig.size() != msg.size())
+            return false;
         for (size_t i = 0; i < msg.size(); ++i)
-            if (sig[i] != static_cast<uint8_t>(msg[i] ^ 0x42)) return false;
+            if (sig[i] != static_cast<uint8_t>(msg[i] ^ 0x42))
+                return false;
         return true;
     };
     return crypto;
@@ -363,8 +363,8 @@ static bool test_authority_key_rotation_complete()
     new_auth_cert.display_name = config.mesh_id + "-authority-v2";
     new_auth_cert.role = Role::Authority;
     new_auth_cert.epoch = 2;
-    new_auth_cert.not_before = std::chrono::duration_cast<std::chrono::seconds>(
-                                   std::chrono::system_clock::now().time_since_epoch()).count();
+    new_auth_cert.not_before =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     new_auth_cert.not_after = new_auth_cert.not_before + 31536000;
 
     // Sign with root key (simulating offline CA)
@@ -428,8 +428,8 @@ static bool test_intermediate_ca_management()
     inter_cert.display_name = config.mesh_id + "-intermediate-01";
     inter_cert.role = Role::Authority;
     inter_cert.epoch = 1;
-    inter_cert.not_before = std::chrono::duration_cast<std::chrono::seconds>(
-                                std::chrono::system_clock::now().time_since_epoch()).count();
+    inter_cert.not_before =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     inter_cert.not_after = inter_cert.not_before + 31536000;
 
     // Sign with root key (simulating offline)

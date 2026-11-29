@@ -83,9 +83,8 @@ static KeyPair make_identity()
 
 static Bytes make_cert_blob(BytesView subject_pk, const std::string& mesh)
 {
-    const auto now = std::chrono::duration_cast<std::chrono::seconds>(
-                         std::chrono::system_clock::now().time_since_epoch())
-                         .count();
+    const auto now =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 
     Certificate cert;
     cert.mesh_id.assign(mesh.begin(), mesh.end());

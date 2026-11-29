@@ -109,8 +109,8 @@ namespace smo {
           local_pk_(std::move(other.local_pk_)), local_sk_(std::move(other.local_sk_)),
           tx_key_(std::move(other.tx_key_)), rx_key_(std::move(other.rx_key_)),
           tx_nonce_pre_(std::move(other.tx_nonce_pre_)), rx_nonce_pre_(std::move(other.rx_nonce_pre_)),
-          tx_counter_(other.tx_counter_), rx_counter_(other.rx_counter_),
-          session_id_(other.session_id_), crypto_context_(std::move(other.crypto_context_))
+          tx_counter_(other.tx_counter_), rx_counter_(other.rx_counter_), session_id_(other.session_id_),
+          crypto_context_(std::move(other.crypto_context_))
     {
         other.fd_ = -1;
         other.secure_ = false;
@@ -184,9 +184,8 @@ namespace smo {
         // handshake ikm, domain-separated from the traffic keys. Both peers
         // compute an identical value; packet code never re-derives it.
         static const uint8_t kIdInfo[] = "session-id-v1";
-        Bytes id_material =
-            kdf::hkdf(BytesView(kSalt, sizeof(kSalt) - 1), BytesView(ikm), BytesView(kIdInfo, sizeof(kIdInfo) - 1),
-                      SessionId::kSize);
+        Bytes id_material = kdf::hkdf(BytesView(kSalt, sizeof(kSalt) - 1), BytesView(ikm),
+                                      BytesView(kIdInfo, sizeof(kIdInfo) - 1), SessionId::kSize);
         std::memcpy(session_id_.bytes.data(), id_material.data(), SessionId::kSize);
     }
 
@@ -232,7 +231,8 @@ namespace smo {
         Bytes hello_msg;
         hello_msg.insert(hello_msg.end(), kHandshakeCtx, kHandshakeCtx + sizeof(kHandshakeCtx) - 1);
         hello_msg.insert(hello_msg.end(), local_pk_.begin(), local_pk_.end());
-        auto hello_sig_res = crypto_.signer.sign(BytesView(hello_msg), BytesView(config_.client_signing_secret_key), rng);
+        auto hello_sig_res =
+            crypto_.signer.sign(BytesView(hello_msg), BytesView(config_.client_signing_secret_key), rng);
         if (!hello_sig_res)
             return hello_sig_res.error();
 
@@ -336,8 +336,8 @@ namespace smo {
         if (!client_cert_parse_res)
             return client_cert_parse_res.error();
 
-        auto verify_res = crypto_.signer.verify(
-            BytesView(hello_msg), BytesView(client_signature), BytesView(client_cert_parse_res.value().subject_pubkey));
+        auto verify_res = crypto_.signer.verify(BytesView(hello_msg), BytesView(client_signature),
+                                                BytesView(client_cert_parse_res.value().subject_pubkey));
         if (!verify_res || !verify_res.value())
         {
             return SMO_ERR_CERT(216, Error, NoRetry, None, "Client handshake signature invalid");
@@ -515,51 +515,51 @@ namespace smo {
         return payload;
     }
 
-// Verify peer certificate: chain, expiry, Capability Epoch revocation, and mesh authorization
-Result<void> SecureSession::verify_peer_certificate(BytesView cert_blob) const
-{
-    // Parse certificate
-    auto cert_res = Certificate::deserialize(cert_blob);
-    if (!cert_res)
-        return cert_res.error();
-    Certificate cert = std::move(cert_res.value());
-
-    // For now, we only have a single certificate (not a full chain).
-    // In the future, this should build a chain and verify up to root_public_key.
-    // Check temporal validity
-    auto now_sec = std::chrono::duration_cast<std::chrono::seconds>(
-                       std::chrono::system_clock::now().time_since_epoch())
-                       .count();
-    if (!cert.is_valid_at(now_sec))
+    // Verify peer certificate: chain, expiry, Capability Epoch revocation, and mesh authorization
+    Result<void> SecureSession::verify_peer_certificate(BytesView cert_blob) const
     {
-        return SMO_ERR_CERT(217, Error, NoRetry, None, "Certificate expired or not yet valid");
-    }
+        // Parse certificate
+        auto cert_res = Certificate::deserialize(cert_blob);
+        if (!cert_res)
+            return cert_res.error();
+        Certificate cert = std::move(cert_res.value());
 
-    // Capability Epoch (C1.3): epoch-based revocation replaces CRL.
-    // A certificate is valid only if its epoch >= current_epoch.
-    // Certificates with epoch < current_epoch are implicitly revoked.
-    if (config_.current_epoch > 0 && cert.epoch < config_.current_epoch)
-    {
-        return SMO_ERR_CERT(218, Error, NoRetry, None,
-                            "Certificate revoked: epoch " + std::to_string(cert.epoch) +
-                            " < current_epoch " + std::to_string(config_.current_epoch));
-    }
-
-    // Check mesh authorization: the certificate's mesh_id must match config_.mesh_id
-    // The certificate stores mesh_id in its mesh_id field (Bytes), convert to string for comparison
-    if (!config_.mesh_id.empty())
-    {
-        std::string cert_mesh_id(cert.mesh_id.begin(), cert.mesh_id.end());
-        if (cert_mesh_id != config_.mesh_id)
+        // For now, we only have a single certificate (not a full chain).
+        // In the future, this should build a chain and verify up to root_public_key.
+        // Check temporal validity
+        auto now_sec =
+            std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count();
+        if (!cert.is_valid_at(now_sec))
         {
-            return SMO_ERR_CERT(219, Error, NoRetry, None, "Certificate mesh_id mismatch");
+            return SMO_ERR_CERT(217, Error, NoRetry, None, "Certificate expired or not yet valid");
         }
+
+        // Capability Epoch (C1.3): epoch-based revocation replaces CRL.
+        // A certificate is valid only if its epoch >= current_epoch.
+        // Certificates with epoch < current_epoch are implicitly revoked.
+        if (config_.current_epoch > 0 && cert.epoch < config_.current_epoch)
+        {
+            return SMO_ERR_CERT(218, Error, NoRetry, None,
+                                "Certificate revoked: epoch " + std::to_string(cert.epoch) + " < current_epoch " +
+                                    std::to_string(config_.current_epoch));
+        }
+
+        // Check mesh authorization: the certificate's mesh_id must match config_.mesh_id
+        // The certificate stores mesh_id in its mesh_id field (Bytes), convert to string for comparison
+        if (!config_.mesh_id.empty())
+        {
+            std::string cert_mesh_id(cert.mesh_id.begin(), cert.mesh_id.end());
+            if (cert_mesh_id != config_.mesh_id)
+            {
+                return SMO_ERR_CERT(219, Error, NoRetry, None, "Certificate mesh_id mismatch");
+            }
+        }
+
+        // TODO: Full chain verification up to root_public_key when chain support is added
+        // For now, we only have a single certificate from the peer
+
+        return {};
     }
-
-    // TODO: Full chain verification up to root_public_key when chain support is added
-    // For now, we only have a single certificate from the peer
-
-    return {};
-}
 
 } // namespace smo

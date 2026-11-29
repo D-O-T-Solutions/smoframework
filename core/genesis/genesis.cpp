@@ -77,8 +77,9 @@ namespace smo::genesis {
             plaintext.insert(plaintext.end(), root_public_key_raw.begin(), root_public_key_raw.end());
             plaintext.insert(plaintext.end(), root_secret_key.begin(), root_secret_key.end());
 
-            auto enc_res = crypto_.encrypt_keypair(BytesView(plaintext), recovery_passphrase,
-                                                   BytesView(reinterpret_cast<const uint8_t*>(mesh_id.data()), mesh_id.size()));
+            auto enc_res =
+                crypto_.encrypt_keypair(BytesView(plaintext), recovery_passphrase,
+                                        BytesView(reinterpret_cast<const uint8_t*>(mesh_id.data()), mesh_id.size()));
             if (enc_res)
             {
                 pkg.root_keypair_encrypted = std::move(enc_res).value();

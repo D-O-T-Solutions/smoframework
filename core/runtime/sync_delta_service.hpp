@@ -31,13 +31,8 @@ namespace smo::runtime {
         using EpochGetter = std::function<uint64_t()>;
         using EpochSetter = std::function<void(uint64_t)>;
 
-        SyncDeltaService(
-            Config config,
-            smo::sync::SyncService& sync_service,
-            smo::GossipEngine& gossip,
-            smo::recovery::CRL& crl,
-            smo::ManifestStore& manifest_store,
-            smo::PolicyStore& policy_store);
+        SyncDeltaService(Config config, smo::sync::SyncService& sync_service, smo::GossipEngine& gossip,
+                         smo::recovery::CRL& crl, smo::ManifestStore& manifest_store, smo::PolicyStore& policy_store);
 
         ~SyncDeltaService();
 

@@ -355,8 +355,8 @@ static bool test_recovery_crypto_roundtrip()
 
     // Versioned envelope self-describing: header(60) + ciphertext(48+16 tag)
     ASSERT(crypto::RecoveryCryptoProvider::is_envelope(BytesView(envelope)));
-    ASSERT(envelope.size() == crypto::RecoveryCryptoProvider::kEnvelopeHeaderSize + secret.size() +
-                                   aead::AES256GCMProvider::kMacSize);
+    ASSERT(envelope.size() ==
+           crypto::RecoveryCryptoProvider::kEnvelopeHeaderSize + secret.size() + aead::AES256GCMProvider::kMacSize);
 
     auto plain_res = crypto::RecoveryCryptoProvider::open(BytesView(envelope), aad, pass);
     ASSERT(plain_res);
@@ -379,16 +379,14 @@ static bool test_recovery_crypto_wrong_passphrase()
     std::string mesh_id = "MeshA";
     BytesView aad(reinterpret_cast<const uint8_t*>(mesh_id.data()), mesh_id.size());
 
-    auto envelope_res =
-        crypto::RecoveryCryptoProvider::seal(BytesView(secret), aad,
-                                             BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()),
-                                             params, rng);
+    auto envelope_res = crypto::RecoveryCryptoProvider::seal(
+        BytesView(secret), aad, BytesView(reinterpret_cast<const uint8_t*>(passphrase.data()), passphrase.size()),
+        params, rng);
     ASSERT(envelope_res);
     auto envelope = std::move(envelope_res).value();
 
-    auto plain_res =
-        crypto::RecoveryCryptoProvider::open(BytesView(envelope), aad,
-                                             BytesView(reinterpret_cast<const uint8_t*>(wrong.data()), wrong.size()));
+    auto plain_res = crypto::RecoveryCryptoProvider::open(
+        BytesView(envelope), aad, BytesView(reinterpret_cast<const uint8_t*>(wrong.data()), wrong.size()));
     ASSERT(!plain_res);
     return true;
 }
@@ -426,9 +424,9 @@ static bool test_recovery_crypto_legacy_rejected()
     Bytes legacy(80, 0x00);
     ASSERT(!crypto::RecoveryCryptoProvider::is_envelope(BytesView(legacy)));
     std::string pass = "x";
-    auto res = crypto::RecoveryCryptoProvider::open(
-        BytesView(legacy), BytesView(reinterpret_cast<const uint8_t*>("m"), 1),
-        BytesView(reinterpret_cast<const uint8_t*>(pass.data()), pass.size()));
+    auto res =
+        crypto::RecoveryCryptoProvider::open(BytesView(legacy), BytesView(reinterpret_cast<const uint8_t*>("m"), 1),
+                                             BytesView(reinterpret_cast<const uint8_t*>(pass.data()), pass.size()));
     ASSERT(!res);
     return true;
 }

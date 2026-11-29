@@ -15,56 +15,46 @@ namespace smo::runtime {
     namespace {
         auto& LOG = smo::runtime::global_logger();
 
-        inline int64_t now_ns_since_epoch() {
+        inline int64_t now_ns_since_epoch()
+        {
             return static_cast<int64_t>(std::chrono::system_clock::now().time_since_epoch().count());
         }
-    }
+    } // namespace
 
-    ProtocolService::ProtocolService(
-        Config config,
-        smo::DiscoveryEngine& discovery,
-        smo::MeshManager& mesh_manager,
-        smo::authority::MeshAuthority& authority,
-        smo::recovery::CRL& crl,
-        const smo::NodeID& local_id,
-        const smo::PeerRecord& self_record)
-        : config_(std::move(config)),
-          discovery_(discovery),
-          mesh_manager_(mesh_manager),
-          authority_(authority),
-          crl_(crl),
-          local_id_(local_id),
-          self_record_(self_record) {}
+    ProtocolService::ProtocolService(Config config, smo::DiscoveryEngine& discovery, smo::MeshManager& mesh_manager,
+                                     smo::authority::MeshAuthority& authority, smo::recovery::CRL& crl,
+                                     const smo::NodeID& local_id, const smo::PeerRecord& self_record)
+        : config_(std::move(config)), discovery_(discovery), mesh_manager_(mesh_manager), authority_(authority),
+          crl_(crl), local_id_(local_id), self_record_(self_record)
+    {
+    }
 
     ProtocolService::~ProtocolService() = default;
 
     ProtocolService::ProtocolService(ProtocolService&& other) noexcept
-        : config_(std::move(other.config_)),
-          discovery_(other.discovery_),
-          mesh_manager_(other.mesh_manager_),
-          authority_(other.authority_),
-          crl_(other.crl_),
-          local_id_(other.local_id_),
-          self_record_(other.self_record_) {}
+        : config_(std::move(other.config_)), discovery_(other.discovery_), mesh_manager_(other.mesh_manager_),
+          authority_(other.authority_), crl_(other.crl_), local_id_(other.local_id_), self_record_(other.self_record_)
+    {
+    }
 
     void ProtocolService::register_raw_handler(smo::network::PacketDispatcher& dispatcher)
     {
         dispatcher.register_raw_handler([this](smo::BytesView raw, smo::TransportSession& session,
-                                                const smo::Endpoint& remote) -> smo::Result<void> {
+                                               const smo::Endpoint& remote) -> smo::Result<void> {
             return this->handle_raw(raw, session, remote);
         });
     }
 
-void ProtocolService::register_bootstrap_handler(smo::network::PacketDispatcher& dispatcher,
-                                                     smo::mesh::MeshFsm* mesh_fsm,
-                                                     smo::GovernanceEngine* governance)
+    void ProtocolService::register_bootstrap_handler(smo::network::PacketDispatcher& dispatcher,
+                                                     smo::mesh::MeshFsm* mesh_fsm, smo::GovernanceEngine* governance)
     {
         smo::bootstrap::register_bootstrap_handler_inline(dispatcher, mesh_manager_, authority_, governance, &crl_,
                                                           nullptr, mesh_fsm);
     }
 
     smo::Result<void> ProtocolService::handle_raw(smo::BytesView raw, smo::TransportSession& session,
-                                                   const smo::Endpoint& remote) {
+                                                  const smo::Endpoint& remote)
+    {
         int64_t now_ns = now_ns_since_epoch();
 
         // Use remote directly as smo::Endpoint

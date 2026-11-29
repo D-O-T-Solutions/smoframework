@@ -1102,10 +1102,8 @@ static bool test_pct_025()
         ASSERT_EQ(msg_type, kStunBindingRequest);
 
         // Check magic cookie
-        uint32_t magic = (static_cast<uint32_t>(req[4]) << 24) |
-                         (static_cast<uint32_t>(req[5]) << 16) |
-                         (static_cast<uint32_t>(req[6]) << 8) |
-                         static_cast<uint32_t>(req[7]);
+        uint32_t magic = (static_cast<uint32_t>(req[4]) << 24) | (static_cast<uint32_t>(req[5]) << 16) |
+                         (static_cast<uint32_t>(req[6]) << 8) | static_cast<uint32_t>(req[7]);
         ASSERT_EQ(magic, kStunMagicCookie);
 
         // Transaction ID must be 12 bytes
@@ -1204,12 +1202,12 @@ static bool test_pct_025()
         tid.bytes.fill(0xCD);
 
         Bytes resp = {
-            0x01, 0x01,  // Binding Response
-            0x00, 0x08,  // Length = 8
-            0x00, 0x00, 0x00, 0x00,  // Wrong magic cookie
-            0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD,  // TID
-            0x00, 0x20, 0x00, 0x08,  // XOR-MAPPED-ADDRESS
-            0x00, 0x01, 0x4B, 0x7E, 0x08, 0x08, 0x08, 0x08  // attribute value
+            0x01, 0x01,                                                             // Binding Response
+            0x00, 0x08,                                                             // Length = 8
+            0x00, 0x00, 0x00, 0x00,                                                 // Wrong magic cookie
+            0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, 0xCD, // TID
+            0x00, 0x20, 0x00, 0x08,                                                 // XOR-MAPPED-ADDRESS
+            0x00, 0x01, 0x4B, 0x7E, 0x08, 0x08, 0x08, 0x08                          // attribute value
         };
 
         auto parsed = client.parse_response(resp, tid);
@@ -1224,12 +1222,12 @@ static bool test_pct_025()
         tid2.bytes.fill(0x22);
 
         Bytes resp = {
-            0x01, 0x01,  // Binding Response
-            0x00, 0x08,  // Length = 8
-            0x21, 0x12, 0xA4, 0x42,  // Correct magic cookie
-            0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22,  // Wrong TID
-            0x00, 0x20, 0x00, 0x08,  // XOR-MAPPED-ADDRESS
-            0x00, 0x01, 0x4B, 0x7E, 0x08, 0x08, 0x08, 0x08  // attribute value
+            0x01, 0x01,                                                             // Binding Response
+            0x00, 0x08,                                                             // Length = 8
+            0x21, 0x12, 0xA4, 0x42,                                                 // Correct magic cookie
+            0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, // Wrong TID
+            0x00, 0x20, 0x00, 0x08,                                                 // XOR-MAPPED-ADDRESS
+            0x00, 0x01, 0x4B, 0x7E, 0x08, 0x08, 0x08, 0x08                          // attribute value
         };
 
         auto parsed = client.parse_response(resp, tid1);
@@ -1405,7 +1403,7 @@ static bool test_pct_027()
     {
         RelayService::Config cfg = RelayService::default_config();
         ASSERT_EQ(cfg.bandwidth_bps_per_peer, 1'000'000ULL); // 1 Mbps
-        ASSERT_EQ(cfg.session_timeout_ms, 300000U);         // 5 min
+        ASSERT_EQ(cfg.session_timeout_ms, 300000U);          // 5 min
         ASSERT_EQ(cfg.max_sessions, 100U);
     }
 
@@ -1550,7 +1548,7 @@ static bool test_pct_027()
         session.active = true;
         session.last_activity_ns = 1'000'000'000; // 1 second ago
 
-        int64_t now_ns = 10'000'000'000; // 9 seconds later
+        int64_t now_ns = 10'000'000'000;    // 9 seconds later
         int64_t timeout_ns = 5'000'000'000; // 5 second timeout
 
         // Session should be expired
@@ -1783,8 +1781,7 @@ static bool test_pct_028()
         uint64_t pair_prio = calculate_pair_priority(controlling, controlled);
 
         // pair_priority = 2^32 * min(G, D) + 2 * max(G, D) + (G > D ? 1 : 0)
-        uint64_t expected = (static_cast<uint64_t>(controlled) << 32) +
-                           (2 * controlling) + 1;
+        uint64_t expected = (static_cast<uint64_t>(controlled) << 32) + (2 * controlling) + 1;
         ASSERT_EQ(pair_prio, expected);
     }
 
@@ -1857,28 +1854,44 @@ static bool test_pct_028()
         // Test the static decode_candidates_cbor method
         cbor::Encoder enc;
         enc.encode_array(2);
-        
+
         // Encode cand1 (Host)
         enc.encode_map(7);
-        enc.encode_uint(1); enc.encode_uint(static_cast<uint64_t>(CandidateType::Host));
-        enc.encode_uint(2); enc.encode_string("host:192.168.1.1:5000");
-        enc.encode_uint(3); enc.encode_string("192.168.1.1");
-        enc.encode_uint(4); enc.encode_uint(5000);
-        enc.encode_uint(5); enc.encode_uint(0);
-        enc.encode_uint(6); enc.encode_uint(calculate_priority(CandidateType::Host));
-        enc.encode_uint(9); enc.encode_uint(1000);
-        
+        enc.encode_uint(1);
+        enc.encode_uint(static_cast<uint64_t>(CandidateType::Host));
+        enc.encode_uint(2);
+        enc.encode_string("host:192.168.1.1:5000");
+        enc.encode_uint(3);
+        enc.encode_string("192.168.1.1");
+        enc.encode_uint(4);
+        enc.encode_uint(5000);
+        enc.encode_uint(5);
+        enc.encode_uint(0);
+        enc.encode_uint(6);
+        enc.encode_uint(calculate_priority(CandidateType::Host));
+        enc.encode_uint(9);
+        enc.encode_uint(1000);
+
         // Encode cand2 (ServerReflexive)
         enc.encode_map(9);
-        enc.encode_uint(1); enc.encode_uint(static_cast<uint64_t>(CandidateType::ServerReflexive));
-        enc.encode_uint(2); enc.encode_string("srflx:1.2.3.4:12345");
-        enc.encode_uint(3); enc.encode_string("1.2.3.4");
-        enc.encode_uint(4); enc.encode_uint(12345);
-        enc.encode_uint(5); enc.encode_uint(0);
-        enc.encode_uint(6); enc.encode_uint(calculate_priority(CandidateType::ServerReflexive));
-        enc.encode_uint(7); enc.encode_string("192.168.1.1");
-        enc.encode_uint(8); enc.encode_uint(5000);
-        enc.encode_uint(9); enc.encode_uint(2000);
+        enc.encode_uint(1);
+        enc.encode_uint(static_cast<uint64_t>(CandidateType::ServerReflexive));
+        enc.encode_uint(2);
+        enc.encode_string("srflx:1.2.3.4:12345");
+        enc.encode_uint(3);
+        enc.encode_string("1.2.3.4");
+        enc.encode_uint(4);
+        enc.encode_uint(12345);
+        enc.encode_uint(5);
+        enc.encode_uint(0);
+        enc.encode_uint(6);
+        enc.encode_uint(calculate_priority(CandidateType::ServerReflexive));
+        enc.encode_uint(7);
+        enc.encode_string("192.168.1.1");
+        enc.encode_uint(8);
+        enc.encode_uint(5000);
+        enc.encode_uint(9);
+        enc.encode_uint(2000);
 
         Bytes cbor_data = enc.take();
         ASSERT(!cbor_data.empty());
@@ -1970,9 +1983,9 @@ static bool test_pct_029()
         ASSERT_EQ(static_cast<int>(result.value().decision), static_cast<int>(PolicyDecision::Allow));
     }
 
-    // Test 2: Enterprise-standard allows write for members too (require-certificate rule at priority 100 allows all Member ops)
-    // Note: The enterprise-standard preset has a baseline "require-certificate" rule at priority 100
-    // that allows any operation for Members with CAP_VERIFY. More specific rules are at lower priority.
+    // Test 2: Enterprise-standard allows write for members too (require-certificate rule at priority 100 allows all
+    // Member ops) Note: The enterprise-standard preset has a baseline "require-certificate" rule at priority 100 that
+    // allows any operation for Members with CAP_VERIFY. More specific rules are at lower priority.
     {
         PolicyEvaluationContext ctx;
         ctx.session_id = "test-session";
@@ -2004,7 +2017,7 @@ static bool test_pct_029()
         ASSERT_EQ(static_cast<int>(result.value().decision), static_cast<int>(PolicyDecision::Allow));
     }
 
-// Test 4: Custom deny-write policy
+    // Test 4: Custom deny-write policy
     {
         PolicyEngine engine_custom(PolicyEngine::Config{.enable_caching = false});
         auto clear_res = engine_custom.clear_policies();
@@ -2170,7 +2183,8 @@ static bool test_pct_030()
         ASSERT(id_res);
         auto identity = std::move(id_res.value());
 
-        auto session_res = Session::create(SessionId{}, identity.node_id(), Certificate{}, CapabilitySet{}, 1000, 3600000000000LL);
+        auto session_res =
+            Session::create(SessionId{}, identity.node_id(), Certificate{}, CapabilitySet{}, 1000, 3600000000000LL);
         ASSERT(session_res);
         auto session = std::move(session_res.value());
         session.on_event(SessionEvent::Close, 2000);
@@ -2234,7 +2248,8 @@ static bool test_pct_031()
     ASSERT(id_res);
     auto identity = std::move(id_res.value());
 
-    auto session_res = Session::create(SessionId{}, identity.node_id(), Certificate{}, CapabilitySet{}, 1000, 3600000000000LL);
+    auto session_res =
+        Session::create(SessionId{}, identity.node_id(), Certificate{}, CapabilitySet{}, 1000, 3600000000000LL);
     ASSERT(session_res);
     auto session = std::move(session_res.value());
     session.on_event(SessionEvent::Established, 1000);

@@ -138,7 +138,9 @@ static Result<Bytes> mock_kem_decapsulate(BytesView privkey, BytesView ciphertex
 
 static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView aad, BytesView pt)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     Bytes ct(pt.size() + 16);
     std::copy(pt.begin(), pt.end(), ct.begin());
     return ct;
@@ -146,9 +148,12 @@ static Result<Bytes> mock_aead_encrypt(BytesView key, BytesView nonce, BytesView
 
 static Result<Bytes> mock_aead_decrypt(BytesView key, BytesView nonce, BytesView aad, BytesView ct)
 {
-    (void)key; (void)nonce; (void)aad;
+    (void)key;
+    (void)nonce;
+    (void)aad;
     if (ct.size() < 16)
-        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None), "ct too short", __FILE__, __LINE__);
+        return Error(ErrorCode(ErrorCategory::Crypto, 1, Severity::Error, RetryClass::NoRetry, Recovery::None),
+                     "ct too short", __FILE__, __LINE__);
     return Bytes(ct.begin(), ct.end() - 16);
 }
 
@@ -215,7 +220,9 @@ static bool test_cross_mesh_contract_execution()
     router_config_a.local_gateway_node_id = "gateway-a";
 
     bool execute_called_a = false;
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local_a = [&](const std::string& contract_id, const runtime::ContractInput& input, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local_a =
+        [&](const std::string& contract_id, const runtime::ContractInput& input,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         execute_called_a = true;
         ASSERT_STREQ(contract_id, "echo");
         runtime::ContractResult result;
@@ -225,7 +232,8 @@ static bool test_cross_mesh_contract_execution()
 
     bool send_called_a = false;
     std::string sent_to_mesh;
-    federation::CrossMeshRouter::SendRemoteFn send_remote_a = [&](const std::string& dest_mesh, const std::string&, BytesView) -> Result<void> {
+    federation::CrossMeshRouter::SendRemoteFn send_remote_a = [&](const std::string& dest_mesh, const std::string&,
+                                                                  BytesView) -> Result<void> {
         send_called_a = true;
         sent_to_mesh = dest_mesh;
         return {};
@@ -233,7 +241,8 @@ static bool test_cross_mesh_contract_execution()
 
     federation::CrossMeshExecutionResponse response_from_a;
     bool response_received_a = false;
-    federation::CrossMeshRouter::OnResponseFn on_response_a = [&](const std::string&, const federation::CrossMeshExecutionResponse& resp) {
+    federation::CrossMeshRouter::OnResponseFn on_response_a = [&](const std::string&,
+                                                                  const federation::CrossMeshExecutionResponse& resp) {
         response_received_a = true;
         response_from_a = resp;
     };
@@ -254,7 +263,9 @@ static bool test_cross_mesh_contract_execution()
     router_config_b.local_gateway_node_id = "gateway-b";
 
     bool execute_called_b = false;
-    federation::CrossMeshRouter::ExecuteLocalFn execute_local_b = [&](const std::string& contract_id, const runtime::ContractInput& input, const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
+    federation::CrossMeshRouter::ExecuteLocalFn execute_local_b =
+        [&](const std::string& contract_id, const runtime::ContractInput& input,
+            const runtime::RuntimeContext&) -> Result<runtime::ContractResult> {
         execute_called_b = true;
         ASSERT_STREQ(contract_id, "echo");
         runtime::ContractResult result;
@@ -263,12 +274,14 @@ static bool test_cross_mesh_contract_execution()
     };
 
     bool send_called_b = false;
-    federation::CrossMeshRouter::SendRemoteFn send_remote_b = [&](const std::string&, const std::string&, BytesView) -> Result<void> {
+    federation::CrossMeshRouter::SendRemoteFn send_remote_b = [&](const std::string&, const std::string&,
+                                                                  BytesView) -> Result<void> {
         send_called_b = true;
         return {};
     };
 
-    federation::CrossMeshRouter::OnResponseFn on_response_b = [&](const std::string&, const federation::CrossMeshExecutionResponse&) {};
+    federation::CrossMeshRouter::OnResponseFn on_response_b = [&](const std::string&,
+                                                                  const federation::CrossMeshExecutionResponse&) {};
 
     federation::CrossMeshRouter router_b(router_config_b, execute_local_b, send_remote_b, on_response_b);
 

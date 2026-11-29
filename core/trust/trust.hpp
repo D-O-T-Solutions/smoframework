@@ -177,7 +177,8 @@ namespace smo {
         // --- Attestation ---
 
         // Verify an attestation (check timestamp window + signature)
-        Result<void> verify_attestation(const Attestation& att, int64_t now, int64_t max_age = 3600000000000LL, const CryptoProvider* crypto = nullptr) const;
+        Result<void> verify_attestation(const Attestation& att, int64_t now, int64_t max_age = 3600000000000LL,
+                                        const CryptoProvider* crypto = nullptr) const;
 
         // Apply an attestation to the subject's score
         void apply_attestation(const Attestation& att);

@@ -492,7 +492,8 @@ namespace smo {
         auto result = session->on_event(SessionEvent::Close, now);
         if (result && telemetry_)
         {
-            telemetry_->increment_counter("smo_sessions_close_total", "result=success,state_before=" + std::string(to_string(state_before)));
+            telemetry_->increment_counter("smo_sessions_close_total",
+                                          "result=success,state_before=" + std::string(to_string(state_before)));
             telemetry_->set_gauge("smo_sessions_active", static_cast<double>(sessions_.size()), "");
         }
         else if (telemetry_)
@@ -508,18 +509,22 @@ namespace smo {
         if (!session)
         {
             if (telemetry_)
-                telemetry_->increment_counter("smo_sessions_transition_total", "result=not_found,event=" + std::to_string(static_cast<int>(event)));
+                telemetry_->increment_counter("smo_sessions_transition_total",
+                                              "result=not_found,event=" + std::to_string(static_cast<int>(event)));
             return SMO_ERR_SESSION(501, Info, RetrySafe, Reconnect, "session not found");
         }
         auto state_before = session->state();
         auto result = session->on_event(event, now);
         if (result && telemetry_)
         {
-            telemetry_->increment_counter("smo_sessions_transition_total", "result=success,from=" + std::string(to_string(state_before)) + ",to=" + std::string(to_string(session->state())));
+            telemetry_->increment_counter("smo_sessions_transition_total",
+                                          "result=success,from=" + std::string(to_string(state_before)) +
+                                              ",to=" + std::string(to_string(session->state())));
         }
         else if (telemetry_)
         {
-            telemetry_->increment_counter("smo_sessions_transition_total", "result=failed,event=" + std::to_string(static_cast<int>(event)));
+            telemetry_->increment_counter("smo_sessions_transition_total",
+                                          "result=failed,event=" + std::to_string(static_cast<int>(event)));
         }
         return result;
     }
@@ -556,7 +561,8 @@ namespace smo {
 
     // ── Channel management (RFC 0042) ──────────────────────────────────
 
-    Result<Channel*> SessionManager::get_or_create_channel(const SessionId& session_id, uint16_t channel_id, int64_t now_ns)
+    Result<Channel*> SessionManager::get_or_create_channel(const SessionId& session_id, uint16_t channel_id,
+                                                           int64_t now_ns)
     {
         auto* session = lookup(session_id);
         if (!session)

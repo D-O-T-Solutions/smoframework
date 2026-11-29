@@ -13,19 +13,16 @@ namespace smo::bootstrap {
         auto& LOG = smo::runtime::global_logger();
     }
 
-BootstrapClient::Result BootstrapClient::bootstrap(const Endpoint& seed_ep,
-                                                         const CryptoProvider& crypto,
-                                                         const Identity& local_identity,
-                                                         const PeerRecord& self_record,
-                                                         DiscoveryEngine& discovery_engine,
-                                                         const Bytes& server_cert_blob,
-                                                         const Bytes& server_signing_key,
-                                                         const Bytes& root_public_key,
-                                                         const std::string& mesh_id,
-                                                         uint64_t current_epoch) {
+    BootstrapClient::Result BootstrapClient::bootstrap(const Endpoint& seed_ep, const CryptoProvider& crypto,
+                                                       const Identity& local_identity, const PeerRecord& self_record,
+                                                       DiscoveryEngine& discovery_engine, const Bytes& server_cert_blob,
+                                                       const Bytes& server_signing_key, const Bytes& root_public_key,
+                                                       const std::string& mesh_id, uint64_t current_epoch)
+    {
         // 1. Raw TCP connect + version handshake (Sync connection type)
         auto raw_session = TransportRegistry::instance().get("tcp")->connect(seed_ep, ConnectionType::Sync);
-        if (!raw_session) {
+        if (!raw_session)
+        {
             LOG.warn("Seed connection failed: connection failed");
             return {PeerRecord{}, false};
         }
@@ -44,7 +41,8 @@ BootstrapClient::Result BootstrapClient::bootstrap(const Endpoint& seed_ep,
 
         SecureSession sec(fd, sec_cfg, crypto);
         auto hs = sec.handshake();
-        if (!hs) {
+        if (!hs)
+        {
             LOG.warn("Seed PQ handshake failed: " + hs.error().message);
             return {PeerRecord{}, false};
         }
@@ -55,19 +53,22 @@ BootstrapClient::Result BootstrapClient::bootstrap(const Endpoint& seed_ep,
         hello.endpoint = self_record.endpoint;
         auto hello_data = hello.serialize();
         auto send_res = sec.send(BytesView(hello_data));
-        if (!send_res) {
+        if (!send_res)
+        {
             LOG.warn("Seed HELLO send failed: " + send_res.error().message);
             return {PeerRecord{}, false};
         }
 
         // 4. Read WELCOME (encrypted)
         auto welcome_data = sec.recv();
-        if (!welcome_data) {
+        if (!welcome_data)
+        {
             LOG.warn("Seed WELCOME read failed: recv failed");
             return {PeerRecord{}, false};
         }
         auto welcome = WelcomeMsg::deserialize(BytesView(welcome_data.value()));
-        if (!welcome) {
+        if (!welcome)
+        {
             LOG.warn("Seed WELCOME parse failed: parse failed");
             return {PeerRecord{}, false};
         }

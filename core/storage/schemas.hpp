@@ -8,21 +8,19 @@
 
 namespace smo {
 
-struct SchemaDefinition
-{
-    StoreID store_id;
-    int schema_version;
-    const char* frozen_schema_ddl;
-    const char* fallback_kv_schema;
-};
-
-// Compile-time schema table for all 8 stores
-inline constexpr SchemaDefinition kSchemaTable[] = {
-    // StoreID::Node (0) - node.db
+    struct SchemaDefinition
     {
-        StoreID::Node,
-        1,
-        R"(
+        StoreID store_id;
+        int schema_version;
+        const char* frozen_schema_ddl;
+        const char* fallback_kv_schema;
+    };
+
+    // Compile-time schema table for all 8 stores
+    inline constexpr SchemaDefinition kSchemaTable[] = {
+        // StoreID::Node (0) - node.db
+        {StoreID::Node, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS identity (
                 key BLOB PRIMARY KEY,
                 node_id TEXT NOT NULL,
@@ -50,14 +48,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_routes_node_id ON routes(node_id);
             CREATE INDEX IF NOT EXISTS idx_routes_last_seen ON routes(last_seen);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Mesh (1) - mesh.db
-    {
-        StoreID::Mesh,
-        1,
-        R"(
+        // StoreID::Mesh (1) - mesh.db
+        {StoreID::Mesh, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS mesh_config (
                 key BLOB PRIMARY KEY,
                 mesh_id TEXT NOT NULL,
@@ -86,14 +81,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_members_node_id ON members(node_id);
             CREATE INDEX IF NOT EXISTS idx_members_status ON members(status);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Session (2) - session.db
-    {
-        StoreID::Session,
-        1,
-        R"(
+        // StoreID::Session (2) - session.db
+        {StoreID::Session, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS sessions (
                 key BLOB PRIMARY KEY,
                 session_id BLOB NOT NULL UNIQUE,
@@ -117,14 +109,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
             CREATE INDEX IF NOT EXISTS idx_sessions_active ON sessions(active);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Trust (3) - trust.db
-    {
-        StoreID::Trust,
-        1,
-        R"(
+        // StoreID::Trust (3) - trust.db
+        {StoreID::Trust, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS trust_scores (
                 key BLOB PRIMARY KEY,
                 node_id TEXT NOT NULL,
@@ -155,14 +144,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_attestations_subject ON attestations(subject_id);
             CREATE INDEX IF NOT EXISTS idx_attestations_witness ON attestations(witness_id);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Audit (4) - audit.db
-    {
-        StoreID::Audit,
-        1,
-        R"(
+        // StoreID::Audit (4) - audit.db
+        {StoreID::Audit, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS audit_log (
                 key BLOB PRIMARY KEY,
                 sequence INTEGER NOT NULL,
@@ -183,14 +169,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_audit_sequence ON audit_log(sequence);
             CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON audit_log(timestamp);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::DAG (5) - dag.db
-    {
-        StoreID::DAG,
-        1,
-        R"(
+        // StoreID::DAG (5) - dag.db
+        {StoreID::DAG, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS dags (
                 key BLOB PRIMARY KEY,
                 graph_id TEXT NOT NULL UNIQUE,
@@ -208,14 +191,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_dags_intent ON dags(intent_id);
             CREATE INDEX IF NOT EXISTS idx_dags_compiled ON dags(compiled_at);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Peer (6) - peer.db
-    {
-        StoreID::Peer,
-        1,
-        R"(
+        // StoreID::Peer (6) - peer.db
+        {StoreID::Peer, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS peers (
                 key BLOB PRIMARY KEY,
                 node_id TEXT NOT NULL,
@@ -246,14 +226,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_peer_events_node ON peer_events(node_id);
             CREATE INDEX IF NOT EXISTS idx_peer_events_time ON peer_events(timestamp);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Governance (7) - governance.db
-    {
-        StoreID::Governance,
-        1,
-        R"(
+        // StoreID::Governance (7) - governance.db
+        {StoreID::Governance, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS proposals (
                 key BLOB PRIMARY KEY,
                 proposal_id TEXT NOT NULL UNIQUE,
@@ -290,14 +267,11 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_votes_proposal ON votes(proposal_id);
             CREATE INDEX IF NOT EXISTS idx_votes_voter ON votes(voter_id);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
 
-    // StoreID::Policy (8) - policy.db
-    {
-        StoreID::Policy,
-        1,
-        R"(
+        // StoreID::Policy (8) - policy.db
+        {StoreID::Policy, 1,
+         R"(
             CREATE TABLE IF NOT EXISTS policies (
                 key BLOB PRIMARY KEY,
                 name TEXT NOT NULL UNIQUE,
@@ -317,33 +291,34 @@ inline constexpr SchemaDefinition kSchemaTable[] = {
             CREATE INDEX IF NOT EXISTS idx_policies_name ON policies(name);
             CREATE INDEX IF NOT EXISTS idx_policies_updated ON policies(updated_at);
         )",
-        "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"
-    },
-};
+         "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"},
+    };
 
-// Get schema definition for a store
-inline const SchemaDefinition& get_schema(StoreID id)
-{
-    for (const auto& schema : kSchemaTable)
+    // Get schema definition for a store
+    inline const SchemaDefinition& get_schema(StoreID id)
     {
-        if (schema.store_id == id)
-            return schema;
+        for (const auto& schema : kSchemaTable)
+        {
+            if (schema.store_id == id)
+                return schema;
+        }
+        // Fallback - should never happen if all stores are defined
+        static const SchemaDefinition fallback = {
+            StoreID::Node, 1, "",
+            "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"};
+        return fallback;
     }
-    // Fallback - should never happen if all stores are defined
-    static const SchemaDefinition fallback = {StoreID::Node, 1, "", "CREATE TABLE IF NOT EXISTS kv (key BLOB PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;"};
-    return fallback;
-}
 
-// Get the frozen DDL for a store
-inline const char* get_frozen_schema(StoreID id)
-{
-    return get_schema(id).frozen_schema_ddl;
-}
+    // Get the frozen DDL for a store
+    inline const char* get_frozen_schema(StoreID id)
+    {
+        return get_schema(id).frozen_schema_ddl;
+    }
 
-// Get the schema version for a store
-inline int get_schema_version(StoreID id)
-{
-    return get_schema(id).schema_version;
-}
+    // Get the schema version for a store
+    inline int get_schema_version(StoreID id)
+    {
+        return get_schema(id).schema_version;
+    }
 
 } // namespace smo

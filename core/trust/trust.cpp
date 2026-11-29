@@ -383,7 +383,8 @@ namespace smo {
         return anchors_;
     }
 
-    Result<void> TrustManager::verify_attestation(const Attestation& att, int64_t now, int64_t max_age, const CryptoProvider* crypto) const
+    Result<void> TrustManager::verify_attestation(const Attestation& att, int64_t now, int64_t max_age,
+                                                  const CryptoProvider* crypto) const
     {
         if (att.timestamp <= 0)
             return SMO_ERR_TRUST(208, Warn, NoRetry, None, "attestation missing timestamp");
@@ -405,7 +406,8 @@ namespace smo {
             }
         }
         if (!anchor)
-            return SMO_ERR_TRUST(206, Error, NoRetry, None, "witness not a trust anchor: " + smo::bytes_to_hex(att.witness_id.value));
+            return SMO_ERR_TRUST(206, Error, NoRetry, None,
+                                 "witness not a trust anchor: " + smo::bytes_to_hex(att.witness_id.value));
 
         // Verify signature
         if (!crypto)
@@ -415,15 +417,14 @@ namespace smo {
         }
 
         // Reconstruct canonical payload (without signature)
-        Bytes payload = Attestation{
-            att.witness_id,
-            att.subject_id,
-            att.claimed_score,
-            att.timestamp,
-            Bytes{} // empty signature
-        }.serialize();
+        Bytes payload =
+            Attestation{
+                att.witness_id, att.subject_id, att.claimed_score, att.timestamp, Bytes{} // empty signature
+            }
+                .serialize();
 
-        auto verify_result = crypto->signer.verify(BytesView(payload), BytesView(att.signature), BytesView(anchor->public_key));
+        auto verify_result =
+            crypto->signer.verify(BytesView(payload), BytesView(att.signature), BytesView(anchor->public_key));
         if (!verify_result)
             return verify_result.error();
         if (!verify_result.value())
@@ -473,14 +474,16 @@ namespace smo {
                 }
             }
             if (!anchor)
-                return SMO_ERR_TRUST(206, Error, NoRetry, None, "digest origin not a trust anchor: " + smo::bytes_to_hex(digest.origin.value));
+                return SMO_ERR_TRUST(206, Error, NoRetry, None,
+                                     "digest origin not a trust anchor: " + smo::bytes_to_hex(digest.origin.value));
 
             // Reconstruct canonical payload (without signature)
             TrustDigest payload_digest = digest;
             payload_digest.signature.clear();
             Bytes payload = payload_digest.serialize();
 
-            auto verify_res = crypto->signer.verify(BytesView(payload_digest.serialize()), BytesView(digest.signature), BytesView(anchor->public_key));
+            auto verify_res = crypto->signer.verify(BytesView(payload_digest.serialize()), BytesView(digest.signature),
+                                                    BytesView(anchor->public_key));
             if (!verify_res)
                 return verify_res.error();
             if (!verify_res.value())
@@ -489,7 +492,8 @@ namespace smo {
         else if (!digest.signature.empty())
         {
             // Signature present but no crypto provider to verify
-            return SMO_ERR_TRUST(206, Error, NoRetry, None, "crypto provider required for digest signature verification");
+            return SMO_ERR_TRUST(206, Error, NoRetry, None,
+                                 "crypto provider required for digest signature verification");
         }
 
         for (const auto& score : digest.scores)

@@ -72,7 +72,6 @@ namespace smo::bootstrap {
     // handled: snapshot assembled, encoded as CBOR, sent back as BOOTSTRAP_RESPONSE.
     void register_bootstrap_handler(network::PacketDispatcher& dispatcher, MeshManager& mesh_mgr,
                                     authority::MeshAuthority& authority, GovernanceEngine* governance,
-                                    recovery::CRL* crl, hl::Transport* transport,
-                                    mesh::MeshFsm* mesh_fsm = nullptr);
+                                    recovery::CRL* crl, hl::Transport* transport, mesh::MeshFsm* mesh_fsm = nullptr);
 
 } // namespace smo::bootstrap

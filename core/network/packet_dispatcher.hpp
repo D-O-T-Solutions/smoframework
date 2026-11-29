@@ -27,7 +27,8 @@ namespace smo::network {
         using PacketHandler = std::function<void(Packet&&)>;
         using ErrorHandler = std::function<void(std::error_code)>;
 
-        class Transport {
+        class Transport
+        {
         public:
             virtual ~Transport() = default;
             virtual std::error_code listen(const Endpoint&, PacketHandler, ErrorHandler) = 0;
@@ -35,7 +36,7 @@ namespace smo::network {
             virtual std::error_code send(Packet&&, const smo::Endpoint&) = 0;
             virtual void close() noexcept = 0;
         };
-    }
+    } // namespace hl
 
     // Gossip frame magic: "GOSP" (big-endian uint32) — marks raw gossip payloads
     inline constexpr uint32_t kGossipFrameMagic = 0x474F5350;

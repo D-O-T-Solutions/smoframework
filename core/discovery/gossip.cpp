@@ -74,7 +74,8 @@ namespace smo {
     {
         if (!telemetry_)
             return;
-        telemetry_->increment_counter("smo_gossip_messages_total", "transport=" + transport + ",result=" + (success ? "success" : "failure"));
+        telemetry_->increment_counter("smo_gossip_messages_total",
+                                      "transport=" + transport + ",result=" + (success ? "success" : "failure"));
     }
 
     Bytes GossipEngine::pending_updates(uint64_t since_sequence) const
@@ -288,8 +289,8 @@ namespace smo {
 
         if (telemetry_)
         {
-            telemetry_->record_histogram("smo_gossip_payload_size_bytes",
-                                         static_cast<double>(payload.size()), "transport=tcp");
+            telemetry_->record_histogram("smo_gossip_payload_size_bytes", static_cast<double>(payload.size()),
+                                         "transport=tcp");
         }
 
         // Frame: SMO FrameHeader + [GOSP magic:4] + typed payload
@@ -348,8 +349,8 @@ namespace smo {
 
         if (telemetry_)
         {
-            telemetry_->record_histogram("smo_gossip_payload_size_bytes",
-                                         static_cast<double>(payload.size()), "transport=udp");
+            telemetry_->record_histogram("smo_gossip_payload_size_bytes", static_cast<double>(payload.size()),
+                                         "transport=udp");
         }
 
         // Frame: [magic:1='D'][type:1=Gossip][payload]

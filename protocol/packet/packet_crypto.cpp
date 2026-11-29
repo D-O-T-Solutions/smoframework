@@ -11,8 +11,8 @@ namespace smo {
 
     namespace {
 
-        constexpr size_t kAeadTagLen = aead::XChaCha20Provider::kMacSize;   // 16
-        constexpr size_t kAeadKeyLen = aead::XChaCha20Provider::kKeySize;   // 32
+        constexpr size_t kAeadTagLen = aead::XChaCha20Provider::kMacSize;     // 16
+        constexpr size_t kAeadKeyLen = aead::XChaCha20Provider::kKeySize;     // 32
         constexpr size_t kAeadNonceLen = aead::XChaCha20Provider::kNonceSize; // 24
 
         bool is_zero_session(const std::array<uint8_t, 16>& sid) noexcept

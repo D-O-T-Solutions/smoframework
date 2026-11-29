@@ -22,8 +22,8 @@ namespace smo {
 
         struct ShamirShare
         {
-            uint8_t index;   // Share index (x-coordinate), 1..N
-            Bytes y;         // y-coordinate (32 bytes for 256-bit secret)
+            uint8_t index; // Share index (x-coordinate), 1..N
+            Bytes y;       // y-coordinate (32 bytes for 256-bit secret)
 
             Result<Bytes> serialize() const;
             static Result<ShamirShare> deserialize(BytesView data);

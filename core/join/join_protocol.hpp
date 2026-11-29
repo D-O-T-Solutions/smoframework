@@ -89,13 +89,13 @@ namespace smo::join {
     struct JoinResponse
     {
         uint8_t version = 1;
-        std::array<uint8_t, 8> nonce{};         // echoes request nonce
-        std::string certificate_pem;            // PEM-encoded certificate
-        std::string mesh_id;                    // assigned mesh_id
-        Bytes bootstrap_ticket;                 // opaque ticket for BOOTSTRAP_SYNC
-        int64_t server_time = 0;                // UNIX ms — Authority's clock (for drift correction)
-        uint64_t capability_bitmap = 0;         // echoed from request, filtered by Authority
-        Bytes ice_candidates_cbor;              // N4: ICE candidates (CBOR encoded)
+        std::array<uint8_t, 8> nonce{}; // echoes request nonce
+        std::string certificate_pem;    // PEM-encoded certificate
+        std::string mesh_id;            // assigned mesh_id
+        Bytes bootstrap_ticket;         // opaque ticket for BOOTSTRAP_SYNC
+        int64_t server_time = 0;        // UNIX ms — Authority's clock (for drift correction)
+        uint64_t capability_bitmap = 0; // echoed from request, filtered by Authority
+        Bytes ice_candidates_cbor;      // N4: ICE candidates (CBOR encoded)
 
         Bytes encode_cbor() const;
         static Result<JoinResponse> decode_cbor(BytesView data);

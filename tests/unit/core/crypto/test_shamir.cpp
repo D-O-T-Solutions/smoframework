@@ -40,9 +40,7 @@ static int failures = 0;
 
 static RngRef make_test_rng()
 {
-    return RngRef(nullptr, [](void*, uint8_t* buf, size_t len) {
-        random::fill(BytesMutView{buf, len});
-    });
+    return RngRef(nullptr, [](void*, uint8_t* buf, size_t len) { random::fill(BytesMutView{buf, len}); });
 }
 
 static bool test_shamir_split_recover_roundtrip()
@@ -53,7 +51,10 @@ static bool test_shamir_split_recover_roundtrip()
     rng.fill(BytesMutView{secret.data(), secret.size()});
 
     // Test various M-of-N configurations (smaller for test speed)
-    struct TestCase { uint8_t N, M; };
+    struct TestCase
+    {
+        uint8_t N, M;
+    };
     TestCase cases[] = {{3, 2}, {5, 3}, {10, 5}, {20, 10}};
 
     for (auto tc : cases)
@@ -235,9 +236,7 @@ static bool test_recovery_package_v2_create_recover()
     ASSERT(depkg.shares.size() == 5);
 
     // Recover with 3 passphrases (indices 1, 2, 3)
-    std::vector<std::pair<uint8_t, std::string>> recovery_passphrases = {
-        {1, "pass1"}, {2, "pass2"}, {3, "pass3"}
-    };
+    std::vector<std::pair<uint8_t, std::string>> recovery_passphrases = {{1, "pass1"}, {2, "pass2"}, {3, "pass3"}};
 
     auto recovered_kp = depkg.recover(recovery_passphrases);
     ASSERT(recovered_kp);
@@ -274,9 +273,7 @@ static bool test_recovery_package_v2_wrong_passphrase_fails()
     auto depkg = std::move(depkg_res).value();
 
     // Try recovery with wrong passphrase
-    std::vector<std::pair<uint8_t, std::string>> wrong_passes = {
-        {1, "wrong1"}, {2, "pass2"}
-    };
+    std::vector<std::pair<uint8_t, std::string>> wrong_passes = {{1, "wrong1"}, {2, "pass2"}};
 
     auto recovered_kp = depkg.recover(wrong_passes);
     ASSERT(!recovered_kp);
@@ -311,9 +308,7 @@ static bool test_recovery_package_v2_insufficient_shares_fails()
     auto depkg = std::move(depkg_res).value();
 
     // Only provide 2 passphrases for threshold 3
-    std::vector<std::pair<uint8_t, std::string>> insufficient = {
-        {1, "pass1"}, {2, "pass2"}
-    };
+    std::vector<std::pair<uint8_t, std::string>> insufficient = {{1, "pass1"}, {2, "pass2"}};
 
     auto recovered_kp = depkg.recover(insufficient);
     ASSERT(!recovered_kp);
@@ -368,9 +363,7 @@ static bool test_recovery_package_v2_tampered_share_fails()
     auto depkg = std::move(depkg_res).value();
 
     // Try recovery - should fail due to tampered share
-    std::vector<std::pair<uint8_t, std::string>> passes = {
-        {1, "pass1"}, {2, "pass2"}
-    };
+    std::vector<std::pair<uint8_t, std::string>> passes = {{1, "pass1"}, {2, "pass2"}};
 
     auto recovered_kp = depkg.recover(passes);
     ASSERT(!recovered_kp);

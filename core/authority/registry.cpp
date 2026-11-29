@@ -946,7 +946,8 @@ namespace smo::authority {
         sqlite3_stmt* stmt = nullptr;
         if (sqlite3_prepare_v2(db_, sql, -1, &stmt, nullptr) != SQLITE_OK)
         {
-            return map_sqlite_error<std::optional<IntermediateCARecord>>(SQLITE_ERROR, db_, "prepare get_intermediate_ca");
+            return map_sqlite_error<std::optional<IntermediateCARecord>>(SQLITE_ERROR, db_,
+                                                                         "prepare get_intermediate_ca");
         }
         sqlite3_bind_text(stmt, 1, ca_id.c_str(), -1, SQLITE_STATIC);
         std::optional<IntermediateCARecord> result;
@@ -984,7 +985,8 @@ namespace smo::authority {
         sqlite3_stmt* stmt = nullptr;
         if (sqlite3_prepare_v2(db_, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
         {
-            return map_sqlite_error<std::vector<IntermediateCARecord>>(SQLITE_ERROR, db_, "prepare list_intermediate_cas");
+            return map_sqlite_error<std::vector<IntermediateCARecord>>(SQLITE_ERROR, db_,
+                                                                       "prepare list_intermediate_cas");
         }
         if (!status.empty())
         {

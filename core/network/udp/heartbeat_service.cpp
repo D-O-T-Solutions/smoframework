@@ -27,8 +27,7 @@ namespace smo::network::udp {
     HeartbeatService::HeartbeatService() : config_(default_config()) {}
 
     Result<void> HeartbeatService::start(UdpListener& udp_listener, smo::MembershipTable& membership,
-                                         smo::HealthMonitor& health,
-                                         smo::network::relay::RelayService* relay_service)
+                                         smo::HealthMonitor& health, smo::network::relay::RelayService* relay_service)
     {
         // No bind: reuse the daemon's single UDP socket (bound by the main listener).
         udp_ = &udp_listener;
@@ -275,8 +274,8 @@ namespace smo::network::udp {
         auto res = udp_->send_to(target, framed);
         if (res)
         {
-            std::printf("[smo-node] heartbeat: HOLE PUNCH attempt %d -> %s:%u (mapped)\n",
-                        state.attempts, target.host.c_str(), static_cast<unsigned>(target.port));
+            std::printf("[smo-node] heartbeat: HOLE PUNCH attempt %d -> %s:%u (mapped)\n", state.attempts,
+                        target.host.c_str(), static_cast<unsigned>(target.port));
         }
 
         // Record ping sent for health tracking
@@ -344,7 +343,8 @@ namespace smo::network::udp {
             }
             else
             {
-                if (it->second.path == "relay_unavailable" || it->second.path == "relay_failed" || it->second.path == "failed")
+                if (it->second.path == "relay_unavailable" || it->second.path == "relay_failed" ||
+                    it->second.path == "failed")
                     return NatTestStatus::Blocked;
             }
         }
@@ -383,16 +383,14 @@ namespace smo::network::udp {
         auto res = relay_service_->forward_frame(rec.node_id, framed);
         if (res)
         {
-            std::printf("[smo-node] heartbeat: PING -> %s via relay (%s:%u)\n",
-                        rec.node_id.to_string().c_str(),
-                        relay_ep.host.c_str(),
-                        static_cast<unsigned>(relay_ep.port));
+            std::printf("[smo-node] heartbeat: PING -> %s via relay (%s:%u)\n", rec.node_id.to_string().c_str(),
+                        relay_ep.host.c_str(), static_cast<unsigned>(relay_ep.port));
             record_hole_punch_result(rec.node_id, true, "relay");
         }
         else
         {
-            std::printf("[smo-node] heartbeat: Relay forward failed for %s: %s\n",
-                        rec.node_id.to_string().c_str(), res.error().message.c_str());
+            std::printf("[smo-node] heartbeat: Relay forward failed for %s: %s\n", rec.node_id.to_string().c_str(),
+                        res.error().message.c_str());
             record_hole_punch_result(rec.node_id, false, "relay_failed");
         }
 

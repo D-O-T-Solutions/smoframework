@@ -86,10 +86,15 @@ namespace smo {
 
     // ── TcpSession ──────────────────────────────────────────────────────────
 
-    TcpSession::TcpSession(int fd, Endpoint remote) : fd_(fd), remote_(std::move(remote)), open_(true), conn_type_(ConnectionType::Data) {}
+    TcpSession::TcpSession(int fd, Endpoint remote)
+        : fd_(fd), remote_(std::move(remote)), open_(true), conn_type_(ConnectionType::Data)
+    {
+    }
 
-TcpSession::TcpSession(int fd, Endpoint remote, ConnectionType conn_type)
-    : fd_(fd), remote_(std::move(remote)), open_(true), conn_type_(conn_type) {}
+    TcpSession::TcpSession(int fd, Endpoint remote, ConnectionType conn_type)
+        : fd_(fd), remote_(std::move(remote)), open_(true), conn_type_(conn_type)
+    {
+    }
 
     TcpSession::~TcpSession() noexcept
     {

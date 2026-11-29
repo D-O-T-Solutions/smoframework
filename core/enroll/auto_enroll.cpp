@@ -771,22 +771,22 @@ namespace smo {
                                         verify_msg.push_back(static_cast<uint8_t>((manifest_epoch >> (b * 8)) & 0xFF));
                                     auto sig_ok = crypto->signer.verify(BytesView(verify_msg), BytesView(manifest_sig),
                                                                         BytesView(auth_pubkey));
-if (sig_ok && sig_ok.value())
-                            {
-                                std::printf("    manifest: signature VALID (epoch=%llu)\n",
-                                            (unsigned long long)manifest_epoch);
-                            }
-                            else
-                            {
-                                return SMO_ERR_CERT(220, Error, RetrySafe, None,
-                                                    "manifest delta signature verification failed");
-                            }
+                                    if (sig_ok && sig_ok.value())
+                                    {
+                                        std::printf("    manifest: signature VALID (epoch=%llu)\n",
+                                                    (unsigned long long)manifest_epoch);
+                                    }
+                                    else
+                                    {
+                                        return SMO_ERR_CERT(220, Error, RetrySafe, None,
+                                                            "manifest delta signature verification failed");
+                                    }
                                 }
-else
-                            {
-                                return SMO_ERR_CERT(220, Error, RetrySafe, None,
-                                                    "manifest delta envelope missing data/sig fields");
-                            }
+                                else
+                                {
+                                    return SMO_ERR_CERT(220, Error, RetrySafe, None,
+                                                        "manifest delta envelope missing data/sig fields");
+                                }
                             }
                             else
                             {

@@ -123,8 +123,8 @@ static bool test_window_large_jump_clears_window()
     // Jump far beyond the window: old bits are discarded.
     ASSERT(w.commit(200));
     ASSERT_EQ(w.highest(), 200U);
-    ASSERT(w.is_acceptable(150)); // diff 50, unseen
-    ASSERT(w.is_acceptable(137)); // diff 63, unseen
+    ASSERT(w.is_acceptable(150));  // diff 50, unseen
+    ASSERT(w.is_acceptable(137));  // diff 63, unseen
     ASSERT(!w.is_acceptable(136)); // diff 64, stale
     return true;
 }

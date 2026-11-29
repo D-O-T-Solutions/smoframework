@@ -23,8 +23,9 @@ namespace smo {
         struct JoinResponse;
         struct BootstrapSyncResponse;
         Result<JoinResponse> process_join_request(const JoinRequest&, class MeshManager&, authority::MeshAuthority&);
-        Result<BootstrapSyncResponse> process_bootstrap_sync(const BootstrapSyncRequest&, class MeshManager&, authority::MeshAuthority&, recovery::CRL*);
-    }
+        Result<BootstrapSyncResponse> process_bootstrap_sync(const BootstrapSyncRequest&, class MeshManager&,
+                                                             authority::MeshAuthority&, recovery::CRL*);
+    } // namespace join
     struct HelloMsg;
     struct WelcomeMsg;
     struct PingMsg;
@@ -55,14 +56,9 @@ namespace smo::runtime {
 
         using SendFn = std::function<smo::Result<void>(smo::BytesView)>;
 
-        ProtocolService(
-            Config config,
-            smo::DiscoveryEngine& discovery,
-            smo::MeshManager& mesh_manager,
-            smo::authority::MeshAuthority& authority,
-            smo::recovery::CRL& crl,
-            const smo::NodeID& local_id,
-            const smo::PeerRecord& self_record);
+        ProtocolService(Config config, smo::DiscoveryEngine& discovery, smo::MeshManager& mesh_manager,
+                        smo::authority::MeshAuthority& authority, smo::recovery::CRL& crl, const smo::NodeID& local_id,
+                        const smo::PeerRecord& self_record);
 
         ~ProtocolService();
 
