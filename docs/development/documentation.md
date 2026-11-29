@@ -27,7 +27,8 @@ npm run preview --prefix docs
 ```
 
 The site uses VitePress, a pinned lockfile, built-in local search, a custom theme,
-and the `/smoframework/` base path. It has no runtime backend. Historical archive
+and the `/smoframework/` base path. New visitors start in light mode; the theme
+toggle preserves an explicit user choice. It has no runtime backend. Historical archive
 documents are linked to their GitHub source instead of compiled as current guides.
 The source-backed API register is curated; generated Doxygen is a later task once
 supported public interfaces have been selected.

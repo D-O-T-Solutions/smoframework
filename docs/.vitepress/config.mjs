@@ -7,9 +7,15 @@ export default defineConfig({
   base: '/smoframework/',
   lang: 'en-US',
   cleanUrls: false,
+  appearance: true,
   lastUpdated: true,
   srcExclude: ['archive/**', 'node_modules/**', 'README.md'],
   head: [
+    // Seed only a first visit. VitePress then preserves the user's explicit toggle.
+    ['script', { id: 'smo-default-light' }, `try {
+      const key = 'vitepress-theme-appearance';
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, 'light');
+    } catch {}`],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/smoframework/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#101726' }]
   ],
