@@ -105,10 +105,41 @@ The historical `dc4e64b` builds enumerate 104 entries: 66 come from upstream
 Google Benchmark, and 38 from SMO registrations, including three legacy stubs.
 This is not evidence of 104 substantive SMO tests. Current reporting withdraws
 those three stubs and validates separate SMO/upstream scopes; see the
-[test guide](../development/testing.md). Full Linux CI evidence for this change
-is pending. PQC-off coverage validates a
+[test guide](../development/testing.md) and current evidence below. PQC-off coverage validates a
 build/test configuration; CLI paths hardcoded to the PQC suite need separate
 behavior checks.
+
+## Scoped test reporting (TST-02)
+
+The three success-only `core`, `protocol` and `compiler` entries are retired.
+The runner validates actual CTest inventory, requires the retained SMO names and
+executes separate `smo`/`upstream` groups. Both groups remain failure gates.
+
+The [initial Linux run at `1ca34ad`](https://github.com/diofteso/smoframework/actions/runs/46293740990)
+correctly rejected inventory before executing tests: 37 SMO entries had labels,
+but 66 dependency entries in already-created nested directories lacked them.
+The first local fixture had only a dependency-root test and missed this layout.
+`cmake/TestScopes.cmake` now labels the processed dependency tree recursively.
+The regression fixture includes that production helper, reproduces root-only
+label rejection, and verifies recursive labeling plus real upstream failure
+propagation. This preserves the rejection rule rather than weakening it.
+
+At [`c3f1cf3`](https://github.com/diofteso/smoframework/commit/c3f1cf3d8aa0e326821dc45b6f9d2617764adfa1),
+all seven runtime configurations in
+[Linux CI](https://github.com/diofteso/smoframework/actions/runs/46294355853)
+pass: Debug/Release with GCC 11 and Clang 14, both ASan/UBSan jobs, and GCC PQC-off
+coverage. Each executes **37 SMO entries + 66 upstream entries**. Downloaded
+inventory/summary/JUnit reports agree on names and counts, with no failed or
+skipped entries. These are CTest entries, not 37 independently verified features.
+All 16 reporting-infrastructure checks pass separately on Linux and Windows,
+including the nested-directory regression and both scope failure directions.
+Clang-format, clang-tidy and the required aggregate CI status also pass.
+
+The same source passes [RPM build](https://github.com/diofteso/smoframework/actions/runs/46294355832)
+and [Fedora 39/40 install/uninstall checks](https://github.com/diofteso/smoframework/actions/runs/46295007039).
+Compiler behavior remains unverified; removing its success-only placeholder adds
+no behavior evidence. Benchmark gate validity remains TST-01. See the
+[test guide](../development/testing.md) for reports, commands and limitations.
 
 ## Open integration limits
 

@@ -65,6 +65,9 @@ source/artifact evidence. The list below remains a short status summary.
 
 - Linux core CI is recovered at the pinned commit above. Keep that matrix
   passing while closing the performance and cross-process integration gates.
+- [TST-02 reporting repair](./ci-status.md#scoped-test-reporting-tst-02) is verified
+  at `c3f1cf3`: success-only placeholders are withdrawn and SMO/dependency checks
+  have separate validated reports. Compiler behavior remains unverified.
 - The duplicate `liboqs` declaration has been removed during baseline recovery.
   The wrapper remains pinned at `0.16.0`; `WITH_PQC=OFF` now bypasses it. Fresh
   enabled/disabled Linux build/test CI now passes at `dc4e64b`; this does not
