@@ -116,9 +116,26 @@ jobs:
           test -s /usr/share/licenses/smo/NOTICE
           test -s /usr/share/licenses/smo/THIRD_PARTY_NOTICES.md
 
+      - name: Verify known notice bundle matches producing source
+        if: github.event_name == 'workflow_run'
+        run: |
+          test -s rpms/smo-notices.sha256
+          sha256sum --check --strict rpms/smo-notices.sha256
+
+      - name: Record manual notice-verification scope
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo 'Manual RPM URL: top-level notices are checked for presence; no trusted producer hash manifest is available.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Verify RPM package contents
         run: |
-          rpm -ql smo
+          rpm -ql smo > installed-package-files.txt
+          test -s installed-package-files.txt
+          cat installed-package-files.txt
+          if grep -E '^/usr/include/(gtest|gmock|benchmark)(/|$)|^/usr/lib(64|x32)?/(lib(gtest|gmock|benchmark)(_|\.|$)|cmake/(GTest|benchmark)(/|$)|pkgconfig/(gtest|gmock|benchmark)(_|\.))' installed-package-files.txt; then
+            echo 'Unexpected upstream test/benchmark development artifacts in the SMO package.'
+            exit 1
+          fi
 
       - name: Verify RPM dependencies
         run: |

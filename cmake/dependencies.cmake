@@ -8,6 +8,8 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+# Test targets remain available in-tree; their headers/libraries are not SMO SDK artifacts.
+set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(gtest)
 
 # ── Dependency: fmt (formatting) ─────────────────────────────────────
@@ -52,7 +54,7 @@ FetchContent_Declare(
 )
 set(BENCHMARK_DOWNLOAD_DEPENDENCIES OFF CACHE BOOL "" FORCE)
 set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
-set(BENCHMARK_ENABLE_INSTALL ON CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(benchmark)
 
 # ── Dependency: Catch2 ─────────────────────────────────────────────────

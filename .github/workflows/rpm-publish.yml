@@ -114,20 +114,42 @@ jobs:
           cd build
           cpack -G RPM
 
+      - name: Record expected installed notice hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest="$GITHUB_WORKSPACE/build/smo-notices.sha256"
+          : > "$manifest"
+          for source in LICENSE NOTICE THIRD_PARTY_NOTICES.md; do
+            digest=$(sha256sum "$source")
+            printf '%s  /usr/share/licenses/smo/%s\n' "${digest%% *}" "$source" >> "$manifest"
+          done
+          while IFS= read -r -d '' source; do
+            digest=$(sha256sum "$source")
+            printf '%s  /usr/share/licenses/smo/third_party/%s\n' \
+              "${digest%% *}" "${source#third_party/licenses/}" >> "$manifest"
+          done < <(find third_party/licenses -type f -print0 | sort -z)
+          test -s "$manifest"
+
       - name: Find RPM artifact
         id: rpm
         run: |
           cd build
-          RPM_FILE=$(find . -name "*.rpm" -type f | head -1)
-          echo "rpm_file=$RPM_FILE" >> $GITHUB_OUTPUT
+          set -- ./*.rpm
+          test -f "$1"
+          RPM_FILE=$1
+          echo "rpm_file=$RPM_FILE" >> "$GITHUB_OUTPUT"
           echo "Found RPM: $RPM_FILE"
-          ls -la $RPM_FILE
+          ls -la "$RPM_FILE"
 
       - name: Upload RPM artifact
         uses: actions/upload-artifact@v4
         with:
           name: smo-rpm-f${{ matrix.fedora }}
-          path: build/*.rpm
+          path: |
+            build/*.rpm
+            build/smo-notices.sha256
+          if-no-files-found: error
           retention-days: 30
 
   sign-rpm:
