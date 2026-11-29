@@ -2,6 +2,7 @@
 #include <certificate/certificate.hpp>
 #include <crypto/impl.hpp>
 #include <providers/suite1_classical/suite1_classical_provider.hpp>
+#include <providers/blake3_provider/blake3_provider.hpp>
 #include <join/join_protocol.hpp>
 #include <join/join_service.hpp>
 #include <authority/authority.hpp>
@@ -62,6 +63,7 @@ static int failures = 0;
 static const CryptoProvider& suite1()
 {
     static bool registered = []() {
+        Blake3Provider::register_as_default();
         providers::register_suite1_classical();
         return true;
     }();

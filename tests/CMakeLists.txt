@@ -124,7 +124,7 @@ add_executable(smo_test_p0_s6_e2e
     unit/core/transport/test_p0_s6_e2e.cpp
 )
 target_link_libraries(smo_test_p0_s6_e2e PRIVATE
-    smo_core smo_suite1_classical smo_protocol smo_storage smo_contract
+    smo_core smo_suite1_classical smo_blake3_provider smo_protocol smo_storage smo_contract
     fmt::fmt
 )
 smo_set_warnings(smo_test_p0_s6_e2e)
