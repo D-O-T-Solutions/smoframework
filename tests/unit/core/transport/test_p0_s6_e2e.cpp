@@ -170,6 +170,28 @@ struct SessionPair
     }
 };
 
+// Mint a token with the mesh authority, rather than an unrelated test issuer.
+static Result<enroll::JoinToken> authority_token(const std::string& mesh_id, const std::vector<std::string>& endpoints,
+                                                 const enroll::Admission& admission,
+                                                 authority::MeshAuthority& authority, RngRef& rng)
+{
+    enroll::JoinToken token;
+    token.mesh_id = mesh_id;
+    token.mesh_epoch = 1;
+    token.cipher_suite_id = static_cast<int>(suite1().suite_id);
+    token.bootstrap_endpoints = endpoints;
+    token.admission = admission;
+    Bytes nonce(16);
+    rng.fill(nonce);
+    token.nonce = bytes_to_hex(nonce);
+    token.issuer = "authority:" + bytes_to_hex(authority.authority_public_key()).substr(0, 16);
+    auto signature = authority.sign_data(token.serialize_payload(), rng);
+    if (!signature)
+        return signature.error();
+    token.signature = std::move(signature.value());
+    return token;
+}
+
 // Helper to create a test mesh with authority
 static bool setup_test_mesh(const std::string& test_name, const std::string& base_data_dir, MeshManager& mesh_mgr,
                             authority::MeshAuthority& authority, std::unique_ptr<join::JoinService>& join_svc,
@@ -179,7 +201,7 @@ static bool setup_test_mesh(const std::string& test_name, const std::string& bas
     mesh_cfg.display_name = test_name;
     mesh_cfg.authority_pubkey = bytes_to_hex(make_identity().pk);
     mesh_cfg.root_pubkey = mesh_cfg.authority_pubkey;
-    mesh_cfg.cipher_suite_id = kSuitePurePQC;
+    mesh_cfg.cipher_suite_id = suite1().suite_id;
     mesh_cfg.bootstrap_endpoints = {"127.0.0.1:7777"};
     auto mm_create = mesh_mgr.create_mesh(mesh_cfg, test_name);
     if (!mm_create)
@@ -270,17 +292,7 @@ static bool test_join_request_verify_token_issue_cert()
     admission.role = "Member";
     admission.profile = "server";
 
-    // Generate a test issuer keypair for the token (separate from authority)
-    auto issuer_kp = suite1().signer.generate_keypair(rng);
-    ASSERT(issuer_kp);
-
-    auto token_result =
-        enroll::generate_token(mesh_id,
-                               1, // mesh_epoch
-                               static_cast<int>(kSuitePurePQC), mesh_ctx->config.bootstrap_endpoints, admission,
-                               0, // no expiry
-                               "authority:" + bytes_to_hex(issuer_kp.value().public_key).substr(0, 16), suite1().signer,
-                               BytesView(issuer_kp.value().secret_key), rng);
+    auto token_result = authority_token(mesh_id, mesh_ctx->config.bootstrap_endpoints, admission, authority, rng);
 
     if (!token_result)
     {
@@ -298,7 +310,7 @@ static bool test_join_request_verify_token_issue_cert()
 
     // Verify token signature
     auto validate =
-        enroll::validate_token(parsed.value(), suite1().signer, issuer_kp.value().public_key, suite1().hash);
+        enroll::validate_token(parsed.value(), suite1().signer, authority.authority_public_key(), suite1().hash);
     ASSERT(validate);
 
     // Create a CSR for a new node
@@ -351,7 +363,11 @@ static bool test_join_request_verify_token_issue_cert()
 
     // Process JOIN_REQUEST - this is C1.1
     auto resp_result = join_svc->handle_join_request(req);
-    ASSERT(resp_result);
+    if (!resp_result)
+    {
+        printf("\n    handle_join_request failed: %s\n", resp_result.error().message.c_str());
+        return false;
+    }
     ASSERT(!resp_result.value().certificate_pem.empty());
     ASSERT(resp_result.value().mesh_id == mesh_id);
     ASSERT(!resp_result.value().bootstrap_ticket.empty());
@@ -479,16 +495,7 @@ static bool test_e2e_fresh_node_join_session()
     admission.role = "Member";
     admission.profile = "server";
 
-    // Generate a test issuer keypair for the token
-    auto issuer_kp = suite1().signer.generate_keypair(rng);
-    ASSERT(issuer_kp);
-
-    auto token_result =
-        enroll::generate_token(mesh_id,
-                               1, // mesh_epoch
-                               static_cast<int>(kSuitePurePQC), mesh_ctx->config.bootstrap_endpoints, admission, 0,
-                               "authority:" + bytes_to_hex(issuer_kp.value().public_key).substr(0, 16), suite1().signer,
-                               BytesView(issuer_kp.value().secret_key), rng);
+    auto token_result = authority_token(mesh_id, mesh_ctx->config.bootstrap_endpoints, admission, authority, rng);
 
     if (!token_result)
     {
@@ -504,7 +511,7 @@ static bool test_e2e_fresh_node_join_session()
     ASSERT(parsed);
 
     auto validate =
-        enroll::validate_token(parsed.value(), suite1().signer, issuer_kp.value().public_key, suite1().hash);
+        enroll::validate_token(parsed.value(), suite1().signer, authority.authority_public_key(), suite1().hash);
     ASSERT(validate);
 
     // --- Node side: create CSR and send JOIN_REQUEST ---
@@ -556,7 +563,11 @@ static bool test_e2e_fresh_node_join_session()
 
     // --- Authority side: process JOIN_REQUEST ---
     auto resp_result = join_svc->handle_join_request(req);
-    ASSERT(resp_result);
+    if (!resp_result)
+    {
+        printf("\n    handle_join_request failed: %s\n", resp_result.error().message.c_str());
+        return false;
+    }
     auto resp = resp_result.value();
     ASSERT(!resp.certificate_pem.empty());
     ASSERT(resp.mesh_id == mesh_id);
@@ -587,9 +598,19 @@ static bool test_e2e_fresh_node_join_session()
 
     SecureSession::Config server_cfg;
     server_cfg.role = SecureSession::Role::Server;
-    server_cfg.server_cert = make_cert_blob(authority.authority_public_key(), mesh_id, 1);
-    server_cfg.signing_secret_key =
-        Bytes(authority.authority_public_key().begin(), authority.authority_public_key().end());
+    auto server_identity = make_identity();
+    CertificateSigningRequest server_csr;
+    server_csr.new_public_key = server_identity.pk;
+    server_csr.mesh_id.assign(mesh_id.begin(), mesh_id.end());
+    server_csr.display_name = "e2e-server";
+    server_csr.platform = "linux";
+    server_csr.version = "0.1.0";
+    server_csr.timestamp = csr.timestamp;
+    ASSERT(server_csr.sign(suite1().signer, server_identity.sk, rng));
+    auto server_cert = authority.sign_csr(server_csr.serialize(), mesh_id);
+    ASSERT(server_cert);
+    server_cfg.server_cert = server_cert.value().serialize_full();
+    server_cfg.signing_secret_key = server_identity.sk;
     server_cfg.mesh_id = mesh_id;
     server_cfg.current_epoch = 1;
 
