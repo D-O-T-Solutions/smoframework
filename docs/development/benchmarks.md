@@ -3,6 +3,8 @@
 [TST-01](../project/quality-audit.md) covers three distinct problems: comparator
 correctness, workload/measurement validity, and a measured reference baseline.
 Repairing the comparator alone does not close the other two.
+Source commits and CI results are recorded in
+[benchmark CI evidence](../project/ci-status.md#benchmark-analysis-integrity-tst-01).
 
 ## Fixed comparison policy
 

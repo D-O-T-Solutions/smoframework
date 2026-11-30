@@ -141,6 +141,49 @@ Compiler behavior remains unverified; removing its success-only placeholder adds
 no behavior evidence. Benchmark gate validity remains TST-01. See the
 [test guide](../development/testing.md) for reports, commands and limitations.
 
+## Benchmark analysis integrity (TST-01)
+
+The [legacy benchmark run at `c3f1cf3`](https://github.com/diofteso/smoframework/actions/runs/46294355783)
+captured 112 rows across four files. Only six of the 12 intended selectors match
+registrations, giving seven of the 18 requested metric values. The old comparator
+ignored absent cases and compared the remaining values to invented constants.
+Its `elapsed_seconds` direction was reversed, and its summary assumed all CPU
+values were seconds. That failed gate does not establish a measured slowdown.
+
+At [`9298037`](https://github.com/diofteso/smoframework/commit/929803727f34de5fdfb495cd168eccb78acd9a28),
+the replacement analysis/capture checks pass all 33 tests on both
+[Linux](https://github.com/diofteso/smoframework/actions/runs/46439349502/job/141919866496)
+and [Windows](https://github.com/diofteso/smoframework/actions/runs/46439349502/job/141919867178).
+They verify exact/just-over 10% boundaries, elapsed-time direction, time-unit
+normalization, missing/ambiguous/invalid data, provenance and baseline-review
+checks, signed improvements and consistent report decisions. An independent
+read-only review also probed all 12 selectors and 18 metrics without finding a
+material false-green path under this contract.
+
+The four benchmark executables build with their actual compile options recorded.
+[Full Linux runtime CI](https://github.com/diofteso/smoframework/actions/runs/46439349382)
+also passes at that source, including Debug/Release GCC/Clang, both sanitizers,
+PQC-off coverage, clang-format/tidy and the required aggregate status.
+The [benchmark workflow](https://github.com/diofteso/smoframework/actions/runs/46439349502)
+successfully captures all four executables: 25 TCP, 24 UDP, 34 gossip and 29
+anti-entropy rows. Downloaded raw-file hashes match provenance, which identifies
+the exact source/run, machine context and four benchmark compile-option sets.
+All 18 contracted records remain visible: seven current metric values, six
+absent selectors and 106 explicitly ungated rows. No current-provenance error
+was reported.
+
+The [comparison gate](https://github.com/diofteso/smoframework/actions/runs/46439349502/job/141934203167)
+returns **exit 2: INVALID/UNAVAILABLE**, with no performance comparison verdicts,
+because reviewed baseline data is absent and the intended selectors remain
+incomplete. The [final summary](https://github.com/diofteso/smoframework/actions/runs/46439349502/job/141934336346)
+reuses that report and exits 1, preserving the workflow failure. The red result
+is expected evidence blocking, not a newly established runtime regression.
+The regression threshold is still 10%; the baseline is explicitly unavailable.
+Current captures are not promoted into a baseline, and the six missing selectors
+are not silently renamed to unrelated simulations. TST-01 remains open for
+workload validity, clocks/counters, selector decisions and reviewed baseline data.
+See the [benchmark evidence policy](../development/benchmarks.md).
+
 ## Open integration limits
 
 - `SecureSession` still has a full certificate-chain verification TODO.
@@ -150,9 +193,9 @@ no behavior evidence. Benchmark gate validity remains TST-01. See the
 - Docker Compose identity/startup smoke is not a multi-node authenticated mesh
   or a systemd service test. RPM container checks cannot establish service startup
   under a real systemd PID 1; the packaged unit still has an OpenVPN prerequisite.
-- Legacy benchmark baselines are hardcoded rather than measured reference data;
-  some names differ from the actual benchmarks and some workloads are simulations.
-  Review metric coverage, units and workload fidelity before trusting a 10% gate.
+- The legacy benchmark constants have been removed from active comparison.
+  A reviewed measured baseline is unavailable; selector/measurement/workload
+  discrepancies still block a trustworthy performance gate under TST-01.
 
 Baseline evidence: [Linux CI](https://github.com/diofteso/smoframework/actions/runs/45005163135),
 [Docker failure](https://github.com/diofteso/smoframework/actions/runs/46215100701),
