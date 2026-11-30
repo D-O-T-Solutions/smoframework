@@ -84,6 +84,7 @@ export default defineConfig({
         { text: 'Windows + Linux workflow', link: '/development/workflow' },
         { text: 'Platform helpers', link: '/development/platform-helpers' },
         { text: 'Test scopes & evidence', link: '/development/testing' },
+        { text: 'Benchmark evidence', link: '/development/benchmarks' },
         { text: 'API & extension points', link: '/api/' },
         { text: 'Maintaining the docs', link: '/development/documentation' }
       ] },

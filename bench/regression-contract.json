@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "suites": {
+    "tcp_sessions.json": {
+      "BM_TCP_Session_Creation/5000": {
+        "cpu_time": {"direction": "lower", "unit": "time"},
+        "items_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_TCP_Session_Concurrent_Handshake/5000": {
+        "cpu_time": {"direction": "lower", "unit": "time"},
+        "items_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_TCP_Session_Latency_P99/5000": {
+        "p99_latency_us": {"direction": "lower", "unit": "us"}
+      },
+      "BM_TCP_5000_Sessions_Sustained": {
+        "operations_per_sec": {"direction": "higher", "unit": "count/s"}
+      }
+    },
+    "udp_targets.json": {
+      "BM_UDP_Target_Registration/2000": {
+        "cpu_time": {"direction": "lower", "unit": "time"},
+        "items_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_UDP_Hole_Punch_Attempt/2000": {
+        "cpu_time": {"direction": "lower", "unit": "time"},
+        "items_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_UDP_2000_Targets_Sustained": {
+        "packets_sent_per_sec": {"direction": "higher", "unit": "count/s"}
+      }
+    },
+    "gossip.json": {
+      "BM_Gossip_1000_msg_s_Sustained/10/100": {
+        "actual_msg_sent_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_Gossip_Message_Assembly/1000/10": {
+        "messages_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_Gossip_Delta_Processing/100/1024": {
+        "deltas_per_sec": {"direction": "higher", "unit": "count/s"}
+      }
+    },
+    "anti_entropy.json": {
+      "BM_AntiEntropy_Sync_10k_Nodes/10000/30": {
+        "elapsed_seconds": {"direction": "lower", "unit": "s"},
+        "sync_rate_nodes_per_sec": {"direction": "higher", "unit": "count/s"}
+      },
+      "BM_AntiEntropy_Full_Sync_EndToEnd": {
+        "elapsed_seconds": {"direction": "lower", "unit": "s"},
+        "target_met": {"direction": "required_true", "unit": "bool"}
+      }
+    }
+  }
+}

@@ -73,6 +73,9 @@ the recovered Linux baseline and separate integration/performance gaps. Linux
 contributors can also use the commands in the setup guide.
 Use the [scoped test runner](docs/development/testing.md) to keep SMO and upstream
 results separate and reject missing or retired test registrations.
+Benchmark changes also follow the [evidence policy](docs/development/benchmarks.md):
+preserve the fixed 10% threshold and distinguish unavailable measurements from
+actual regressions. A fresh capture is not an approved baseline.
 
 For documentation (Node.js 22 or newer):
 

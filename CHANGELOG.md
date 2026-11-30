@@ -11,6 +11,12 @@ version alignment and release gates. No new tag or usable package is published.
 
 ### Test reporting integrity — 2026-11-30
 
+- Extract benchmark analysis with a fixed 10% threshold, explicit units/direction,
+  complete selected-input validation and shared structured reports. Remove
+  invented baseline constants; keep the gate unavailable until reviewed measured
+  evidence exists. Record machine/build/raw-file provenance without approving a
+  baseline. Measurement/workload corrections remain open under TST-01.
+
 - Withdraw three success-only placeholder entries (`core`, `protocol`, `compiler`)
   and their source files. Compiler behavior remains unverified.
 - Validate actual CTest inventory against required SMO registrations and ownership

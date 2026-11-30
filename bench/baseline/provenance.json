@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "status": "unavailable",
+  "reason": "No reviewed measured baseline exists. The former workflow constants were invented, six selected benchmark names are absent, and workload clocks/counters/simulation semantics remain under TST-01 review. Do not promote current results or relax the fixed 10% threshold to obtain a passing gate."
+}
