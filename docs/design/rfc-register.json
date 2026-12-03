@@ -318,6 +318,13 @@
       "title": "RFC 0044 — Runtime Scheduler",
       "reportedStatus": "DRAFT",
       "implementation": "Not audited by this register"
+    },
+    {
+      "id": "0045",
+      "filename": "0045-core-composition-and-embedding-boundaries.md",
+      "title": "RFC 0045 — Core composition and embedding boundaries",
+      "reportedStatus": "Review",
+      "implementation": "Not audited by this register"
     }
   ]
 }

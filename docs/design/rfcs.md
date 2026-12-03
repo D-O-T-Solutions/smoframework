@@ -6,7 +6,7 @@ All implementation status needs separate source and CI evidence. Follow the
 [current RFC process](./process.md) for new proposals.
 
 Two historical files share ID **0032**; cite their full filename. Do not renumber
-history silently. New RFCs need unique IDs above the current maximum (`0044`).
+history silently. New RFCs need unique IDs above the current maximum (`0045`).
 
 | RFC file | Title | Reported historical status |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ history silently. New RFCs need unique IDs above the current maximum (`0044`).
 | [0042-session-channel-model.md](https://github.com/diofteso/smoframework/blob/main/RFC/0042-session-channel-model.md) | RFC 0042 — Transport Session & Channel Model | DRAFT |
 | [0043-serialization-layer.md](https://github.com/diofteso/smoframework/blob/main/RFC/0043-serialization-layer.md) | RFC 0043 — Runtime Serialization Layer | DRAFT |
 | [0044-runtime-scheduler.md](https://github.com/diofteso/smoframework/blob/main/RFC/0044-runtime-scheduler.md) | RFC 0044 — Runtime Scheduler | DRAFT |
+| [0045-core-composition-and-embedding-boundaries.md](https://github.com/diofteso/smoframework/blob/main/RFC/0045-core-composition-and-embedding-boundaries.md) | RFC 0045 — Core composition and embedding boundaries | Review |
 
 Regenerate this register with `node scripts/update-rfc-register.mjs` after adding
 an RFC or changing its index label. Acceptance and implementation remain separate.

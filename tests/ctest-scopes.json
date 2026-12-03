@@ -4,6 +4,11 @@
     "runtime": {
       "require_upstream": true,
       "required_smo": [
+        "runtime_composition_model",
+        "listener_bindings_model",
+        "telemetry_health_model",
+        "node_runtime_lifecycle_model",
+        "runtime_embedding_demo",
         "protocol_model",
         "packet_crypto_model",
         "replay_model",

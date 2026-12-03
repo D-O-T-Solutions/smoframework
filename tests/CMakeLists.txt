@@ -1,5 +1,40 @@
 set_property(DIRECTORY APPEND PROPERTY LABELS smo)
 
+add_executable(smo_test_runtime_composition
+    unit/core/runtime/test_runtime_kernel_service.cpp
+)
+target_link_libraries(smo_test_runtime_composition PRIVATE smo::runtime_engine)
+smo_set_warnings(smo_test_runtime_composition)
+smo_set_optimisation(smo_test_runtime_composition)
+add_test(NAME runtime_composition_model COMMAND smo_test_runtime_composition)
+
+add_executable(smo_test_listener_bindings unit/core/network/test_listener_bindings.cpp)
+target_link_libraries(smo_test_listener_bindings PRIVATE smo::listener_bindings)
+smo_set_warnings(smo_test_listener_bindings)
+smo_set_optimisation(smo_test_listener_bindings)
+add_test(NAME listener_bindings_model COMMAND smo_test_listener_bindings)
+
+add_executable(smo_test_telemetry_health unit/core/runtime/test_telemetry_health.cpp)
+target_link_libraries(smo_test_telemetry_health PRIVATE smo::telemetry)
+smo_set_warnings(smo_test_telemetry_health)
+smo_set_optimisation(smo_test_telemetry_health)
+add_test(NAME telemetry_health_model COMMAND smo_test_telemetry_health)
+
+add_executable(smo_test_node_runtime_lifecycle unit/core/runtime/test_node_runtime_lifecycle.cpp)
+target_link_libraries(smo_test_node_runtime_lifecycle PRIVATE
+    smo_runtime smo_core smo_tooling smo_suite1_classical smo_suite2_modern fmt::fmt)
+if(WITH_PQC)
+    target_link_libraries(smo_test_node_runtime_lifecycle PRIVATE smo_suite3_purepqc)
+endif()
+smo_set_warnings(smo_test_node_runtime_lifecycle)
+smo_set_optimisation(smo_test_node_runtime_lifecycle)
+add_test(NAME node_runtime_lifecycle_model COMMAND smo_test_node_runtime_lifecycle)
+
+find_package(Python3 3.8 REQUIRED COMPONENTS Interpreter)
+add_test(NAME runtime_embedding_demo COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_runtime_embedding.py
+    --binary $<TARGET_FILE:smo-runtime-embedding>)
+
 # ── Protocol tests ────────────────────────────────────────────────────
 add_executable(smo_test_protocol
     unit/protocol/test_protocol.cpp

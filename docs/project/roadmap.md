@@ -1,7 +1,7 @@
 # Delivery roadmap
 
-Active plan as of **2026-11-29**, targeting **v0.1.0-alpha.1** for the first
-validated Linux two-node milestone. This is a planned release, not an available
+Active plan as of **2026-12-03**, targeting **v0.1.0-alpha.1** for the first
+validated native Linux ↔ Windows two-node milestone. This is a planned release, not an available
 artifact. Historical `v0.0.2` is unusable and withdrawn from recommended use.
 Before further feature work, follow the [consistency audit and gap register](./quality-audit.md)
 to reconcile licensing, architecture, RFCs, implementation, tests and current guides.
@@ -9,6 +9,31 @@ This work order follows [ADR 0002](../decisions/0002-consistency-safety-and-veri
 This replaces historical sprint lists as the
 starting point for work. Items below are planned unless evidence explicitly says
 otherwise. Keep changes small enough to review and hand off between machines.
+
+## Core refactor workstream
+
+On 2026-12-03 the maintainer prioritized core consistency, a usable library API
+and telemetry, and required the first MVP to connect **native Linux and native
+Windows**. This supersedes the former Linux-first product milestone below.
+Do not install WSL. Use existing native Windows tools and Linux CI; new build
+trees, caches and dependencies on the development PC belong under `D:/LIB`.
+
+[RFC 0045](../../RFC/0045-core-composition-and-embedding-boundaries.md) records
+the proposed boundaries and compatibility limits. Its Review status does not
+accept every future API or certify capability enforcement.
+
+| Slice | Acceptance | Current evidence |
+| --- | --- | --- |
+| One execution graph | NodeRuntime and contract registration share one dispatcher, resolver, kernel and bridge; borrowed composition still works | Implementation and real composition tests added; full daemon CI pending |
+| Owned resources | Partial initialization releases listeners before returning failure; repeated cleanup is safe | Listener tests pass locally; actual daemon socket rollback test awaits Linux CI |
+| Portable embedded library | Same implementation builds natively; installed `find_package` consumer executes a request and reads health/metrics without source-tree includes | Windows LLVM-MinGW Debug/Release component checks and installed consumer pass; Linux/MSVC CI validation pending |
+| Existing I/O platform seam | Retain the existing protocol while separating POSIX and Winsock handle/I/O ownership | Not implemented; the full daemon is still Linux-only |
+| Native two-node MVP | Distinct Linux/Windows identities, enrollment/session, one allowed operation through canonical core, result plus audit/metrics, repeatable cleanup | Not demonstrated; local embedding and loopback are insufficient |
+
+Record exact source SHAs and runs in [CI evidence](./ci-status.md). API and
+telemetry support levels belong in [the API guide](../api/index.md). Do not close
+ARC/API/integration gaps based only on compilation. TST-01 remains open with the
+fixed 10% gate; core-first work does not create a benchmark baseline.
 
 ## Phase 0: Repository and documentation foundation
 
@@ -45,9 +70,9 @@ The [CI findings](./ci-status.md) include concrete source/build paths for the fi
 Exit evidence: CI run URL + SHA, Linux toolchain versions, PQC matrix, actual test
 summary, and known exceptions. Release version is chosen from this evidence.
 
-## Phase 1.5: Demonstrate a usable Linux mesh
+## Phase 1.5: Demonstrate the native cross-platform MVP
 
-Before broad portability work, establish one small workflow a developer can run
+Establish one Linux ↔ Windows workflow a developer can run natively
 and another maintainer can reproduce. This is the first product milestone, not a
 claim that every historical feature is complete.
 
@@ -65,7 +90,7 @@ claim that every historical feature is complete.
    epoch restoration, and crash recovery during key rotation before claiming
    a trustworthy end-to-end enrollment boundary.
 
-Exit: a repeatable two-process Linux integration test in CI plus a matching
+Exit: a repeatable native Linux/Windows two-node integration test plus a matching
 walkthrough, with explicit limitations. Docker Compose startup and identity
 health checks alone do not demonstrate mesh connectivity or authorization.
 
@@ -80,7 +105,7 @@ move of every source file before dependencies are understood.
 | Processes | `core/runtime/contracts/process_contract.cpp` | Spawn, wait, cancellation, exit status and stdio abstraction |
 | Files/permissions | `core/runtime/contracts/file_contract.cpp` | Paths, permissions, atomic writes, filesystem errors |
 | Entropy/time | `core/crypto/`, runtime services | Explicit OS providers; no replacement of security semantics for portability |
-| Terminal/clipboard | `cmd/`, `third_party/readline/`, `third_party/clipboard/` | Console input/output and clipboard implementations with recorded provenance |
+| Terminal/clipboard | `cmd/`, `tooling/platform/` | Newly authored helpers already have native Linux/Windows checks; full CLI portability remains open |
 | Build/packaging | `cmake/CompilerOptions.cmake`, BLAKE3 CMake, systemd/CPack rules | Compiler-specific flags, platform-specific sources/install rules |
 
 Write an RFC for the platform module and its ownership before introducing it.
@@ -88,12 +113,14 @@ For each seam, add behavior tests around error translation and resource cleanup;
 run existing Linux checks before moving to the next seam.
 
 Exit: core interfaces no longer require POSIX handles, and OS-specific code is
-selected explicitly by the build. No claim of native Windows support yet.
+selected explicitly by the build. Portable component results do not establish
+native Windows support for the full daemon.
 
 ## Phase 3: Native Windows development
 
-Choose and record one initial Windows toolchain after dependency compatibility is
-checked (MSVC or clang-cl; this is not decided by this reorganization).
+This work now runs alongside the MVP, rather than after a Linux-only release.
+The extracted engine is checked locally with existing LLVM-MinGW; its native CI
+also targets MSVC. Full-daemon dependency compatibility still needs verification.
 
 - Add a `windows-latest` CI configure/build job for a small real target, then grow
   to CLI and tests. Introduce CMake presets when the toolchains are validated.

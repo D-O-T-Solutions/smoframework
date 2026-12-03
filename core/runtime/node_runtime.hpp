@@ -26,8 +26,8 @@ namespace smo::runtime {
     // Owns every subsystem's lifecycle and exposes a thin, ordered surface:
     //   initialize() → start() → run() → shutdown()
     //
-    // No socket/recvfrom/deserialize/dispatch logic lives here — those belong
-    // to the owned components; run() only ticks/drives them.
+    // Impl still coordinates POSIX polling and protocol hooks. Execution is
+    // delegated to one RuntimeKernelService; listener handles have a separate owner.
     class NodeRuntime
     {
     public:

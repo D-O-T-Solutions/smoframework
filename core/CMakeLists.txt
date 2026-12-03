@@ -1,5 +1,4 @@
 add_library(smo_core STATIC
-    runtime/telemetry.cpp
     runtime/span.hpp
     runtime/telemetry.hpp
 )
@@ -12,6 +11,7 @@ target_include_directories(smo_core PUBLIC
     ${CMAKE_SOURCE_DIR}/third_party/blake3
 )
 target_link_libraries(smo_core PUBLIC fmt::fmt)
+target_link_libraries(smo_core PUBLIC smo::foundation smo::telemetry smo::listener_bindings)
 target_link_libraries(smo_core PUBLIC smo_blake3_provider)
 
 # ── Sub-modules ──────────────────────────────────────────────────────

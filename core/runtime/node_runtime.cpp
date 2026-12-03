@@ -1,11 +1,8 @@
 // NodeRuntime - daemon composition root.
 //
-// Phase 1 (God Object sweep): owns every subsystem's lifecycle and exposes a
-// thin, ordered surface: initialize() -> start() -> run() -> shutdown().
-//
-// Mechanical extraction of the daemon-mode block that previously lived inside
-// cmd/smo-node/main.cpp. Semantics (ordering, config paths, ports, crypto
-// flow, logging) preserved exactly; no behavior changed.
+// Coordinates initialize() -> start() -> run() -> shutdown(). Execution has one
+// RuntimeKernelService owner; ListenerBindings owns UDP/TCP handles and partial
+// initialization rolls them back. Network polling/protocol hooks still live here.
 //
 // Remaining network-loop / protocol-dispatch extraction is tracked in the
 // ConnectionManager / UdpServer / protocol-service phases (P2/P3/P5).
@@ -46,6 +43,7 @@
 #include <core/runtime/protocol_service.hpp>
 #include <core/runtime/sync_delta_service.hpp>
 #include <core/network/connection_manager.hpp>
+#include <core/network/listener_bindings.hpp>
 #include <core/network/udp_server.hpp>
 #include <core/bootstrap/bootstrap_client.hpp>
 #include <core/fsm/node_lifecycle_fsm.hpp>
@@ -332,7 +330,19 @@ namespace smo::runtime {
     {
     public:
         explicit Impl(const NodeRuntimeConfig& cfg);
-        ~Impl() = default;
+        ~Impl()
+        {
+            // Listener borrowers must stop before their owned handles vanish.
+            // Other members retain their existing RAII destruction behavior.
+            try
+            {
+                shutdown_network();
+            }
+            catch (...)
+            {
+                // ListenerBindings still performs independent best-effort cleanup.
+            }
+        }
 
         Impl(const Impl&) = delete;
         Impl& operator=(const Impl&) = delete;
@@ -350,6 +360,19 @@ namespace smo::runtime {
         void _wire_sync_services();
 
     private:
+        enum class LifecyclePhase
+        {
+            Created,
+            Initializing,
+            Wiring,
+            Ready,
+            Running,
+            Stopped
+        };
+        LifecyclePhase phase_ = LifecyclePhase::Created;
+        Result<void> initialize_components();
+        void shutdown_network();
+
         RelayMetricsCallback relay_metrics_cb_;
         smo::runtime::EventRegistryService event_registry_service_;
         std::unique_ptr<smo::runtime::AuthorityMeshService> authority_mesh_service_;
@@ -372,9 +395,7 @@ namespace smo::runtime {
 
         // transports / listeners
         std::unique_ptr<smo::network::udp::UdpTransport> udp_transport_;
-        smo::ListenerPtr udp_listener_owner_;
-        smo::TransportListener* udp_listener_ = nullptr;
-        smo::ListenerPtr tcp_listener_owner_;
+        smo::network::ListenerBindings listeners_;
 
         // core engines
         smo::MembershipTable membership_;
@@ -391,9 +412,7 @@ namespace smo::runtime {
         // runtime
         smo::runtime::EventBus event_bus_;
         smo::runtime::OutputManager output_mgr_;
-        smo::runtime::Dispatcher runtime_dispatcher_;
-        smo::runtime::PlanResolver plan_resolver_;
-        smo::runtime::RuntimeKernel runtime_kernel_;
+        smo::runtime::RuntimeKernelService runtime_kernel_service_;
         ::smo::EventStore event_store_;
         smo::runtime::Scheduler scheduler_;
         smo::SessionManager session_mgr_;
@@ -408,7 +427,6 @@ namespace smo::runtime {
         smo::PolicyStore policy_store_;
         smo::recovery::RecoveryEngine recovery_engine_;
         smo::runtime::MiddlewarePipeline middleware_pipeline_;
-        smo::runtime::RuntimeBridge runtime_bridge_;
         smo::network::PacketDispatcher dispatcher_;
         smo::runtime::ProtocolService protocol_service_;
         smo::runtime::SyncDeltaService sync_delta_service_;
@@ -424,7 +442,6 @@ namespace smo::runtime {
         std::unique_ptr<smo::runtime::SessionManagerService> session_manager_service_;
         std::unique_ptr<smo::runtime::RecoveryTrustService> recovery_trust_service_;
         std::unique_ptr<smo::runtime::GovernanceMiddlewareService> governance_middleware_service_;
-        std::unique_ptr<smo::runtime::RuntimeKernelService> runtime_kernel_service_;
         std::unique_ptr<smo::observability::MetricsServer> metrics_server_;
         std::unique_ptr<smo::observability::OtlpExporter> otlp_exporter_;
 
@@ -447,13 +464,13 @@ namespace smo::runtime {
           gossip_(membership_, smo::GossipEngine::default_config(), &smo::runtime::global_telemetry()),
           membership_sync_(membership_, health_monitor_), heartbeat_(make_hb_config(cfg.port)),
           relay_service_(smo::network::relay::RelayService::default_config()),
-          runtime_kernel_(event_bus_, output_mgr_, runtime_dispatcher_, plan_resolver_),
+          runtime_kernel_service_(event_bus_, output_mgr_),
           event_store_(::smo::EventStore::Config{.db_path = cfg.data_dir + "/events.db", .max_events = 1000000}),
           scheduler_(smo::runtime::Scheduler::Config{.max_concurrent_tasks = 100, .worker_threads = 4}),
           mesh_manager_(smo::MeshManager::Config{
               .base_data_dir = cfg.mesh_dir.empty() ? "" : cfg.mesh_dir.substr(0, cfg.mesh_dir.rfind("/meshes/") + 7)}),
           sync_service_(gossip_, &crl_, smo::sync::SyncSchedule{}), policy_store_(cfg.data_dir),
-          recovery_engine_(smo::recovery::RecoveryConfig{}), runtime_bridge_(runtime_kernel_, runtime_dispatcher_),
+          recovery_engine_(smo::recovery::RecoveryConfig{}),
           protocol_service_(smo::runtime::ProtocolService::Config{}, discovery_, mesh_manager_, authority_, crl_,
                             local_id_, self_record_),
           sync_delta_service_(smo::runtime::SyncDeltaService::Config{data_dir_}, sync_service_, gossip_, crl_,
@@ -488,11 +505,6 @@ namespace smo::runtime {
                                                                     .trust_mgr = &trust_mgr_,
                                                                     .policy_engine = &policy_engine_,
                                                                     .lifecycle_fsm = &node_fsm_});
-        runtime_kernel_service_ = std::make_unique<smo::runtime::RuntimeKernelService>(
-            smo::runtime::RuntimeKernelService::Dependencies{.event_bus = event_bus_,
-                                                             .output_mgr = output_mgr_,
-                                                             .dispatcher = runtime_dispatcher_,
-                                                             .plan_resolver = plan_resolver_});
         metrics_server_ = std::make_unique<smo::observability::MetricsServer>(smo::runtime::global_telemetry());
 
         // Initialize OTLP exporter with default config (can be overridden via env vars)
@@ -514,6 +526,21 @@ namespace smo::runtime {
     // ===========================================================================
 
     Result<void> NodeRuntime::Impl::initialize()
+    {
+        if (phase_ != LifecyclePhase::Created)
+            return SMO_ERR_RUNTIME(1, Error, NoRetry, None, "NodeRuntime initialization requires a fresh instance");
+        phase_ = LifecyclePhase::Initializing;
+        auto result = initialize_components();
+        if (!result)
+        {
+            shutdown();
+            return result.error();
+        }
+        phase_ = LifecyclePhase::Ready;
+        return {};
+    }
+
+    Result<void> NodeRuntime::Impl::initialize_components()
     {
         auto& LOG = smo::runtime::global_logger();
 
@@ -649,7 +676,7 @@ namespace smo::runtime {
         udp_listen_ep.host = "0.0.0.0";
         udp_listen_ep.port = static_cast<uint16_t>(config_.port);
 
-        auto udp_listener_result = udp_transport_->listen(udp_listen_ep);
+        auto udp_listener_result = listeners_.bind_udp(*udp_transport_, udp_listen_ep);
         if (!udp_listener_result)
         {
             std::fprintf(stderr, "[smo-node] Failed to listen UDP: %s\n", udp_listener_result.error().message.c_str());
@@ -657,8 +684,6 @@ namespace smo::runtime {
         else
         {
             std::printf("[smo-node] Listening on udp://0.0.0.0:%d\n", config_.port);
-            udp_listener_owner_ = std::move(udp_listener_result.value());
-            udp_listener_ = udp_listener_owner_.get();
         }
 
         // DiscoveryEngine uses UDP transport (5.20)
@@ -681,9 +706,9 @@ namespace smo::runtime {
 
         // HeartbeatService — reuse the daemon's bound UDP socket; do NOT bind again.
         heartbeat_.set_local_node_id(local_id_);
-        if (udp_listener_owner_)
+        if (listeners_.udp())
         {
-            auto* hb_listener = static_cast<smo::network::udp::UdpListener*>(udp_listener_owner_.get());
+            auto* hb_listener = static_cast<smo::network::udp::UdpListener*>(listeners_.udp());
             auto hb_start = heartbeat_.start(*hb_listener, membership_, health_monitor_, &relay_service_);
             if (!hb_start)
             {
@@ -751,13 +776,12 @@ namespace smo::runtime {
         listen_ep.host = "0.0.0.0";
         listen_ep.port = static_cast<uint16_t>(config_.port);
 
-        auto listen_result = tcp_ptr->listen(listen_ep);
+        auto listen_result = listeners_.bind_tcp(*tcp_ptr, listen_ep);
         if (!listen_result)
         {
             std::fprintf(stderr, "[smo-node] Failed to listen TCP: %s\n", listen_result.error().message.c_str());
             return listen_result.error();
         }
-        tcp_listener_owner_ = std::move(listen_result.value());
 
         std::printf("[smo-node] Listening on tcp://0.0.0.0:%d\n", config_.port);
 
@@ -828,8 +852,9 @@ namespace smo::runtime {
                                                                 .session_mgr = session_mgr_,
                                                                 .trust_mgr = trust_mgr_,
                                                                 .recovery_engine = recovery_engine_,
-                                                                .runtime_dispatcher = runtime_dispatcher_,
-                                                                .runtime_bridge = runtime_bridge_,
+                                                                .runtime_dispatcher =
+                                                                    runtime_kernel_service_.dispatcher(),
+                                                                .runtime_bridge = runtime_kernel_service_.bridge(),
                                                                 .middleware_pipeline = middleware_pipeline_,
                                                                 .packet_dispatcher = dispatcher_,
                                                                 .node_fsm = node_fsm_,
@@ -846,6 +871,7 @@ namespace smo::runtime {
         print_mesh_bootstrap_summary();
         connect_to_seed();
         subscribe_membership_events();
+        phase_ = LifecyclePhase::Wiring;
         wire_runtime();
 
         // Set telemetry for session manager
@@ -885,7 +911,7 @@ namespace smo::runtime {
         }
 
         // Set telemetry for dispatcher (contract execution metrics)
-        runtime_dispatcher_.set_telemetry(&smo::runtime::global_telemetry());
+        runtime_kernel_service_.dispatcher().set_telemetry(&smo::runtime::global_telemetry());
 
         return {};
     }
@@ -1158,8 +1184,7 @@ namespace smo::runtime {
             recovery_trust_service_->initialize();
         if (governance_middleware_service_)
             governance_middleware_service_->initialize();
-        if (runtime_kernel_service_)
-            runtime_kernel_service_->initialize();
+        runtime_kernel_service_.initialize();
     }
 
     // ===========================================================================
@@ -1328,6 +1353,8 @@ namespace smo::runtime {
 
     Result<void> NodeRuntime::Impl::start()
     {
+        if (phase_ != LifecyclePhase::Ready)
+            return SMO_ERR_RUNTIME(1, Error, NoRetry, None, "NodeRuntime start requires successful initialization");
         auto& LOG = smo::runtime::global_logger();
         LOG.info("entering main loop");
 
@@ -1344,6 +1371,7 @@ namespace smo::runtime {
 
         daemon_ready_logged_ = false;
         daemon_degraded_logged_ = false;
+        phase_ = LifecyclePhase::Running;
         return {};
     }
 
@@ -1354,6 +1382,8 @@ namespace smo::runtime {
 
     int NodeRuntime::Impl::run()
     {
+        if (phase_ != LifecyclePhase::Running)
+            return 1;
         auto& LOG = smo::runtime::global_logger();
         auto& telemetry = smo::runtime::global_telemetry();
 
@@ -1379,8 +1409,7 @@ namespace smo::runtime {
                     recovery_trust_service_->tick(now_ns);
                 if (governance_middleware_service_)
                     governance_middleware_service_->tick(now_ns);
-                if (runtime_kernel_service_)
-                    runtime_kernel_service_->tick(now_ns);
+                runtime_kernel_service_.tick(now_ns);
                 if (telemetry_service_)
                     telemetry_service_->tick(now_ns, membership_.count(), now_ns - daemon_start_ns_,
                                              anti_entropy_->repairs_done());
@@ -1423,9 +1452,9 @@ namespace smo::runtime {
             udp_cfg.max_datagram_size = 8192;
 
             smo::network::UdpServer::RecvFn udp_recv = [&]() {
-                if (!udp_listener_)
+                if (!listeners_.udp())
                     return smo::Result<smo::SessionPtr>{};
-                return udp_listener_->accept();
+                return listeners_.udp()->accept();
             };
 
             // Discovery dispatch hook — owns & closes the session. Ping/Pong frames
@@ -1505,7 +1534,7 @@ namespace smo::runtime {
             cm_cfg.mesh_id = mesh_id_str_;
             cm_cfg.current_epoch = current_epoch_; // C1.3: Capability Epoch
 
-            smo::network::ConnectionManager::AcceptFn cm_accept = [&]() { return tcp_listener_owner_->accept(); };
+            smo::network::ConnectionManager::AcceptFn cm_accept = [&]() { return listeners_.tcp()->accept(); };
 
             // Secure (PQ) dispatch hook — release_fd → SecureSession → PQ handshake
             // → packet dispatch (session_mgr_ owner-closes via dispatch path).
@@ -1551,22 +1580,39 @@ namespace smo::runtime {
     // shutdown() — ordered teardown (main.cpp 2365-2382)
     // ===========================================================================
 
+    void NodeRuntime::Impl::shutdown_network()
+    {
+        relay_service_.stop();
+        heartbeat_.stop();
+        gossip_.set_udp_listener(nullptr);
+        if (auto result = listeners_.close(); !result)
+            std::fprintf(stderr, "[smo-node] Listener cleanup failed: %s\n", result.error().message.c_str());
+    }
+
     void NodeRuntime::Impl::shutdown()
     {
+        const auto previous = phase_;
+        if (previous == LifecyclePhase::Stopped)
+            return;
+        phase_ = LifecyclePhase::Stopped;
+        if (previous == LifecyclePhase::Created)
+            return;
+        const bool wired = previous == LifecyclePhase::Wiring || previous == LifecyclePhase::Ready ||
+                           previous == LifecyclePhase::Running;
         auto& LOG = smo::runtime::global_logger();
         LOG.info("shutting down...");
 
         // Shutdown extracted services
-        if (telemetry_service_)
+        if (wired && telemetry_service_)
             telemetry_service_->shutdown();
-        if (session_manager_service_)
+        if (wired && session_manager_service_)
             session_manager_service_->shutdown();
-        if (recovery_trust_service_)
+        if (wired && recovery_trust_service_)
             recovery_trust_service_->shutdown();
-        if (governance_middleware_service_)
+        if (wired && governance_middleware_service_)
             governance_middleware_service_->shutdown();
-        if (runtime_kernel_service_)
-            runtime_kernel_service_->shutdown();
+        if (wired)
+            runtime_kernel_service_.shutdown();
         if (metrics_server_)
             metrics_server_->stop();
         if (otlp_exporter_)
@@ -1576,16 +1622,19 @@ namespace smo::runtime {
         sync_service_.stop();
         if (anti_entropy_)
             anti_entropy_->stop();
-        heartbeat_.stop();
+        shutdown_network();
 
         // Drain sessions
-        session_mgr_.collect_garbage();
-
-        tcp_listener_owner_->close();
+        if (wired)
+            session_mgr_.collect_garbage();
 
         // Flush peer store last
-        peer_store_.sync_from_membership(membership_);
-        peer_store_.close();
+        if (peer_store_.is_open())
+        {
+            if (wired)
+                peer_store_.sync_from_membership(membership_);
+            peer_store_.close();
+        }
 
         LOG.info("shutdown complete");
     }

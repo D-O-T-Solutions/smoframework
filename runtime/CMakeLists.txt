@@ -12,7 +12,7 @@ smo_set_optimisation(smo_legacy_runtime)
 add_subdirectory(scheduler)
 add_subdirectory(executor)
 add_subdirectory(sandbox)
-add_subdirectory(workerpool)
+# The active worker pool is compiled once by smo::runtime_engine.
 add_subdirectory(fsm)
 add_subdirectory(audit)
 add_subdirectory(recovery)

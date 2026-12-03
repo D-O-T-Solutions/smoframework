@@ -123,9 +123,78 @@ namespace smo::runtime {
     }
 
     // ── Health Endpoint ─────────────────────────────────────────────────────
+    namespace {
+
+        std::string health_json_string(const std::string& value)
+        {
+            constexpr char hex[] = "0123456789abcdef";
+            std::string escaped = "\"";
+            for (char character : value)
+            {
+                const auto byte = static_cast<unsigned char>(character);
+                if (character == '"' || character == '\\')
+                {
+                    escaped += '\\';
+                    escaped += character;
+                }
+                else if (byte < 0x20)
+                {
+                    escaped += "\\u00";
+                    escaped += hex[byte >> 4];
+                    escaped += hex[byte & 0x0f];
+                }
+                else
+                {
+                    escaped += character;
+                }
+            }
+            escaped += '"';
+            return escaped;
+        }
+
+    } // namespace
+
+    std::string HealthSnapshot::to_json() const
+    {
+        std::string json = healthy ? "{\"healthy\":true,\"checks\":[" : "{\"healthy\":false,\"checks\":[";
+        bool first = true;
+        for (const auto& check : checks)
+        {
+            if (!first)
+                json += ',';
+            first = false;
+            json += "{\"name\":" + health_json_string(check.name);
+            json += check.healthy ? ",\"healthy\":true}" : ",\"healthy\":false}";
+        }
+        json += "]}";
+        return json;
+    }
+
     void Telemetry::register_health_check(const std::string& name, HealthCheck check)
     {
         health_checks_.push_back({name, std::move(check)});
+    }
+
+    HealthSnapshot Telemetry::health_snapshot() const
+    {
+        HealthSnapshot snapshot;
+        snapshot.checks.reserve(health_checks_.size());
+        for (const auto& entry : health_checks_)
+        {
+            bool healthy = false;
+            try
+            {
+                std::string error_msg;
+                healthy = entry.check(error_msg);
+            }
+            catch (...)
+            {
+                // Only check identity and outcome belong in the public snapshot.
+            }
+            snapshot.checks.push_back({entry.name, healthy});
+            snapshot.healthy = snapshot.healthy && healthy;
+        }
+        return snapshot;
     }
 
     bool Telemetry::run_health_checks(std::unordered_map<std::string, bool>& results) const

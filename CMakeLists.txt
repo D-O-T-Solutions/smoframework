@@ -53,6 +53,7 @@ include(InstallRules)
 include(dependencies)
 
 # ── Modules (ordered by dependency chain) ────────────────────────────
+add_subdirectory(core/runtime/engine)
 add_subdirectory(core)
 add_subdirectory(protocol)
 add_subdirectory(storage)
@@ -65,6 +66,7 @@ add_subdirectory(providers)
 add_subdirectory(tooling)
 add_subdirectory(cmd)
 add_subdirectory(runtime)
+add_subdirectory(examples)
 add_subdirectory(tests)
 
 # ── Benchmarks (optional) ─────────────────────────────────────────────

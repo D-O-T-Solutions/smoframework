@@ -47,8 +47,8 @@ source files and registrations have been withdrawn. Existing behavior suites suc
 as `protocol_model`, `identity_model` and `error_model` remain registered. This
 removal adds no compiler verification: compiler behavior remains unverified.
 
-The runtime profile in `tests/ctest-scopes.json` requires the 37 retained SMO
-entries: 32 central registrations, three federation registrations and two platform
+The runtime profile in `tests/ctest-scopes.json` requires 42 SMO
+entries: 37 central registrations, three federation registrations and two platform
 helper registrations. Additional correctly scoped entries are allowed. The
 `BUILD_BENCHMARKS=ON` configuration also labels its five additional project entries
 as `smo`; those entries do not validate the separate performance regression gate.

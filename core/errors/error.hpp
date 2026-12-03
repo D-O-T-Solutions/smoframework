@@ -35,7 +35,7 @@ namespace smo {
     // ---------------------------------------------------------------------------
     // Error severity — attached to every error for filtering and escalation
     // ---------------------------------------------------------------------------
-    enum class Severity : uint8_t
+    enum class Severity : uint32_t
     {
         Debug = 0,    // Verbose diagnostic, not actionable
         Info = 1,     // Normal operational event (e.g., retry attempt)
@@ -48,7 +48,7 @@ namespace smo {
     // ---------------------------------------------------------------------------
     // Retry classification — tells the caller whether retry is safe/possible
     // ---------------------------------------------------------------------------
-    enum class RetryClass : uint8_t
+    enum class RetryClass : uint32_t
     {
         NoRetry = 0,      // Retry will produce the same failure; escalate
         RetrySafe = 1,    // Idempotent; safe to retry immediately
@@ -59,7 +59,7 @@ namespace smo {
     // ---------------------------------------------------------------------------
     // Recovery strategy — what the runtime SHOULD do when this error occurs
     // ---------------------------------------------------------------------------
-    enum class Recovery : uint8_t
+    enum class Recovery : uint32_t
     {
         None = 0,               // No automatic recovery; escalate to operator
         RetryOperation = 1,     // Retry the same operation (caller decides backoff)
@@ -74,7 +74,7 @@ namespace smo {
     // ---------------------------------------------------------------------------
     // Error category — mirrors module boundaries from §V
     // ---------------------------------------------------------------------------
-    enum class ErrorCategory : uint8_t
+    enum class ErrorCategory : uint32_t
     {
         Crypto = 1,         // core/identity/ + protocol/signing/ + protocol/encryption/
         Identity = 2,       // core/identity/ — keypair lifecycle
@@ -105,8 +105,10 @@ namespace smo {
 #pragma pack(push, 1)
     struct ErrorCode
     {
+        // Equal underlying widths keep these 27 bits in one allocation unit on
+        // both Windows and Linux. This is an in-process value, not a wire format.
         ErrorCategory category : 8;
-        uint16_t code : 10; // 0-1023 codes per category
+        uint32_t code : 10; // 0-1023 codes per category
         Severity severity : 3;
         RetryClass retry : 2;
         Recovery recovery : 4;
@@ -130,6 +132,8 @@ namespace smo {
         constexpr bool is_fatal() const noexcept { return severity >= Severity::Critical; }
     };
 #pragma pack(pop)
+
+    static_assert(sizeof(ErrorCode) == 4, "ErrorCode must occupy four bytes");
 
     // ---------------------------------------------------------------------------
     // Error — rich error value returned by every fallible function

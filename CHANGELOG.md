@@ -9,6 +9,22 @@ Published releases and unreleased development are kept separate. See the
 Planned next milestone: **v0.1.0-alpha.1**, subject to two-node integration,
 version alignment and release gates. No new tag or usable package is published.
 
+### Core composition and native library boundary — 2026-12-03
+
+- Replace the daemon's duplicate execution graph with one RuntimeKernelService;
+  retain the borrowed constructor for custom plan resolvers.
+- Separate foundation, telemetry, runtime engine and listener ownership into
+  reusable build targets with an experimental installed CMake package and real
+  consumer. Add native Linux/Windows package verification CI.
+- Add explicit partial-start listener cleanup and idempotent daemon shutdown,
+  characterized by resource tests. Full daemon Linux regression CI is required.
+- Return structured health JSON with healthy/unhealthy HTTP status; preserve the
+  legacy in-process health text API. Remote OTLP delivery remains unverified.
+- Remove Error's fmt/POSIX dependency and normalize its 4-byte ErrorCode bitfield
+  storage. Pre-alpha C++ consumers must rebuild; no stable binary ABI is promised.
+- Require the first MVP to run natively across Linux and Windows. Portable local
+  embedding is an intermediate step, not a demonstrated two-node product.
+
 ### Test reporting integrity — 2026-11-30
 
 - Extract benchmark analysis with a fixed 10% threshold, explicit units/direction,

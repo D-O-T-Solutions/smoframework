@@ -1,0 +1,118 @@
+name: Runtime Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'core/runtime/**'
+      - 'core/errors/**'
+      - 'core/types.hpp'
+      - 'core/crypto/impl.hpp'
+      - 'core/crypto/fwd.hpp'
+      - 'core/opcode/opcode.h'
+      - 'core/network/listener_bindings.*'
+      - 'core/transport/**'
+      - 'protocol/packet/packet.h'
+      - 'runtime/workerpool/**'
+      - 'examples/runtime_embedding.cpp'
+      - 'tests/unit/core/runtime/**'
+      - 'tests/unit/core/errors/**'
+      - 'tests/unit/core/network/test_listener_bindings.cpp'
+      - 'tests/integration/test_runtime_embedding.py'
+      - 'tests/integration/runtime_package_consumer/**'
+      - '.github/workflows/runtime-engine.yml'
+  pull_request:
+    paths:
+      - 'core/**'
+      - 'protocol/packet/packet.h'
+      - 'runtime/workerpool/**'
+      - 'examples/runtime_embedding.cpp'
+      - 'tests/unit/core/runtime/**'
+      - 'tests/unit/core/errors/**'
+      - 'tests/unit/core/network/test_listener_bindings.cpp'
+      - 'tests/integration/test_runtime_embedding.py'
+      - 'tests/integration/runtime_package_consumer/**'
+      - '.github/workflows/runtime-engine.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Engine / ${{ matrix.platform.name }} / ${{ matrix.configuration }}
+    runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - {name: GCC11, os: ubuntu-22.04, compiler: g++-11}
+          - {name: Clang14, os: ubuntu-22.04, compiler: clang++-14}
+          - {name: MSVC, os: windows-latest, compiler: MSVC}
+        configuration: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Linux build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake ninja-build g++-11 clang-14
+      - name: Configure native Linux engine
+        if: runner.os == 'Linux'
+        run: >-
+          cmake -S core/runtime/engine -B build/engine -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.platform.compiler }}
+          -DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/build/installed
+          -DBUILD_TESTING=ON
+      - name: Configure native Windows engine
+        if: runner.os == 'Windows'
+        run: >-
+          cmake -S core/runtime/engine -B build/engine -A x64
+          -DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/build/installed
+          -DBUILD_TESTING=ON
+      - name: Build engine and real consumers
+        run: cmake --build build/engine --config ${{ matrix.configuration }} --parallel 4
+      - name: Execute foundation, composition, health, listener and embedding tests
+        run: >-
+          ctest --test-dir build/engine -C ${{ matrix.configuration }}
+          --output-on-failure --no-tests=error --output-junit engine-tests.xml
+      - name: Install runtime package
+        run: cmake --install build/engine --config ${{ matrix.configuration }}
+      - name: Configure external Linux package consumer
+        if: runner.os == 'Linux'
+        run: >-
+          cmake -S tests/integration/runtime_package_consumer -B build/consumer -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.platform.compiler }}
+          -DCMAKE_PREFIX_PATH=${{ github.workspace }}/build/installed
+      - name: Configure external Windows package consumer
+        if: runner.os == 'Windows'
+        run: >-
+          cmake -S tests/integration/runtime_package_consumer -B build/consumer -A x64
+          -DCMAKE_PREFIX_PATH=${{ github.workspace }}/build/installed
+      - name: Build installed package consumer
+        run: cmake --build build/consumer --config ${{ matrix.configuration }} --parallel 4
+      - name: Execute installed package consumer
+        run: >-
+          ctest --test-dir build/consumer -C ${{ matrix.configuration }}
+          --output-on-failure --no-tests=error --output-junit consumer-tests.xml
+      - name: Upload native verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-${{ matrix.platform.name }}-${{ matrix.configuration }}
+          path: |
+            build/engine/engine-tests.xml
+            build/engine/Testing/Temporary/LastTest.log
+            build/consumer/consumer-tests.xml
+            build/consumer/Testing/Temporary/LastTest.log
+          retention-days: 14

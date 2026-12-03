@@ -17,8 +17,8 @@ implementation fixes can use a pull request directly.
 Do not use “Frozen” as a substitute for compatibility tests or a support policy.
 
 1. Copy [the RFC template](../templates/rfc.md) to `RFC/NNNN-short-title.md`.
-2. Choose an unused number above the highest existing number. Current historical
-   documents reach `0044`; the next new RFC starts at `0045` unless another branch reserves it.
+2. Choose an unused number above the highest existing filename in `RFC/` and check
+   whether another branch reserves it. The generated register records the current maximum.
 3. Record alternatives, migration and acceptance criteria. The maintainer can work
    directly on `main`; external contributors can propose the RFC in a pull request.
 4. Record the review decision and update the RFC register. In this single-maintainer

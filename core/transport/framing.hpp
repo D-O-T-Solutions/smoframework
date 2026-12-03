@@ -9,13 +9,15 @@ namespace smo {
 
     // FrameHeader (RFC 0042): magic(4) + payload_len(4) + flags(1) + channel_id(2) = 11 bytes
     // For backward compatibility, channel_id=0 means "no channel" (legacy single-stream mode)
+#pragma pack(push, 1)
     struct FrameHeader
     {
         uint32_t magic{0x534D4F01}; // "SMO\1"
         uint32_t payload_len{0};
         uint8_t flags{0};
         uint16_t channel_id{0}; // 0 = legacy/no channel
-    } __attribute__((packed));
+    };
+#pragma pack(pop)
 
     static_assert(sizeof(FrameHeader) == 11, "FrameHeader must be 11 bytes");
 

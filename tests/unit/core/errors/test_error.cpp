@@ -4,6 +4,7 @@
 
 #include <errors/error.hpp>
 #include <cstdio>
+#include <locale>
 #include <string>
 
 using namespace smo;
@@ -76,6 +77,82 @@ static bool test_error_code_packed_size()
     return true;
 }
 
+static bool test_error_code_fields_preserve_values_and_independence()
+{
+    static_assert(std::is_same_v<decltype(ErrorCode{}.category), ErrorCategory>);
+    static_assert(std::is_same_v<decltype(ErrorCode{}.severity), Severity>);
+    static_assert(std::is_same_v<decltype(ErrorCode{}.retry), RetryClass>);
+    static_assert(std::is_same_v<decltype(ErrorCode{}.recovery), Recovery>);
+
+    ErrorCode ec(ErrorCategory::Serialization, 0xffff, Severity::Alert, RetryClass::RetryNever,
+                 Recovery::ManualIntervention);
+    ASSERT_EQ(ec.category, ErrorCategory::Serialization);
+    ASSERT_EQ(ec.code, 1023);
+    ASSERT_EQ(ec.severity, Severity::Alert);
+    ASSERT_EQ(ec.retry, RetryClass::RetryNever);
+    ASSERT_EQ(ec.recovery, Recovery::ManualIntervention);
+    ASSERT(ec.is_fatal() && !ec.is_retryable());
+
+    ec.code = 0;
+    ec.category = ErrorCategory::Crypto;
+    ASSERT_EQ(ec.code, 0);
+    ASSERT_EQ(ec.category, ErrorCategory::Crypto);
+    ASSERT_EQ(ec.severity, Severity::Alert);
+    ASSERT_EQ(ec.retry, RetryClass::RetryNever);
+    ASSERT_EQ(ec.recovery, Recovery::ManualIntervention);
+
+    ec.severity = Severity::Debug;
+    ec.retry = RetryClass::RetryBackoff;
+    ec.recovery = Recovery::None;
+    ASSERT_EQ(ec.code, 0);
+    ASSERT_EQ(ec.category, ErrorCategory::Crypto);
+    ASSERT_EQ(ec.severity, Severity::Debug);
+    ASSERT_EQ(ec.retry, RetryClass::RetryBackoff);
+    ASSERT_EQ(ec.recovery, Recovery::None);
+    ASSERT(!ec.is_fatal() && ec.is_retryable());
+    return true;
+}
+
+static bool test_error_code_enum_values_and_code_boundaries()
+{
+    const ErrorCategory categories[] = {
+        ErrorCategory::Crypto,     ErrorCategory::Identity, ErrorCategory::Certificate, ErrorCategory::Transport,
+        ErrorCategory::Discovery,  ErrorCategory::Session,  ErrorCategory::Protocol,    ErrorCategory::Runtime,
+        ErrorCategory::Governance, ErrorCategory::Storage,  ErrorCategory::Internal,    ErrorCategory::Compiler,
+        ErrorCategory::Trust,      ErrorCategory::Contract, ErrorCategory::Genesis,     ErrorCategory::Recovery,
+        ErrorCategory::Bootstrap,  ErrorCategory::Sync,     ErrorCategory::Federation,  ErrorCategory::Serialization,
+    };
+    const Severity severities[] = {
+        Severity::Debug, Severity::Info, Severity::Warn, Severity::Error, Severity::Critical, Severity::Alert,
+    };
+    const RetryClass retries[] = {
+        RetryClass::NoRetry,
+        RetryClass::RetrySafe,
+        RetryClass::RetryBackoff,
+        RetryClass::RetryNever,
+    };
+    const Recovery recoveries[] = {
+        Recovery::None,       Recovery::RetryOperation, Recovery::Reconnect,      Recovery::Reenroll,
+        Recovery::RestartFSM, Recovery::RebootNode,     Recovery::GovernanceVote, Recovery::ManualIntervention,
+    };
+    const uint16_t inputs[] = {0, 1, 1023, 1024, 65535};
+    const uint32_t expected_codes[] = {0, 1, 1023, 0, 1023};
+    for (const auto category : categories)
+        for (const auto severity : severities)
+            for (const auto retry : retries)
+                for (const auto recovery : recoveries)
+                    for (size_t index = 0; index < 5; ++index)
+                    {
+                        const ErrorCode ec(category, inputs[index], severity, retry, recovery);
+                        ASSERT_EQ(ec.category, category);
+                        ASSERT_EQ(ec.code, expected_codes[index]);
+                        ASSERT_EQ(ec.severity, severity);
+                        ASSERT_EQ(ec.retry, retry);
+                        ASSERT_EQ(ec.recovery, recovery);
+                    }
+    return true;
+}
+
 static bool test_error_code_is_retryable()
 {
     ErrorCode safe(ErrorCategory::Transport, 1, Severity::Warn, RetryClass::RetrySafe, Recovery::Reconnect);
@@ -130,6 +207,53 @@ static bool test_error_to_string()
     ASSERT(!s.empty());
     ASSERT(s.find("Storage") != std::string::npos || s.find("7") != std::string::npos);
     ASSERT(s.find("disk full") != std::string::npos);
+    return true;
+}
+
+static bool test_error_to_string_exact_and_source_fallback()
+{
+    Error err(ErrorCode(ErrorCategory::Storage, 7, Severity::Critical, RetryClass::RetrySafe, Recovery::None),
+              "disk full", "storage.cpp", 42);
+    ASSERT(err.to_string() == "[storage.cpp:42] disk full (cat=10, code=7, sev=4)");
+
+    Error unknown(ErrorCode(ErrorCategory::Runtime, 13, Severity::Warn, RetryClass::NoRetry, Recovery::None),
+                  "missing source");
+    ASSERT(unknown.to_string() == "[?:0] missing source (cat=8, code=13, sev=2)");
+    return true;
+}
+
+static bool test_error_to_string_ignores_global_number_format()
+{
+    class GroupedNumbers : public std::numpunct<char>
+    {
+    protected:
+        char do_thousands_sep() const override { return '_'; }
+        std::string do_grouping() const override { return "\3"; }
+    };
+    struct RestoreLocale
+    {
+        std::locale previous;
+        ~RestoreLocale() { std::locale::global(previous); }
+    } restore{std::locale::global(std::locale(std::locale::classic(), new GroupedNumbers))};
+
+    Error err(ErrorCode(ErrorCategory::Internal, 1023, Severity::Error, RetryClass::NoRetry, Recovery::None),
+              "format stays decimal", "source.cpp", 1234567);
+    ASSERT(err.to_string() == "[source.cpp:1234567] format stays decimal (cat=11, code=1023, sev=3)");
+    return true;
+}
+
+static bool test_error_monotonic_timestamps()
+{
+    uint64_t previous = Error::monotonic_ns();
+    ASSERT(previous > 0);
+    for (int sample = 0; sample < 1000; ++sample)
+    {
+        const Error error;
+        const uint64_t current = Error::monotonic_ns();
+        ASSERT(error.timestamp_ns >= previous);
+        ASSERT(current >= error.timestamp_ns);
+        previous = current;
+    }
     return true;
 }
 
@@ -251,10 +375,16 @@ int main(int, char*[])
 
     TEST("ErrorCode default constructor") END_TEST(test_error_code_default_constructor());
     TEST("ErrorCode packed size == 4") END_TEST(test_error_code_packed_size());
+    TEST("ErrorCode typed fields retain independent values")
+    END_TEST(test_error_code_fields_preserve_values_and_independence());
+    TEST("ErrorCode all enum values and code boundaries") END_TEST(test_error_code_enum_values_and_code_boundaries());
     TEST("ErrorCode is_retryable") END_TEST(test_error_code_is_retryable());
     TEST("ErrorCode is_fatal") END_TEST(test_error_code_is_fatal());
     TEST("Error constructor") END_TEST(test_error_constructor());
     TEST("Error to_string") END_TEST(test_error_to_string());
+    TEST("Error exact format and unknown source") END_TEST(test_error_to_string_exact_and_source_fallback());
+    TEST("Error format ignores global number format") END_TEST(test_error_to_string_ignores_global_number_format());
+    TEST("Error monotonic timestamps") END_TEST(test_error_monotonic_timestamps());
     TEST("SMO_ERR macro") END_TEST(test_smo_err_macro());
     TEST("Result<int> ok") END_TEST(test_result_ok());
     TEST("Result<int> error") END_TEST(test_result_error());

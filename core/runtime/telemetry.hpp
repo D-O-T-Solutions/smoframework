@@ -2,7 +2,6 @@
 
 #include "core/errors/error.hpp"
 #include "core/types.hpp"
-#include "core/runtime/event_bus.hpp"
 #include "core/runtime/span.hpp"
 
 #include <string>
@@ -16,6 +15,21 @@
 #include <string_view>
 
 namespace smo::runtime {
+
+    // Experimental health values shared by in-process observers and HTTP rendering.
+    struct HealthCheckResult
+    {
+        std::string name;
+        bool healthy = true;
+    };
+
+    struct HealthSnapshot
+    {
+        bool healthy = true;
+        std::vector<HealthCheckResult> checks;
+
+        std::string to_json() const;
+    };
 
     // ── Telemetry: metrics, tracing, health endpoint ────────────────────────
     class Telemetry
@@ -61,6 +75,10 @@ namespace smo::runtime {
         // Register health check
         using HealthCheck = std::function<bool(std::string& error_msg)>;
         void register_health_check(const std::string& name, HealthCheck check);
+
+        // Evaluate each check once, in registration order. Callback exceptions
+        // become unhealthy results; callback diagnostics are not exported.
+        HealthSnapshot health_snapshot() const;
 
         // Run all health checks
         bool run_health_checks(std::unordered_map<std::string, bool>& results) const;

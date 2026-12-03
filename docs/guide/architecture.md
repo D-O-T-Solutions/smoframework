@@ -25,6 +25,36 @@ Runtime kernel / plans / contracts           core/runtime/, contract/, runtime/
           +--- cryptographic providers       core/crypto/, providers/, third_party/
 ```
 
+## Current execution ownership
+
+The core slice starting from `6a71811` replaces NodeRuntime's two parallel
+kernel/bridge pairs with this graph:
+
+```text
+NodeRuntime
+  EventBus + OutputManager                  caller-owned dependencies
+  RuntimeKernelService                      execution owner
+    Dispatcher + PlanResolver               owned, or explicitly borrowed
+    RuntimeKernel + RuntimeBridge           same objects used by registration
+  ContractRegistryService                   borrows that dispatcher and bridge
+  ListenerBindings                          UDP/TCP handle owner
+```
+
+This is an ownership correction, not a rewrite of kernel algorithms or protocol
+admission. NodeRuntime still contains POSIX polling and protocol callbacks; it
+has not become a fully thin composition root. Listener ownership/rollback tests
+and full Linux daemon regressions must support each subsequent extraction.
+
+`core/runtime/engine/CMakeLists.txt` defines four reusable targets: foundation,
+telemetry, runtime engine and listener bindings. The daemon links these same
+libraries instead of compiling second copies. The standalone engine does not
+link the daemon's domain/network/crypto/storage implementations. In particular,
+building it on Windows does not make the complete mesh daemon portable.
+
+[RFC 0045](../../RFC/0045-core-composition-and-embedding-boundaries.md) records
+layer responsibilities, ownership and API direction. Review status and passing
+component tests are separate from full RFC conformance.
+
 ## Read the code in this order
 
 1. `cmd/smo/main.cpp` and `cmd/smo-node/main.cpp` show application composition.
@@ -49,8 +79,10 @@ do not by themselves establish a versioned external SDK. See the [API guide](../
 The active runtime uses Linux/POSIX facilities directly: sockets and polling,
 process control, filesystem permissions and entropy. Some third-party wrappers
 contain Windows branches, but that does not make the runtime a Windows port.
-The [roadmap](../project/roadmap.md) extracts these seams before adding native
-Windows CI and interoperability gates.
+The [roadmap](../project/roadmap.md#core-refactor-workstream) requires native
+Linux/Windows interoperability for the first MVP. The extracted engine and
+terminal helpers have native Windows checks; socket/process/service boundaries
+remain work for the full daemon. WSL is excluded from this development plan.
 
 ## Design history
 

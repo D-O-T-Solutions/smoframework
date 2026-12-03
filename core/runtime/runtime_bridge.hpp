@@ -5,7 +5,6 @@
 #include "contract_interface.hpp"
 #include "dispatcher.hpp"
 
-#include "core/session/session.hpp"
 #include "protocol/packet/packet.h"
 
 #include <string>

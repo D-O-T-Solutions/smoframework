@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const index = await fs.readFile(path.join(root, 'RFC/README.md'), 'utf8');
 const files = (await fs.readdir(path.join(root, 'RFC'))).filter(f => /^\d{4}-.+\.md$/.test(f)).sort();
+const maximumId = files.at(-1)?.slice(0, 4) ?? '0000';
 const entries = [];
 for (const filename of files) {
   const id = filename.slice(0, 4);
@@ -19,7 +20,7 @@ await fs.writeFile(path.join(root, 'docs/design/rfc-register.json'), JSON.string
   statusSource: 'RFC/README.md historical table; labels are not implementation evidence',
   legacyDuplicateIds: ['0032'], entries
 }, null, 2) + '\n');
-let output = '# RFC register\n\nThe original RFC filenames remain stable. Labels below are the historical index\nlabels in `RFC/README.md`, not newly reviewed decisions or implementation claims.\nAll implementation status needs separate source and CI evidence. Follow the\n[current RFC process](./process.md) for new proposals.\n\nTwo historical files share ID **0032**; cite their full filename. Do not renumber\nhistory silently. New RFCs need unique IDs above the current maximum (`0044`).\n\n| RFC file | Title | Reported historical status |\n| --- | --- | --- |\n';
+let output = '# RFC register\n\nThe original RFC filenames remain stable. Labels below are the historical index\nlabels in `RFC/README.md`, not newly reviewed decisions or implementation claims.\nAll implementation status needs separate source and CI evidence. Follow the\n[current RFC process](./process.md) for new proposals.\n\nTwo historical files share ID **0032**; cite their full filename. Do not renumber\nhistory silently. New RFCs need unique IDs above the current maximum (`' + maximumId + '`).\n\n| RFC file | Title | Reported historical status |\n| --- | --- | --- |\n';
 for (const entry of entries) {
   const title = entry.title.replaceAll('|', '\\|').replaceAll('<', '&lt;');
   output += `| [${entry.filename}](https://github.com/diofteso/smoframework/blob/main/RFC/${entry.filename}) | ${title} | ${entry.reportedStatus} |\n`;

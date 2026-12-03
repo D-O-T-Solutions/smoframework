@@ -6,8 +6,9 @@
 #include "error.hpp"
 #include "errors.h"
 
-#include <ctime> // clock_gettime
-#include <fmt/core.h>
+#include <chrono>
+#include <locale>
+#include <sstream>
 
 namespace smo {
 
@@ -16,9 +17,8 @@ namespace smo {
     // ---------------------------------------------------------------------------
     uint64_t Error::monotonic_ns() noexcept
     {
-        timespec ts{};
-        clock_gettime(CLOCK_MONOTONIC, &ts);
-        return static_cast<uint64_t>(ts.tv_sec) * 1'000'000'000ULL + static_cast<uint64_t>(ts.tv_nsec);
+        const auto elapsed = std::chrono::steady_clock::now().time_since_epoch();
+        return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed).count());
     }
 
     // ---------------------------------------------------------------------------
@@ -26,8 +26,12 @@ namespace smo {
     // ---------------------------------------------------------------------------
     std::string Error::to_string() const
     {
-        return fmt::format("[{}:{}] {} (cat={}, code={}, sev={})", source_file ? source_file : "?", source_line,
-                           message, static_cast<int>(code.category), code.code, static_cast<int>(code.severity));
+        std::ostringstream output;
+        output.imbue(std::locale::classic());
+        output << '[' << (source_file ? source_file : "?") << ':' << source_line << "] " << message
+               << " (cat=" << static_cast<int>(code.category) << ", code=" << code.code
+               << ", sev=" << static_cast<int>(code.severity) << ')';
+        return output.str();
     }
 
     // ---------------------------------------------------------------------------

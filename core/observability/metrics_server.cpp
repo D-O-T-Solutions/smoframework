@@ -22,8 +22,11 @@ namespace smo::observability {
         http_server_.register_handler("/health",
                                       [this](const HttpServer::HttpRequest& req, HttpServer::HttpResponse& resp) {
                                           (void)req;
+                                          const auto snapshot = telemetry_.health_snapshot();
+                                          resp.status_code = snapshot.healthy ? 200 : 503;
+                                          resp.status_text = snapshot.healthy ? "OK" : "Service Unavailable";
                                           resp.content_type = "application/json";
-                                          resp.body = telemetry_.health_status();
+                                          resp.body = snapshot.to_json();
                                       });
 
         return {};

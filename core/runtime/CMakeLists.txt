@@ -1,10 +1,5 @@
 # ── Runtime Module ────────────────────────────────────────────────────
 add_library(smo_runtime STATIC
-    event_bus.cpp
-    dispatcher.cpp
-    output_manager.cpp
-    runtime_kernel.cpp
-    runtime_bridge.cpp
     action_executor.cpp
     middleware_pipeline.cpp
     policy_middleware.cpp
@@ -16,7 +11,6 @@ add_library(smo_runtime STATIC
     authority_mesh_service.cpp
     contract_registry_service.cpp
     event_store.cpp
-    runtime_context.cpp
     history.cpp
     execution_engine.cpp
     scheduler.cpp
@@ -38,7 +32,6 @@ add_library(smo_runtime STATIC
     session_manager_service.cpp
     recovery_trust_service.cpp
     governance_middleware_service.cpp
-    runtime_kernel_service.cpp
 )
 
 target_include_directories(smo_runtime PUBLIC
@@ -47,6 +40,7 @@ target_include_directories(smo_runtime PUBLIC
 )
 
 target_link_libraries(smo_runtime PUBLIC
+    smo::runtime_engine
     smo_core
     smo_storage
     smo_contract

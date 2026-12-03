@@ -4,6 +4,24 @@ Reviewed **2026-11-29** while reorganizing the repository. Documentation checks 
 runtime/package checks have separate results. Green docs checks establish that the
 site and repository checks work; they do not establish runtime correctness.
 
+## Core composition and portable package
+
+Work starts from `6a71811` on 2026-12-03. Local native Windows LLVM-MinGW C++20
+builds execute real production Error, kernel/bridge/dispatcher/worker-pool,
+telemetry and listener-owner sources. Error (21), composition (6), health (5),
+listener ownership (10) and Python embedding acceptance (4) checks pass. Debug
+and Release standalone CMake/CTest builds pass all five registrations. Both
+configurations also install successfully and compile/link/run the separate
+package consumer (1/1 each) using installed headers/targets only. These are local component results,
+not a two-node network demo, full daemon validation or a security certification.
+
+The new Runtime Engine workflow adds GCC 11/Clang 14 Linux and MSVC Windows,
+Debug/Release builds, CTest, installation and an external `find_package` consumer.
+The full Linux workflow additionally runs actual NodeRuntime rollback/cleanup
+tests, maintaining the required CTest scope manifest. Fresh CI results are pending;
+record their exact SHA/run here
+after execution. Native Linux ↔ Windows product integration remains unproven.
+
 ## Why so many failed runs appeared
 
 The old workflows ran runtime, benchmark, Docker and RPM jobs on every docs push.

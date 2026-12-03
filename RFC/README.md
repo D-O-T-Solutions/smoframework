@@ -66,3 +66,4 @@ RFCs record design intent and history; acceptance does not prove implementation.
 | 0042 | Transport Session & Channel Model | **DRAFT** | Connection/Session/Channel/Invocation hierarchy |
 | 0043 | Runtime Serialization Layer | **DRAFT** | CBOR ↔ ContextValue ↔ Packet pipeline |
 | 0044 | Runtime Scheduler | **DRAFT** | Priority queue, delayed, cron, retry, worker pool |
+| 0045 | Core composition and embedding boundaries | **Review** | Canonical execution ownership, API/telemetry boundaries and MVP integration gates |

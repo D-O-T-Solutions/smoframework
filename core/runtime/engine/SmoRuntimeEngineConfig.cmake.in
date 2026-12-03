@@ -1,0 +1,7 @@
+@PACKAGE_INIT@
+
+# Experimental C++ source interface. This package does not promise a stable binary ABI.
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+include("${CMAKE_CURRENT_LIST_DIR}/SmoRuntimeEngineTargets.cmake")
+check_required_components(SmoRuntimeEngine)
