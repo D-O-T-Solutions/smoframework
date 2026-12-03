@@ -24,10 +24,10 @@ accept every future API or certify capability enforcement.
 
 | Slice | Acceptance | Current evidence |
 | --- | --- | --- |
-| One execution graph | NodeRuntime and contract registration share one dispatcher, resolver, kernel and bridge; borrowed composition still works | Implementation and real composition tests added; full daemon CI pending |
-| Owned resources | Partial initialization releases listeners before returning failure; repeated cleanup is safe | Listener tests pass locally; actual daemon socket rollback test awaits Linux CI |
-| Portable embedded library | Same implementation builds natively; installed `find_package` consumer executes a request and reads health/metrics without source-tree includes | Windows LLVM-MinGW Debug/Release component checks and installed consumer pass; Linux/MSVC CI validation pending |
-| Existing I/O platform seam | Retain the existing protocol while separating POSIX and Winsock handle/I/O ownership | Not implemented; the full daemon is still Linux-only |
+| One execution graph | NodeRuntime and contract registration share one dispatcher, resolver, kernel and bridge; borrowed composition still works | Real composition tests and full Linux regressions pass at `d5500aa` |
+| Owned resources | Partial initialization releases listeners before returning failure; repeated cleanup is safe | Actual daemon socket rollback passes PQC-enabled Linux CI at `d5500aa`; the PQC-off positive case is explicitly unavailable |
+| Portable embedded library | Same implementation builds natively; installed `find_package` consumer executes a request and reads health/metrics without source-tree includes | At `e423e03`, six GCC/Clang Linux and MSVC Windows jobs pass, plus local LLVM-MinGW and native Kali component probes |
+| Existing I/O platform seam | Retain the existing protocol while separating POSIX and Winsock handle/I/O ownership | Low-level TCP/framing passes native Windows/Kali wire/resource checks and direct Windows-client/Kali-server traffic. Expanded CI pending; SecureSession/domain/daemon port still open |
 | Native two-node MVP | Distinct Linux/Windows identities, enrollment/session, one allowed operation through canonical core, result plus audit/metrics, repeatable cleanup | Not demonstrated; local embedding and loopback are insufficient |
 
 Record exact source SHAs and runs in [CI evidence](./ci-status.md). API and

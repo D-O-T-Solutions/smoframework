@@ -9,6 +9,8 @@
         "telemetry_health_model",
         "node_runtime_lifecycle_model",
         "runtime_embedding_demo",
+        "tcp_portability_model",
+        "tcp_wire_compatibility",
         "protocol_model",
         "packet_crypto_model",
         "replay_model",

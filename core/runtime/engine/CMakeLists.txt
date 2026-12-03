@@ -83,6 +83,7 @@ set(SMO_RUNTIME_ENGINE_PUBLIC_HEADERS
     core/network/listener_bindings.hpp
     core/transport/transport.hpp
     core/transport/framing.hpp
+    core/transport/socket_platform.hpp
     protocol/packet/packet.h
 )
 foreach(header IN LISTS SMO_RUNTIME_ENGINE_PUBLIC_HEADERS)

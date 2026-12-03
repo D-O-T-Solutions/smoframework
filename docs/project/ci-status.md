@@ -15,12 +15,54 @@ configurations also install successfully and compile/link/run the separate
 package consumer (1/1 each) using installed headers/targets only. These are local component results,
 not a two-node network demo, full daemon validation or a security certification.
 
-The new Runtime Engine workflow adds GCC 11/Clang 14 Linux and MSVC Windows,
-Debug/Release builds, CTest, installation and an external `find_package` consumer.
-The full Linux workflow additionally runs actual NodeRuntime rollback/cleanup
-tests, maintaining the required CTest scope manifest. Fresh CI results are pending;
-record their exact SHA/run here
-after execution. Native Linux ↔ Windows product integration remains unproven.
+At `e423e034590005c7558ee9af4326213038d19fbb`, the [Runtime Engine matrix](https://github.com/diofteso/smoframework/actions/runs/47047148478)
+passes all six GCC 11/Clang 14 Linux and MSVC Windows Debug/Release jobs, including
+five CTests, installation and an external `find_package` consumer in each job.
+The same immutable archive also passes a manual native GCC 14 probe on the
+maintainer's Kali machine: 11 real production translation units, the four models
+and embedding acceptance, including Linux UTF-8. That probe uses no installed
+CMake and makes no installed-package or full-daemon claim.
+
+The first [full Linux run](https://github.com/diofteso/smoframework/actions/runs/47047148361)
+reaches all 42 SMO entries but the new lifecycle fixture fails: consecutive
+in-process CLI/daemon setup attempts duplicate global crypto-suite registration.
+`d5500aa` isolates each case and identity-generation command in separate native
+processes, matching actual CLI/daemon invocation, while preserving the UDP rebind
+assertion before destruction. Normal exit retains sanitizer atexit checks.
+At `d5500aa89b8a80edd6476e258abadeb865430016`, [full runtime
+validation](https://github.com/diofteso/smoframework/actions/runs/47047951880)
+passes all required jobs. Downloaded reports confirm 42 SMO + 66 upstream CTest
+entries in each of seven runtime configurations, both sanitizer jobs and static
+analysis included. The PQC-enabled lifecycle case passes; PQC-off explicitly
+reports its TCP/UDP positive case unavailable (two cases pass, one unavailable),
+rather than claiming that boundary was exercised without its required suite.
+Global provider setup is still not an idempotent combined in-process
+CLI/daemon API. Native Linux ↔ Windows product integration remains unproven.
+
+### Existing TCP implementation portability
+
+The next slice moves the existing low-level TCP, framing and endpoint sources
+into `smo::tcp_transport`, shared with the daemon. A single socket seam preserves
+Linux `int` handles and Windows pointer-width handles. SecureSession and domain
+admission are outside this target. Socket ownership transfer, double cleanup,
+native ephemeral-port traffic and independent raw-wire peers are tested.
+
+Native Windows LLVM-MinGW Debug/Release standalone CMake builds pass both new
+CTest entries, including six Python process/raw-socket checks. The fixtures pin
+the existing 11-byte little-endian-x64 header, five-byte version exchange and
+big-endian field prefix. The final source snapshot also passes native Kali
+GCC 14 compilation, the fixture and all six Python checks. A direct native
+Windows client → Kali Linux server LAN probe then passes both frames and fields
+modes: each end exits zero after four fixed payloads. Both bounded servers exit;
+no firewall/system changes or WSL are used. Reverse client/server roles across
+the two machines were not exercised.
+
+This manual proof uses a hash-pinned working-tree snapshot (archive SHA-256
+`fbcf2866562f43640c92e92b827976631324a5a716adbbf487970fcd5c2073a8`), with
+commands, per-file hashes and output retained in maintainer-local evidence.
+It is not automatically evidence for subsequent edits. The expanded Linux/MSVC
+CI run on the committed transport slice remains pending. Plain TCP traffic does
+not establish the authenticated two-node MVP.
 
 ## Why so many failed runs appeared
 

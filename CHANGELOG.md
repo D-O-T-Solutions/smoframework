@@ -24,6 +24,10 @@ version alignment and release gates. No new tag or usable package is published.
   storage. Pre-alpha C++ consumers must rebuild; no stable binary ABI is promised.
 - Require the first MVP to run natively across Linux and Windows. Portable local
   embedding is an intermediate step, not a demonstrated two-node product.
+- Port the existing low-level TCP implementation through one socket seam and
+  one shared target. Preserve frame/version bytes, retain Linux descriptor
+  compatibility, and add native ownership, wire and process tests. SecureSession
+  and full-daemon Windows portability remain separate work.
 
 ### Test reporting integrity — 2026-11-30
 

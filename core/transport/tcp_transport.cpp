@@ -4,41 +4,19 @@
 #include <memory>
 #include <string>
 
-#include <arpa/inet.h>
-#include <fcntl.h>
-#include <netdb.h>
-#include <poll.h>
-#include <sys/socket.h>
-#include <unistd.h>
-
 namespace smo {
 
     // ── Helpers ─────────────────────────────────────────────────────────────
 
     static int socket_error_to_code()
     {
-        switch (errno)
-        {
-        case ECONNREFUSED:
-            return 300;
-        case ETIMEDOUT:
-            return 301;
-        case ECONNRESET:
-            return 302;
-        case EADDRINUSE:
-            return 307;
-        case EMFILE:
-        case ENFILE:
-            return 314;
-        default:
-            return 304;
-        }
+        return socket_platform::transport_error_code(socket_platform::last_error());
     }
 
-    static Result<int> create_tcp_socket()
+    static Result<SocketHandle> create_tcp_socket()
     {
-        int fd = ::socket(AF_INET, SOCK_STREAM, 0);
-        if (fd < 0)
+        SocketHandle fd = socket_platform::create_tcp_socket();
+        if (!socket_platform::is_valid(fd))
         {
             return SMO_ERR_TRANSPORT(306, Error, NoRetry, RestartFSM, "failed to create TCP socket");
         }
@@ -86,21 +64,21 @@ namespace smo {
 
     // ── TcpSession ──────────────────────────────────────────────────────────
 
-    TcpSession::TcpSession(int fd, Endpoint remote)
-        : fd_(fd), remote_(std::move(remote)), open_(true), conn_type_(ConnectionType::Data)
+    TcpSession::TcpSession(SocketHandle fd, Endpoint remote)
+        : fd_(fd), remote_(std::move(remote)), conn_type_(ConnectionType::Data), open_(true)
     {
     }
 
-    TcpSession::TcpSession(int fd, Endpoint remote, ConnectionType conn_type)
-        : fd_(fd), remote_(std::move(remote)), open_(true), conn_type_(conn_type)
+    TcpSession::TcpSession(SocketHandle fd, Endpoint remote, ConnectionType conn_type)
+        : fd_(fd), remote_(std::move(remote)), conn_type_(conn_type), open_(true)
     {
     }
 
     TcpSession::~TcpSession() noexcept
     {
-        if (open_)
+        if (socket_platform::is_valid(fd_))
         {
-            ::close(fd_);
+            socket_platform::close(fd_);
         }
     }
 
@@ -120,10 +98,10 @@ namespace smo {
 
         while (remaining > 0)
         {
-            ssize_t n = ::write(fd_, ptr, remaining);
+            std::ptrdiff_t n = socket_platform::write(fd_, ptr, remaining);
             if (n < 0)
             {
-                if (errno == EINTR)
+                if (socket_platform::interrupted(socket_platform::last_error()))
                     continue;
                 int ec = socket_error_to_code();
                 if (ec == 302)
@@ -149,10 +127,11 @@ namespace smo {
         size_t hdr_read = 0;
         while (hdr_read < sizeof(FrameHeader))
         {
-            ssize_t n = ::read(fd_, reinterpret_cast<uint8_t*>(&hdr) + hdr_read, sizeof(FrameHeader) - hdr_read);
+            std::ptrdiff_t n =
+                socket_platform::read(fd_, reinterpret_cast<uint8_t*>(&hdr) + hdr_read, sizeof(FrameHeader) - hdr_read);
             if (n < 0)
             {
-                if (errno == EINTR)
+                if (socket_platform::interrupted(socket_platform::last_error()))
                     continue;
                 int ec = socket_error_to_code();
                 if (ec == 302)
@@ -191,10 +170,10 @@ namespace smo {
         size_t payload_read = 0;
         while (payload_read < payload_len)
         {
-            ssize_t n = ::read(fd_, payload.data() + payload_read, payload_len - payload_read);
+            std::ptrdiff_t n = socket_platform::read(fd_, payload.data() + payload_read, payload_len - payload_read);
             if (n < 0)
             {
-                if (errno == EINTR)
+                if (socket_platform::interrupted(socket_platform::last_error()))
                     continue;
                 int ec = socket_error_to_code();
                 if (ec == 302)
@@ -214,17 +193,25 @@ namespace smo {
 
     Result<void> TcpSession::close()
     {
-        if (!open_)
+        if (!socket_platform::is_valid(fd_))
+        {
+            open_ = false;
             return {};
+        }
 
-        // Send close frame
-        Bytes framed;
-        frame_write(BytesView{}, kFrameFlagClose, framed);
-        ::write(fd_, framed.data(), framed.size());
+        // Protocol state and ownership are separate: peer EOF may have marked
+        // the protocol closed while this object still owns its native socket.
+        if (open_)
+        {
+            Bytes framed;
+            frame_write(BytesView{}, kFrameFlagClose, framed);
+            socket_platform::write(fd_, framed.data(), framed.size());
+        }
 
         open_ = false;
-        ::shutdown(fd_, SHUT_RDWR);
-        ::close(fd_);
+        socket_platform::shutdown(fd_);
+        socket_platform::close(fd_);
+        fd_ = kInvalidSocket;
         return {};
     }
 
@@ -240,25 +227,25 @@ namespace smo {
 
     // ── TcpListener ─────────────────────────────────────────────────────────
 
-    TcpListener::TcpListener(int fd, Endpoint local) : fd_(fd), local_(std::move(local)) {}
+    TcpListener::TcpListener(SocketHandle fd, Endpoint local) : fd_(fd), local_(std::move(local)) {}
 
     TcpListener::~TcpListener() noexcept
     {
-        if (fd_ >= 0)
+        if (socket_platform::is_valid(fd_))
         {
-            ::close(fd_);
+            socket_platform::close(fd_);
         }
     }
 
     Result<SessionPtr> TcpListener::accept()
     {
         sockaddr_in peer_addr{};
-        socklen_t addrlen = sizeof(peer_addr);
+        SocketLength addrlen = sizeof(peer_addr);
 
-        int client_fd = ::accept(fd_, (struct sockaddr*)&peer_addr, &addrlen);
-        if (client_fd < 0)
+        SocketHandle client_fd = socket_platform::accept(fd_, (struct sockaddr*)&peer_addr, &addrlen);
+        if (!socket_platform::is_valid(client_fd))
         {
-            if (errno == EINTR)
+            if (socket_platform::interrupted(socket_platform::last_error()))
             {
                 return accept(); // retry on signal
             }
@@ -269,7 +256,7 @@ namespace smo {
         auto ver = version_handshake_server(client_fd);
         if (!ver)
         {
-            ::close(client_fd);
+            socket_platform::close(client_fd);
             return std::move(ver.error());
         }
 
@@ -286,10 +273,10 @@ namespace smo {
 
     Result<void> TcpListener::close()
     {
-        if (fd_ >= 0)
+        if (socket_platform::is_valid(fd_))
         {
-            ::close(fd_);
-            fd_ = -1;
+            socket_platform::close(fd_);
+            fd_ = kInvalidSocket;
         }
         return {};
     }
@@ -303,37 +290,36 @@ namespace smo {
 
     Result<ListenerPtr> TcpTransport::listen(const Endpoint& ep)
     {
-        int fd;
+        SocketHandle fd;
         SMO_TRY_VAL(fd, create_tcp_socket());
 
         // Reuse address
-        int opt = 1;
-        setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+        socket_platform::set_reuse_address(fd);
 
         auto addr = resolve_endpoint(ep);
         if (!addr)
         {
-            ::close(fd);
+            socket_platform::close(fd);
             return std::move(addr.error());
         }
 
         if (::bind(fd, (struct sockaddr*)&addr.value(), sizeof(addr.value())) < 0)
         {
             int ec = socket_error_to_code();
-            ::close(fd);
+            socket_platform::close(fd);
             return SMO_ERR_TRANSPORT(ec, Error, NoRetry, RestartFSM, "TCP bind failed");
         }
 
         if (::listen(fd, 128) < 0)
         {
-            ::close(fd);
+            socket_platform::close(fd);
             return SMO_ERR_TRANSPORT(306, Error, NoRetry, RestartFSM, "TCP listen failed");
         }
 
         // Query actual bound address (port may be ephemeral)
         Endpoint actual = ep;
         sockaddr_in bound_addr{};
-        socklen_t bound_len = sizeof(bound_addr);
+        SocketLength bound_len = sizeof(bound_addr);
         if (::getsockname(fd, (struct sockaddr*)&bound_addr, &bound_len) == 0)
         {
             char host[INET_ADDRSTRLEN];
@@ -347,59 +333,67 @@ namespace smo {
 
     Result<SessionPtr> TcpTransport::connect(const Endpoint& ep)
     {
-        int fd;
+        SocketHandle fd;
         SMO_TRY_VAL(fd, create_tcp_socket());
 
         auto addr = resolve_endpoint(ep);
         if (!addr)
         {
-            ::close(fd);
+            socket_platform::close(fd);
             return std::move(addr.error());
         }
 
         // Non-blocking connect with timeout
-        int flags = fcntl(fd, F_GETFL, 0);
-        fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+        socket_platform::BlockingState flags;
+        if (!socket_platform::set_nonblocking(fd, flags))
+        {
+            socket_platform::close(fd);
+            return SMO_ERR_TRANSPORT(304, Error, NoRetry, Reconnect, "failed to enable non-blocking TCP connect");
+        }
 
         int rc = ::connect(fd, (struct sockaddr*)&addr.value(), sizeof(addr.value()));
-        if (rc < 0 && errno != EINPROGRESS)
+        if (rc < 0 && !socket_platform::connect_pending(socket_platform::last_error()))
         {
             int ec = socket_error_to_code();
-            ::close(fd);
+            socket_platform::close(fd);
             return SMO_ERR_TRANSPORT(ec, Error, NoRetry, Reconnect, "TCP connect failed");
         }
 
         if (rc < 0)
         {
             // Wait for connection with poll
-            struct pollfd pfd;
-            pfd.fd = fd;
-            pfd.events = POLLOUT;
-            int prc = ::poll(&pfd, 1, 2000); // 2s timeout
+            int prc = socket_platform::wait_writable(fd, 2000); // 2s timeout
             if (prc <= 0)
             {
-                ::close(fd);
+                socket_platform::close(fd);
                 return SMO_ERR_TRANSPORT(301, Error, RetryBackoff, Reconnect, "TCP connect timed out");
             }
             // Check for socket error
             int so_error = 0;
-            socklen_t errlen = sizeof(so_error);
-            getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_error, &errlen);
+            if (socket_platform::pending_error(fd, so_error) != 0)
+            {
+                socket_platform::close(fd);
+                return SMO_ERR_TRANSPORT(304, Error, NoRetry, Reconnect, "failed to query TCP connection status");
+            }
             if (so_error != 0)
             {
-                ::close(fd);
+                socket_platform::close(fd);
                 return SMO_ERR_TRANSPORT(300, Error, RetryBackoff, Reconnect, "TCP connection refused");
             }
         }
 
         // Restore blocking mode
-        fcntl(fd, F_SETFL, flags);
+        if (!socket_platform::restore_blocking(fd, flags))
+        {
+            socket_platform::close(fd);
+            return SMO_ERR_TRANSPORT(304, Error, NoRetry, Reconnect, "failed to restore blocking TCP socket");
+        }
 
         // Version handshake
         auto ver = version_handshake_client(fd);
         if (!ver)
         {
-            ::close(fd);
+            socket_platform::close(fd);
             return std::move(ver.error());
         }
 
@@ -409,59 +403,67 @@ namespace smo {
 
     Result<SessionPtr> TcpTransport::connect(const Endpoint& ep, ConnectionType conn_type)
     {
-        int fd;
+        SocketHandle fd;
         SMO_TRY_VAL(fd, create_tcp_socket());
 
         auto addr = resolve_endpoint(ep);
         if (!addr)
         {
-            ::close(fd);
+            socket_platform::close(fd);
             return std::move(addr.error());
         }
 
         // Non-blocking connect with timeout
-        int flags = fcntl(fd, F_GETFL, 0);
-        fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+        socket_platform::BlockingState flags;
+        if (!socket_platform::set_nonblocking(fd, flags))
+        {
+            socket_platform::close(fd);
+            return SMO_ERR_TRANSPORT(304, Error, NoRetry, Reconnect, "failed to enable non-blocking TCP connect");
+        }
 
         int rc = ::connect(fd, (struct sockaddr*)&addr.value(), sizeof(addr.value()));
-        if (rc < 0 && errno != EINPROGRESS)
+        if (rc < 0 && !socket_platform::connect_pending(socket_platform::last_error()))
         {
             int ec = socket_error_to_code();
-            ::close(fd);
+            socket_platform::close(fd);
             return SMO_ERR_TRANSPORT(ec, Error, NoRetry, Reconnect, "TCP connect failed");
         }
 
         if (rc < 0)
         {
             // Wait for connection with poll
-            struct pollfd pfd;
-            pfd.fd = fd;
-            pfd.events = POLLOUT;
-            int prc = ::poll(&pfd, 1, 2000); // 2s timeout
+            int prc = socket_platform::wait_writable(fd, 2000); // 2s timeout
             if (prc <= 0)
             {
-                ::close(fd);
+                socket_platform::close(fd);
                 return SMO_ERR_TRANSPORT(301, Error, RetryBackoff, Reconnect, "TCP connect timed out");
             }
             // Check for socket error
             int so_error = 0;
-            socklen_t errlen = sizeof(so_error);
-            getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_error, &errlen);
+            if (socket_platform::pending_error(fd, so_error) != 0)
+            {
+                socket_platform::close(fd);
+                return SMO_ERR_TRANSPORT(304, Error, NoRetry, Reconnect, "failed to query TCP connection status");
+            }
             if (so_error != 0)
             {
-                ::close(fd);
+                socket_platform::close(fd);
                 return SMO_ERR_TRANSPORT(300, Error, RetryBackoff, Reconnect, "TCP connection refused");
             }
         }
 
         // Restore blocking mode
-        fcntl(fd, F_SETFL, flags);
+        if (!socket_platform::restore_blocking(fd, flags))
+        {
+            socket_platform::close(fd);
+            return SMO_ERR_TRANSPORT(304, Error, NoRetry, Reconnect, "failed to restore blocking TCP socket");
+        }
 
         // Version handshake with connection type
         auto ver = version_handshake_client(fd, conn_type);
         if (!ver)
         {
-            ::close(fd);
+            socket_platform::close(fd);
             return std::move(ver.error());
         }
 

@@ -101,6 +101,15 @@ startup remain composition decisions. Rebinding must not silently discard a live
 listener. Cleanup must attempt all acquired handles, including after partial
 startup, and repeated cleanup must be safe.
 
+The existing low-level TCP implementation gains one socket platform seam rather
+than a parallel Windows protocol. SocketHandle stays `int` on Linux and keeps
+pointer width on Windows. Borrow/transfer APIs must distinguish handle ownership
+from protocol-open state. Existing Linux descriptor callers remain source
+compatible; SecureSession/domain consumers require explicit later migration.
+Keep the existing host-order frame bytes unchanged while checking native
+little-endian Linux/Windows interoperability. This is not a protocol endian
+redesign or a new authenticated submission API.
+
 Daemon rollback and shutdown ordering need explicit tests with recording
 collaborators and actual resource checks. New rollback guarantees are intentional
 behavior changes, not claims that the old code already provided them.

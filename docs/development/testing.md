@@ -47,8 +47,8 @@ source files and registrations have been withdrawn. Existing behavior suites suc
 as `protocol_model`, `identity_model` and `error_model` remain registered. This
 removal adds no compiler verification: compiler behavior remains unverified.
 
-The runtime profile in `tests/ctest-scopes.json` requires 42 SMO
-entries: 37 central registrations, three federation registrations and two platform
+The runtime profile in `tests/ctest-scopes.json` requires 44 SMO
+entries: 39 central registrations, three federation registrations and two platform
 helper registrations. Additional correctly scoped entries are allowed. The
 `BUILD_BENCHMARKS=ON` configuration also labels its five additional project entries
 as `smo`; those entries do not validate the separate performance regression gate.
@@ -76,6 +76,31 @@ For MSVC builds add `--config Release`. Follow the
 [platform helper guide](./platform-helpers.md) to configure/build and understand
 which native clipboard/console checks require isolated CI environments. This
 profile verifies that component boundary, not the full Windows runtime.
+
+## Native core and TCP component builds
+
+The [embedded API guide](../api/index.md#build-and-try-the-embedded-engine) shows
+the standalone engine and installed-package consumer. The existing TCP
+implementation can be built separately with an existing native C++20 compiler:
+
+```powershell
+cmake -S core/transport/portable -B D:/LIB/smoframework/tcp-dev -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Debug
+cmake --build D:/LIB/smoframework/tcp-dev
+ctest --test-dir D:/LIB/smoframework/tcp-dev --output-on-failure
+```
+
+The two CTest entries cover actual loopback transport/resource ownership and
+six independent Python process/raw-socket wire checks. They retain a watchdog
+and process timeouts. Linux uses native GCC/Clang and suitable output paths;
+MSVC uses its native generator and configuration flags. No WSL is needed.
+
+The fixture binary also supports a once-only `--server --host HOST --port PORT`
+and `--client --host HOST --port PORT`, with optional `--fields`. By default the
+server binds loopback and an ephemeral port, printing a flushed JSON readiness
+line. Both roles exchange four fixed payloads and exit. An explicit LAN bind
+allows a native cross-machine transport probe; use the reported port before the
+30-second watchdog expires. This fixture contains no daemon, contract endpoint,
+authentication or capability grants. Traffic alone is not the product MVP.
 
 ## Verify the reporting mechanism
 

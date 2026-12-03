@@ -35,6 +35,17 @@ add_test(NAME runtime_embedding_demo COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_runtime_embedding.py
     --binary $<TARGET_FILE:smo-runtime-embedding>)
 
+add_executable(smo_test_tcp_portability unit/core/transport/test_tcp_portability.cpp)
+find_package(Threads REQUIRED)
+target_link_libraries(smo_test_tcp_portability PRIVATE smo::tcp_transport Threads::Threads)
+smo_set_warnings(smo_test_tcp_portability)
+smo_set_optimisation(smo_test_tcp_portability)
+add_test(NAME tcp_portability_model COMMAND smo_test_tcp_portability)
+add_test(NAME tcp_wire_compatibility COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_tcp_portability.py
+    --binary $<TARGET_FILE:smo_test_tcp_portability>)
+set_tests_properties(tcp_portability_model tcp_wire_compatibility PROPERTIES TIMEOUT 45)
+
 # ── Protocol tests ────────────────────────────────────────────────────
 add_executable(smo_test_protocol
     unit/protocol/test_protocol.cpp

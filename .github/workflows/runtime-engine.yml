@@ -18,7 +18,9 @@ on:
       - 'tests/unit/core/runtime/**'
       - 'tests/unit/core/errors/**'
       - 'tests/unit/core/network/test_listener_bindings.cpp'
+      - 'tests/unit/core/transport/test_tcp_portability.cpp'
       - 'tests/integration/test_runtime_embedding.py'
+      - 'tests/integration/test_tcp_portability.py'
       - 'tests/integration/runtime_package_consumer/**'
       - '.github/workflows/runtime-engine.yml'
   pull_request:
@@ -30,7 +32,9 @@ on:
       - 'tests/unit/core/runtime/**'
       - 'tests/unit/core/errors/**'
       - 'tests/unit/core/network/test_listener_bindings.cpp'
+      - 'tests/unit/core/transport/test_tcp_portability.cpp'
       - 'tests/integration/test_runtime_embedding.py'
+      - 'tests/integration/test_tcp_portability.py'
       - 'tests/integration/runtime_package_consumer/**'
       - '.github/workflows/runtime-engine.yml'
   workflow_dispatch:
@@ -105,6 +109,21 @@ jobs:
         run: >-
           ctest --test-dir build/consumer -C ${{ matrix.configuration }}
           --output-on-failure --no-tests=error --output-junit consumer-tests.xml
+      - name: Configure native Linux TCP transport
+        if: runner.os == 'Linux'
+        run: >-
+          cmake -S core/transport/portable -B build/tcp -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.platform.compiler }}
+      - name: Configure native Windows TCP transport
+        if: runner.os == 'Windows'
+        run: cmake -S core/transport/portable -B build/tcp -A x64
+      - name: Build existing TCP implementation and fixtures
+        run: cmake --build build/tcp --config ${{ matrix.configuration }} --parallel 4
+      - name: Execute native socket and wire compatibility checks
+        run: >-
+          ctest --test-dir build/tcp -C ${{ matrix.configuration }}
+          --output-on-failure --no-tests=error --output-junit tcp-tests.xml
       - name: Upload native verification evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -115,4 +134,6 @@ jobs:
             build/engine/Testing/Temporary/LastTest.log
             build/consumer/consumer-tests.xml
             build/consumer/Testing/Temporary/LastTest.log
+            build/tcp/tcp-tests.xml
+            build/tcp/Testing/Temporary/LastTest.log
           retention-days: 14

@@ -3,11 +3,12 @@
 Updated **2026-12-03**. The original audit used
 [`ac67a0b`](https://github.com/diofteso/smoframework/commit/ac67a0bcb782e149e130c3b26dcec5165fd233ae);
 subsequent verified runs and source SHAs are kept in [CI evidence](./ci-status.md).
-Current core work starts from `6a71811`; its changed daemon wiring is awaiting
-fresh full Linux CI. Do not confuse local component checks with product validation.
+Core work starts from `6a71811`; the execution/listener ownership slice now passes
+full Linux CI at `d5500aa`. The subsequent TCP port is undergoing its own checks.
+Do not confuse component checks with product validation.
 
 Recovery work after that audit is recorded in [CI evidence](./ci-status.md).
-The full required Linux CI passes at `9298037`, including Debug/Release tests with
+The full required Linux CI passes at `d5500aa`, including Debug/Release tests with
 GCC 11 and Clang 14, both sanitizer jobs, PQC-off coverage and static analysis.
 RPM build/install/uninstall pass on Fedora 39 and 40. Docker version/help and
 three-node identity/startup smoke also pass using the built `9298037` image with
@@ -20,9 +21,10 @@ does not establish Windows support or a new release.
 SMO is a **pre-alpha Linux CLI project** for exploring capability-scoped operations in mesh
 environments. The repository contains CLI applications, C++ runtime/protocol
 libraries, cryptographic providers, storage, compiler work, and tests. It is still
-under development. The extracted embedded runtime now builds and passes local
-component checks on native Windows (LLVM-MinGW), with GCC/Clang Linux and MSVC
-CI being added. The full daemon remains Linux-only. The first product MVP now
+under development. The extracted embedded runtime passes local native Windows
+LLVM-MinGW checks and six GCC/Clang Linux and MSVC Windows configurations with
+installed-package consumers. Plain TCP also passes a direct Windows-to-Kali
+LAN probe. The full daemon remains Linux-only. The first product MVP now
 requires a real native Linux ↔ Windows operation; WSL is excluded. This has not
 yet been demonstrated. Follow the [core workstream](./roadmap.md#core-refactor-workstream).
 
@@ -34,8 +36,8 @@ yet been demonstrated. Follow the [core workstream](./roadmap.md#core-refactor-w
 | Current development / planned milestone | `main / Unreleased` → `v0.1.0-alpha.1` | Planned alpha after integration/release gates; no new tag created |
 | Root `CMakeLists.txt` | `project(smo VERSION 0.0.5)` | Packaging/build metadata |
 | Original audit commit | `ac67a0b`, 2026-10-01 | Message: `feat(v0.0.8-W4): Solution 1 - Local Memory Definition & Export` |
-| Recovered full Linux CI | [CI run 46439349382](https://github.com/diofteso/smoframework/actions/runs/46439349382), `9298037` | Required build/test, sanitizer, coverage and lint checks pass; later core changes require a new run |
-| Runtime test inventory | Scope manifest requires 42 SMO entries after this core slice | Includes five new registrations; actual execution must be checked in CI, not inferred from count |
+| Core ownership Linux CI | [CI run 47047951880](https://github.com/diofteso/smoframework/actions/runs/47047951880), `d5500aa` | Required build/test, sanitizer, coverage and lint checks pass; later transport changes require a new run |
+| Runtime test inventory | Scope manifest requires 44 SMO entries after the core/transport slices | Includes seven new registrations; actual execution must be checked in CI, not inferred from count |
 | Old README | “24/24 tests”, “v0.0.2 current” | Historical claims removed from the active entry point |
 
 Check [Actions](https://github.com/diofteso/smoframework/actions) for results
@@ -53,7 +55,7 @@ has passed current CI, integration, security, or portability validation.
 | Area | Evidence in source | Current interpretation |
 | --- | --- | --- |
 | CLI | `cmd/smo`, `cmd/smo-node`, `cmd/smo-cli`, `cmd/smo-admin`, `cmd/smo-debug` | Linux command paths; `smo-debug` remains a placeholder entry point |
-| Runtime | `core/runtime/engine/`, `runtime_kernel_service.*`, dispatcher/kernel/bridge | One execution owner replaces the daemon's duplicate graph; portable build boundary and real embedding consumer added; full daemon regression run pending |
+| Runtime | `core/runtime/engine/`, `runtime_kernel_service.*`, dispatcher/kernel/bridge | One execution owner replaces the daemon's duplicate graph; embedded package validated on Linux/Windows and full Linux regressions pass at `d5500aa` |
 | Protocol/session/transport | `protocol/`, `core/session/`, `core/transport/`, `core/network/` | Implementation present; several transport files directly use POSIX sockets |
 | Crypto | `providers/`, `core/crypto/`, `third_party/liboqs/CMakeLists.txt` | Classical/modern/PQC code present; not a security certification |
 | Storage | `core/storage/`, `storage/` | SQLite-backed and domain-specific stores present |
@@ -76,7 +78,7 @@ source/artifact evidence. The list below remains a short status summary.
   have separate validated reports. Compiler behavior remains unverified.
 - The duplicate `liboqs` declaration has been removed during baseline recovery.
   The wrapper remains pinned at `0.16.0`; `WITH_PQC=OFF` now bypasses it. Fresh
-  enabled/disabled Linux build/test CI now passes at `9298037`; this does not
+  enabled/disabled Linux build/test CI now passes at `d5500aa`; this does not
   establish all CLI behavior without PQC.
 - `core/transport/secure_session.cpp` contains a TODO for full certificate-chain
   verification. Historical “frozen” labels are design labels, not verification.

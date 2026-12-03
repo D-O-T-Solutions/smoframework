@@ -2,6 +2,7 @@
 
 #include "../errors/error.hpp"
 #include "../types.hpp"
+#include "socket_platform.hpp"
 
 #include <cstdint>
 
@@ -62,14 +63,14 @@ namespace smo {
     // Wire: [version:4][connection_type:1] both directions.
     // Client declares the type; server reports the received type via out_type.
     // Returns the negotiated version on success.
-    Result<uint32_t> version_handshake_client(int fd, ConnectionType type = ConnectionType::Data);
-    Result<uint32_t> version_handshake_server(int fd, ConnectionType* out_type = nullptr);
+    Result<uint32_t> version_handshake_client(SocketHandle fd, ConnectionType type = ConnectionType::Data);
+    Result<uint32_t> version_handshake_server(SocketHandle fd, ConnectionType* out_type = nullptr);
 
     // Length-prefixed field framing over a raw socket (u16 BE length + payload).
     // Used by the join domain to send JoinRequest/JoinResponse CBOR before a
     // SecureSession exists. Exposed here so both client and server share one
     // implementation (RFC 0007 AMEND-5).
-    Result<void> write_field(int fd, BytesView data);
-    Result<Bytes> read_field(int fd);
+    Result<void> write_field(SocketHandle fd, BytesView data);
+    Result<Bytes> read_field(SocketHandle fd);
 
 } // namespace smo

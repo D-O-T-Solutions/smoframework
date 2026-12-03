@@ -12,6 +12,7 @@ target_include_directories(smo_core PUBLIC
 )
 target_link_libraries(smo_core PUBLIC fmt::fmt)
 target_link_libraries(smo_core PUBLIC smo::foundation smo::telemetry smo::listener_bindings)
+target_link_libraries(smo_core PUBLIC smo::tcp_transport)
 target_link_libraries(smo_core PUBLIC smo_blake3_provider)
 
 # ── Sub-modules ──────────────────────────────────────────────────────

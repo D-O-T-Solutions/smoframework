@@ -37,7 +37,7 @@ class InventoryTests(unittest.TestCase):
         return RUNNER.validate_inventory(data, MANIFEST["profiles"][profile], MANIFEST["retired_names"])
 
     def test_manifest_has_required_runtime_and_platform_inventory(self):
-        self.assertEqual(len(MANIFEST["profiles"]["runtime"]["required_smo"]), 42)
+        self.assertEqual(len(MANIFEST["profiles"]["runtime"]["required_smo"]), 44)
         self.assertEqual(len(MANIFEST["profiles"]["platform"]["required_smo"]), 2)
 
     def test_additional_scoped_test_and_extra_labels_are_allowed(self):

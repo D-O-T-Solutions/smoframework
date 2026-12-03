@@ -1,7 +1,6 @@
 #include "framing.hpp"
 
 #include <cstring>
-#include <unistd.h>
 
 namespace smo {
 
@@ -54,16 +53,16 @@ namespace smo {
 
     // ── Version handshake helpers ───────────────────────────────────────────
 
-    static Result<void> write_all(int fd, const void* data, size_t len)
+    static Result<void> write_all(SocketHandle fd, const void* data, size_t len)
     {
         const auto* ptr = static_cast<const uint8_t*>(data);
         size_t remaining = len;
         while (remaining > 0)
         {
-            ssize_t n = ::write(fd, ptr, remaining);
+            std::ptrdiff_t n = socket_platform::write(fd, ptr, remaining);
             if (n < 0)
             {
-                if (errno == EINTR)
+                if (socket_platform::interrupted(socket_platform::last_error()))
                     continue;
                 return SMO_ERR_TRANSPORT(304, Error, RetrySafe, Reconnect, "write failed during version handshake");
             }
@@ -73,16 +72,16 @@ namespace smo {
         return {};
     }
 
-    static Result<void> read_all(int fd, void* data, size_t len)
+    static Result<void> read_all(SocketHandle fd, void* data, size_t len)
     {
         auto* ptr = static_cast<uint8_t*>(data);
         size_t remaining = len;
         while (remaining > 0)
         {
-            ssize_t n = ::read(fd, ptr, remaining);
+            std::ptrdiff_t n = socket_platform::read(fd, ptr, remaining);
             if (n < 0)
             {
-                if (errno == EINTR)
+                if (socket_platform::interrupted(socket_platform::last_error()))
                     continue;
                 return SMO_ERR_TRANSPORT(305, Error, NoRetry, Reconnect, "read failed during version handshake");
             }
@@ -96,7 +95,7 @@ namespace smo {
         return {};
     }
 
-    Result<uint32_t> version_handshake_client(int fd, ConnectionType type)
+    Result<uint32_t> version_handshake_client(SocketHandle fd, ConnectionType type)
     {
         // Client sends supported version + connection type
         uint32_t client_ver = kTransportVersion;
@@ -123,7 +122,7 @@ namespace smo {
         return server_ver;
     }
 
-    Result<uint32_t> version_handshake_server(int fd, ConnectionType* out_type)
+    Result<uint32_t> version_handshake_server(SocketHandle fd, ConnectionType* out_type)
     {
         // Read client version + connection type
         uint32_t client_ver = 0;
@@ -159,7 +158,7 @@ namespace smo {
 
     // ── Length-prefixed field framing (join domain, RFC 0007 AMEND-5) ──────
 
-    Result<void> write_field(int fd, BytesView data)
+    Result<void> write_field(SocketHandle fd, BytesView data)
     {
         uint8_t len_hdr[2];
         len_hdr[0] = static_cast<uint8_t>((data.size() >> 8) & 0xFF);
@@ -172,7 +171,7 @@ namespace smo {
         return {};
     }
 
-    Result<Bytes> read_field(int fd)
+    Result<Bytes> read_field(SocketHandle fd)
     {
         uint8_t len_hdr[2];
         SMO_TRY(read_all(fd, len_hdr, 2));

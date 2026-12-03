@@ -10,7 +10,7 @@ capability grants outside caller-controlled request data.
 
 | Surface | Source | State |
 | --- | --- | --- |
-| Embedded execution | `core/runtime/runtime_kernel_service.hpp`, `core/runtime/engine/` | Experimental owned/borrowed composition with real request/result tests and an installable package; native CI evidence pending |
+| Embedded execution | `core/runtime/runtime_kernel_service.hpp`, `core/runtime/engine/` | Experimental owned/borrowed composition and installed-package consumer; six native Linux/MSVC configurations pass at `e423e03` |
 | Native contracts | `core/runtime/contract_interface.hpp` | Abstract interface and `NativeContract` base present |
 | Execution types/services | `core/runtime/runtime_types.hpp`, `runtime_context.hpp` | Shared internal types; read alongside runtime source |
 | Client | `sdk/client/client.h` | Declaration-only surface; standalone include also fails in the scoped audit |
@@ -18,6 +18,7 @@ capability grants outside caller-controlled request data.
 | Build consumers | `examples/runtime_embedding.cpp`, `tests/integration/runtime_package_consumer/` | Real engine example and installed-package consumer; separate from declaration-only client SDK |
 | Metrics/health | `core/runtime/telemetry.hpp` | Local Prometheus text, typed health snapshot and JSON rendering; HTTP adapter uses 200/503 |
 | Traces | `core/runtime/span.hpp`, telemetry and OTLP exporter | Collector/exporter present separately; remote delivery not verified |
+| Low-level TCP | `core/transport/portable/`, `socket_platform.*` | Existing protocol port with native socket/wire tests; plain TCP, separate from SecureSession and remote client SDK |
 | CLI commands | `cmd/` | Existing user-facing entry points; consult implementation and current CI |
 
 ## Build and try the embedded engine
@@ -135,6 +136,22 @@ verified remote-export API. `export_spans_to_otlp()` is currently a no-op and
 the separate exporter is not proven wired through production. EventBus callbacks
 and persistent audit stores have distinct delivery/ownership semantics; this
 slice does not establish a durable subscription API or complete audit coverage.
+
+## Native socket boundary
+
+`smo::tcp_transport` is a separate build target over the existing low-level TCP
+implementation. `SocketHandle` is `int` on Linux and pointer-width on Windows;
+`native_handle()` borrows it and `release_native_handle()` transfers ownership,
+invalidating the original session's handle. Existing `fd()` / `release_fd()`
+aliases retain Linux source compatibility. Never narrow Windows handles into an
+`int`. The shared seam handles Winsock startup and socket I/O/error translation.
+
+The existing 11-byte packed frame and version exchange remain unchanged. Header
+integers currently follow host order; tests pin Linux/Windows little-endian-x64
+interoperability, not a newly portable network-byte-order format. SecureSession
+and its descriptor consumers still need migration before the complete authenticated
+path can run on Windows. The test fixture is a bounded wire probe, not an
+application endpoint or a remote authorization API.
 
 ## Plugin interface
 

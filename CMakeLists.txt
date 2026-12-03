@@ -54,6 +54,7 @@ include(dependencies)
 
 # ── Modules (ordered by dependency chain) ────────────────────────────
 add_subdirectory(core/runtime/engine)
+add_subdirectory(core/transport/portable)
 add_subdirectory(core)
 add_subdirectory(protocol)
 add_subdirectory(storage)
