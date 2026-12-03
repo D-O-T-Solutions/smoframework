@@ -11,6 +11,7 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #include <cerrno>
@@ -34,6 +35,42 @@ namespace {
         Fail,
         Unavailable,
     };
+
+    // Production commands/daemon startup each register providers once per process.
+    // Preserve that boundary instead of resetting or replacing the global registry.
+    template <typename Function> Outcome run_isolated(Function&& run)
+    {
+        std::fflush(nullptr);
+        const pid_t child = ::fork();
+        if (child < 0)
+            throw std::runtime_error(std::string("fork failed: ") + std::strerror(errno));
+        if (child == 0)
+        {
+            Outcome outcome = Outcome::Fail;
+            try
+            {
+                outcome = run();
+            }
+            catch (const std::exception& error)
+            {
+                std::printf("FAIL: %s\n", error.what());
+            }
+            std::fflush(nullptr);
+            // Normal process exit retains sanitizer atexit/leak checks.
+            std::exit(outcome == Outcome::Pass ? 0 : outcome == Outcome::Unavailable ? 77 : 1);
+        }
+        int status = 0;
+        while (::waitpid(child, &status, 0) < 0)
+        {
+            if (errno != EINTR)
+                throw std::runtime_error(std::string("waitpid failed: ") + std::strerror(errno));
+        }
+        if (!WIFEXITED(status))
+            return Outcome::Fail;
+        if (WEXITSTATUS(status) == 77)
+            return Outcome::Unavailable;
+        return WEXITSTATUS(status) == 0 ? Outcome::Pass : Outcome::Fail;
+    }
 
 #define CHECK(condition)                                                                                               \
     do                                                                                                                 \
@@ -197,23 +234,18 @@ namespace {
 
     Outcome failed_tcp_bind_releases_udp_before_destruction()
     {
+#ifndef SMO_WITH_PQC
+        std::printf("UNAVAILABLE: TCP/UDP rollback case requires the daemon's PQC suite; no positive PQC coverage.\n");
+        return Outcome::Unavailable;
+#else
         TempDirectory directory;
         // Use the public command's real generation path; no crypto replacement
-        // or alternate suite is introduced to make the daemon initialize.
-        const int init_result = NodeRuntime::cmd_init("lifecycle-rollback", directory.path());
-        auto suite = smo::CryptoRegistry::instance().get_suite(smo::kSuitePurePQC);
-        if (!suite)
-        {
-#ifdef SMO_WITH_PQC
-            CHECK(suite);
-#else
-            CHECK(init_result != 0);
-            std::printf(
-                "UNAVAILABLE: TCP/UDP rollback case requires the daemon's PQC suite; no positive PQC coverage.\n");
-            return Outcome::Unavailable;
-#endif
-        }
-        CHECK(init_result == 0);
+        // or alternate suite is introduced. CLI generation runs in its own process,
+        // just as `smo-node init` does before a separate daemon invocation.
+        CHECK(run_isolated([&directory] {
+                  return NodeRuntime::cmd_init("lifecycle-rollback", directory.path()) == 0 ? Outcome::Pass
+                                                                                            : Outcome::Fail;
+              }) == Outcome::Pass);
         CHECK(std::filesystem::exists(std::filesystem::path(directory.path()) / "identity.json"));
 
         auto occupied_tcp = reserve_tcp_port_with_available_udp();
@@ -236,6 +268,7 @@ namespace {
         }
         CHECK(!directory.has_session_store());
         return Outcome::Pass;
+#endif
     }
 
 } // namespace
@@ -261,7 +294,7 @@ int main()
         std::printf("TEST %s\n", test.name);
         try
         {
-            const auto result = test.run();
+            const auto result = run_isolated(test.run);
             if (result == Outcome::Pass)
             {
                 ++passed;
