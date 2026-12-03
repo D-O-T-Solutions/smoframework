@@ -17,10 +17,10 @@ for (const filename of files) {
   entries.push({ id, filename, title, reportedStatus, implementation: 'Not audited by this register' });
 }
 await fs.writeFile(path.join(root, 'docs/design/rfc-register.json'), JSON.stringify({
-  statusSource: 'RFC/README.md historical table; labels are not implementation evidence',
+  statusSource: 'RFC/README.md index, including recorded amendments; labels are not implementation evidence',
   legacyDuplicateIds: ['0032'], entries
 }, null, 2) + '\n');
-let output = '# RFC register\n\nThe original RFC filenames remain stable. Labels below are the historical index\nlabels in `RFC/README.md`, not newly reviewed decisions or implementation claims.\nAll implementation status needs separate source and CI evidence. Follow the\n[current RFC process](./process.md) for new proposals.\n\nTwo historical files share ID **0032**; cite their full filename. Do not renumber\nhistory silently. New RFCs need unique IDs above the current maximum (`' + maximumId + '`).\n\n| RFC file | Title | Reported historical status |\n| --- | --- | --- |\n';
+let output = '# RFC register\n\nThe original RFC filenames remain stable. Labels summarize the decisions and\nrecorded amendments in `RFC/README.md`; this register does not review decisions\nor verify implementation. All implementation status needs separate source and\nCI evidence. Follow the [current RFC process](./process.md) for new proposals.\n\nTwo historical files share ID **0032**; cite their full filename. Do not renumber\nhistory silently. New RFCs need unique IDs above the current maximum (`' + maximumId + '`).\n\n| RFC file | Title | Reported index status |\n| --- | --- | --- |\n';
 for (const entry of entries) {
   const title = entry.title.replaceAll('|', '\\|').replaceAll('<', '&lt;');
   output += `| [${entry.filename}](https://github.com/diofteso/smoframework/blob/main/RFC/${entry.filename}) | ${title} | ${entry.reportedStatus} |\n`;

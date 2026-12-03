@@ -1,14 +1,14 @@
 # RFC register
 
-The original RFC filenames remain stable. Labels below are the historical index
-labels in `RFC/README.md`, not newly reviewed decisions or implementation claims.
-All implementation status needs separate source and CI evidence. Follow the
-[current RFC process](./process.md) for new proposals.
+The original RFC filenames remain stable. Labels summarize the decisions and
+recorded amendments in `RFC/README.md`; this register does not review decisions
+or verify implementation. All implementation status needs separate source and
+CI evidence. Follow the [current RFC process](./process.md) for new proposals.
 
 Two historical files share ID **0032**; cite their full filename. Do not renumber
 history silently. New RFCs need unique IDs above the current maximum (`0045`).
 
-| RFC file | Title | Reported historical status |
+| RFC file | Title | Reported index status |
 | --- | --- | --- |
 | [0001-contract.md](https://github.com/diofteso/smoframework/blob/main/RFC/0001-contract.md) | RFC 0001 — Contract Model | Superseded by 0025, 0026 |
 | [0002-capability.md](https://github.com/diofteso/smoframework/blob/main/RFC/0002-capability.md) | RFC 0002 — Capability System | Accepted |
@@ -33,7 +33,7 @@ history silently. New RFCs need unique IDs above the current maximum (`0045`).
 | [0021-fsm-rules.md](https://github.com/diofteso/smoframework/blob/main/RFC/0021-fsm-rules.md) | RFC 0021 — FSM Rules | Accepted |
 | [0022-storage-schema.md](https://github.com/diofteso/smoframework/blob/main/RFC/0022-storage-schema.md) | RFC 0022 — Storage Schema | Accepted |
 | [0023-contract-architecture.md](https://github.com/diofteso/smoframework/blob/main/RFC/0023-contract-architecture.md) | RFC 0023 — Contract Architecture (v2) | Accepted |
-| [0024-crypto-suite-freeze.md](https://github.com/diofteso/smoframework/blob/main/RFC/0024-crypto-suite-freeze.md) | RFC 0024 — Crypto Suite Freeze | Accepted |
+| [0024-crypto-suite-freeze.md](https://github.com/diofteso/smoframework/blob/main/RFC/0024-crypto-suite-freeze.md) | RFC 0024 — Crypto Suite Compatibility Baseline and Agility | Accepted (amended 2026-12-03) |
 | [0025-contract-runtime.md](https://github.com/diofteso/smoframework/blob/main/RFC/0025-contract-runtime.md) | RFC 0025 — Contract Runtime Architecture | Accepted |
 | [0026-contract-abi.md](https://github.com/diofteso/smoframework/blob/main/RFC/0026-contract-abi.md) | RFC 0026 — Contract ABI Specification | Accepted |
 | [0027-network-layer.md](https://github.com/diofteso/smoframework/blob/main/RFC/0027-network-layer.md) | RFC 0027 — Network Layer: Bootstrap, Heartbeat, Gossip, PeerStore, MembershipSync | Accepted |

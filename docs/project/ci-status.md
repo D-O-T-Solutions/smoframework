@@ -60,9 +60,15 @@ the two machines were not exercised.
 This manual proof uses a hash-pinned working-tree snapshot (archive SHA-256
 `fbcf2866562f43640c92e92b827976631324a5a716adbbf487970fcd5c2073a8`), with
 commands, per-file hashes and output retained in maintainer-local evidence.
-It is not automatically evidence for subsequent edits. The expanded Linux/MSVC
-CI run on the committed transport slice remains pending. Plain TCP traffic does
-not establish the authenticated two-node MVP.
+It is not automatically evidence for subsequent edits. At
+`d4fd81b792e7ae4eafbdd9506701d8bc8a5c43c6`, the expanded [native matrix](https://github.com/diofteso/smoframework/actions/runs/47110295428)
+passes all six configurations, including engine/installed consumer and both TCP
+entries in each. The [full Linux regression run](https://github.com/diofteso/smoframework/actions/runs/47110295307)
+also passes all required jobs. Downloaded artifacts confirm 44 SMO + 66 upstream
+entries in each of seven configurations, including sanitizer and PQC-off builds.
+The existing PQC-off daemon positive-case limitation remains as recorded above.
+Plain TCP traffic does not establish the authenticated two-node MVP or close
+the [newly reproduced core wiring gaps](./core-wiring-investigation.md).
 
 ## Why so many failed runs appeared
 

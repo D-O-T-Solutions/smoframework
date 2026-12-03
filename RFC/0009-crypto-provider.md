@@ -3,6 +3,11 @@
 ## Status
 ACCEPTED — incorporated into SPEC.md §6.4, §XVI (Suite ID model + Crypto Registry pattern).
 
+Historical record: the suite ID/API map below was superseded by RFC 0024. Its
+[2026-12-03 amendment](./0024-crypto-suite-freeze.md) preserves the original
+algorithm-agnostic runtime goal while retaining the current IDs. Do not use this
+document's earlier ID values as the current wire mapping.
+
 ## Problem
 SMO Phase 1 uses Ed25519 + XChaCha20-Poly1305 + Blake3. Phase 2 must add post-quantum primitives (ML-DSA, ML-KEM). The runtime must never know which algorithm is in use. Crypto primitives must be swappable at the Suite ID level without runtime code changes.
 

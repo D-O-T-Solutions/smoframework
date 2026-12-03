@@ -4,11 +4,11 @@ Updated **2026-12-03**. The original audit used
 [`ac67a0b`](https://github.com/diofteso/smoframework/commit/ac67a0bcb782e149e130c3b26dcec5165fd233ae);
 subsequent verified runs and source SHAs are kept in [CI evidence](./ci-status.md).
 Core work starts from `6a71811`; the execution/listener ownership slice now passes
-full Linux CI at `d5500aa`. The subsequent TCP port is undergoing its own checks.
+full Linux CI at `d5500aa`; the subsequent TCP slice passes at `d4fd81b`.
 Do not confuse component checks with product validation.
 
 Recovery work after that audit is recorded in [CI evidence](./ci-status.md).
-The full required Linux CI passes at `d5500aa`, including Debug/Release tests with
+The full required Linux CI passes at `d4fd81b`, including Debug/Release tests with
 GCC 11 and Clang 14, both sanitizer jobs, PQC-off coverage and static analysis.
 RPM build/install/uninstall pass on Fedora 39 and 40. Docker version/help and
 three-node identity/startup smoke also pass using the built `9298037` image with
@@ -36,8 +36,8 @@ yet been demonstrated. Follow the [core workstream](./roadmap.md#core-refactor-w
 | Current development / planned milestone | `main / Unreleased` → `v0.1.0-alpha.1` | Planned alpha after integration/release gates; no new tag created |
 | Root `CMakeLists.txt` | `project(smo VERSION 0.0.5)` | Packaging/build metadata |
 | Original audit commit | `ac67a0b`, 2026-10-01 | Message: `feat(v0.0.8-W4): Solution 1 - Local Memory Definition & Export` |
-| Core ownership Linux CI | [CI run 47047951880](https://github.com/diofteso/smoframework/actions/runs/47047951880), `d5500aa` | Required build/test, sanitizer, coverage and lint checks pass; later transport changes require a new run |
-| Runtime test inventory | Scope manifest requires 44 SMO entries after the core/transport slices | Includes seven new registrations; actual execution must be checked in CI, not inferred from count |
+| Core/TCP Linux CI | [CI run 47110295307](https://github.com/diofteso/smoframework/actions/runs/47110295307), `d4fd81b` | Required build/test, sanitizer, coverage and lint checks pass; 44 SMO + 66 upstream entries per runtime configuration |
+| Runtime test inventory | 44 required SMO entries execute at `d4fd81b` | Registration/execution counts do not establish functional completeness; see reproduced wiring gaps |
 | Old README | “24/24 tests”, “v0.0.2 current” | Historical claims removed from the active entry point |
 
 Check [Actions](https://github.com/diofteso/smoframework/actions) for results

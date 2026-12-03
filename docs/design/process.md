@@ -28,6 +28,17 @@ Do not use “Frozen” as a substitute for compatibility tests or a support pol
 
 ## Existing documents
 
+### Amendments and original design intent
+
+A higher RFC number does not automatically override an earlier invariant.
+An amendment must name the affected decisions/sections, why requirements changed,
+compatibility/migration impact, retained invariants, the maintainer's decision
+and required implementation evidence. Give implementation scope constraints an
+explicit exit condition; do not silently turn them into permanent architecture
+requirements. Preserve a pinned pre-amendment reference. Assess later fixes
+against the original goal and operational evidence before changing them.
+New protocol/security/ABI details still require review.
+
 Historical RFCs contain inconsistent status words and two distinct `0032` files.
 The [register](./rfcs.md) retains their filenames and reported labels without
 retroactively accepting, rejecting or renumbering them. Their implementation status

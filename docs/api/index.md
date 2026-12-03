@@ -8,6 +8,10 @@ capability grants outside caller-controlled request data.
 
 ## Interface maturity
 
+Cryptographic function tables are not yet a complete replacement/unload API.
+See the [source-backed crypto-agility assessment](../project/crypto-agility.md)
+for the compiled-provider, wire, key-lifetime and migration boundaries.
+
 | Surface | Source | State |
 | --- | --- | --- |
 | Embedded execution | `core/runtime/runtime_kernel_service.hpp`, `core/runtime/engine/` | Experimental owned/borrowed composition and installed-package consumer; six native Linux/MSVC configurations pass at `e423e03` |

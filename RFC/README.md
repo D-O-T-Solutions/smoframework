@@ -29,7 +29,7 @@ RFCs record design intent and history; acceptance does not prove implementation.
 | 0006 | Mesh Identity & Certificate | Accepted | AMENDED 2026-08-14: suite-selected identity (AMEND-1), Epoch+RevocationSet (AMEND-2), recovery domain (AMEND-3) |
 | 0007 | Enrollment Protocol | Accepted | AMENDED 2026-08-14: Join Token = issuer signature (AMEND-5) |
 | 0008 | Error Model | Accepted | |
-| 0009 | Crypto Provider | Superseded by 0024 | |
+| 0009 | Crypto Provider | Superseded by 0024 | Historical ID/API map superseded; original agility goal retained by the 0024 amendment |
 | 0010 | Storage Backend | Accepted | |
 | 0011 | Thread & Async Model | Accepted | |
 | 0012 | Identity & Certificate API | Accepted | |
@@ -44,7 +44,7 @@ RFCs record design intent and history; acceptance does not prove implementation.
 | 0021 | FSM Rules | Accepted | |
 | 0022 | Storage Schema | Accepted | |
 | 0023 | Contract Architecture v2 | Accepted | 3-tier, polymorphic kernel |
-| 0024 | Crypto Suite Freeze | Accepted | Suites 1-3 frozen |
+| 0024 | Crypto Suite Compatibility Baseline and Agility | Accepted (amended 2026-12-03) | Existing IDs retained; Stage freeze withdrawn; implementation gaps tracked as AGL-01 |
 | 0025 | Contract Runtime Architecture | Accepted | Compiler pipeline, Executor, Runtime::execute() |
 | 0026 | Contract ABI Specification | Accepted | ABI Hash, Semantic Hash, version bounds |
 | 0027 | Network Layer: Bootstrap/Heartbeat/Gossip/PeerStore/Sync | **Accepted** | Sprint 4 implementation |

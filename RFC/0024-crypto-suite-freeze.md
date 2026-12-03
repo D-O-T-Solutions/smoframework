@@ -1,88 +1,128 @@
-# RFC 0024 — Crypto Suite Freeze
+# RFC 0024 — Crypto Suite Compatibility Baseline and Agility
 
 | Field | Value |
-|---|---|
-| Status | Accepted |
-| Author | SMO Architecture |
-| Date | 2026-07-15 |
-| Supersedes | RFC 0009 (Crypto Provider) |
+| --- | --- |
+| Status | Accepted; amended by maintainer direction on 2026-12-03 |
+| Original author/date | SMO Architecture, 2026-07-15 |
+| Amendment | Preserve algorithm-independent composition; replace the Stage-based expansion freeze with a compatibility baseline |
+| Relationship to RFC 0009 | Updates its historical suite IDs and implementation choices; preserves its algorithm-agnostic runtime goal |
+| Implementation | Partial at `d4fd81b`; see [AGL-01](../docs/project/crypto-agility.md) |
 
-## Summary
+The historical filename remains stable. The [pre-amendment document](https://github.com/diofteso/smoframework/blob/d4fd81b792e7ae4eafbdd9506701d8bc8a5c43c6/RFC/0024-crypto-suite-freeze.md)
+records the former Stage 1–2 freeze. This amendment follows the maintainer's
+explicit request to restore the original replacement goal; it does not claim
+that implementation satisfies that goal or accept unspecified APIs.
 
-SMO freezes exactly **3 Crypto Suites** for the lifetime of Stage 1–2.
-No new suites will be added until Stage 3. No algorithms outside these suites
-will be implemented.
+## Problem and amendment
 
-## The Three Suites
+The original three-suite limit reduced implementation scope while modules were
+being assembled. It must not become an architectural prohibition on replacing
+cryptography or require applications to know the selected primitives.
 
-| Suite | Hash | Signing | AEAD | KEM |
-|---|---|---|---|---|
-| 1 Classical | SHA-256 | Ed25519 | XChaCha20-Poly1305 | X25519 |
-| 2 Modern | BLAKE3-256 | Ed25519 | XChaCha20-Poly1305 | X25519 |
-| 3 PurePQC | BLAKE3-256 | ML-DSA-65 | XChaCha20-Poly1305 | ML-KEM-768 |
+The former rules prohibiting new suites until Stage 3 and algorithms outside the
+initial three are withdrawn. The implemented suites become the **compatibility
+baseline**, not an exhaustive lifetime list. New profiles still need reviewed
+semantics, an ID, implementation evidence and migration rules. Removing a Stage
+restriction does not enable arbitrary unreviewed providers.
 
-## Design Decisions
+The original goal from [RFC 0009](./0009-crypto-provider.md) remains: callers use
+cryptographic operations through explicit contexts; application/runtime logic
+does not branch on ML-KEM, ML-DSA, Ed25519 or a concrete crypto library.
+Later constraints must name their scope and trade-offs rather than silently
+replacing that goal. A later RFC number is not evidence of architectural validity.
 
-### Why SHA-256 in Suite 1 instead of BLAKE3?
-Suite 1 = "Classical" = maximum compatibility. SHA-256 is the universal
-baseline (Linux kernel, OpenSSL, TPM, HSM, PKCS#11, TLS, X.509, SSH, Git,
-Docker, Bitcoin). BLAKE3 lives in Suite 2 as "Modern."
+## Existing compatibility baseline
 
-### Why not more suites?
-- No SHA-3: Low ecosystem adoption, no hardware support, slower than BLAKE3.
-- No BLAKE2: Strictly dominated by BLAKE3.
-- No SHA-512: BLAKE3-256 already exceeds SHA-512 security.
-- No FN-DSA (FALCON): ML-DSA is the NIST standard.
-- No SLH-DSA: Stateless hash-based, useful but not needed for Stage 1–2.
+| Suite ID | Name | Hash | Signing | AEAD | KEM |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Classical | SHA-256 | Ed25519 | XChaCha20-Poly1305 | X25519 |
+| 2 | Modern | BLAKE3-256 | Ed25519 | XChaCha20-Poly1305 | X25519 |
+| 3 | PurePQC | BLAKE3-256 | ML-DSA-65 | XChaCha20-Poly1305 | ML-KEM-768 |
 
-### Why XChaCha20-Poly1305 across all suites?
-- Faster than AES-GCM in software.
-- No hardware acceleration dependency.
-- Nonce misuse resistance (192-bit nonce vs. AES-GCM's 96-bit).
-- Consistent across all suites reduces audit surface.
+These IDs and algorithm meanings remain unchanged. Suite 2 is not a
+PQ/traditional hybrid despite the historical `kSuiteHybridPQC` C++ name.
+RFC 0009's earlier ID map must not be restored over these IDs.
 
-### Why HKDF?
-- KEM shared secrets are NEVER used as session keys directly.
-- HKDF-extract (salt) + HKDF-expand (info, length) derives independent keys.
+This table is not a blanket specification of every deployed byte. The source
+assessment records packet nonce construction and HKDF-SHA256 behavior differing
+from some archived descriptions. Resolve each discrepancy with a compatibility
+decision and fixtures before changing derived keys or encodings.
+Recovery's Argon2id/AES-256-GCM domain remains separate from mesh suites.
 
-## Libraries
+## Required boundaries
 
-| Suite | Hash | Signing | KEM | AEAD |
-|---|---|---|---|---|
-| 1 | core/crypto/hash/sha256.hpp (native) | Monocypher | Monocypher | Monocypher |
-| 2 | Blake3 (third_party/blake3/) | Monocypher | Monocypher | Monocypher |
-| 3 | Blake3 (third_party/blake3/) | liboqs | liboqs | Monocypher |
+1. **Composition chooses; operations execute.** Composition supplies an eligible
+   cryptographic profile/context. Runtime and domain code consume operation
+   contracts rather than concrete algorithm classes or library names.
+2. **Describe compatibility explicitly.** A profile defines primitive parameters,
+   encodings, key/signature/tag/nonce geometry and KDF/domain-separation rules.
+   A backend implements that contract. Algorithm-specific details belong behind
+   the crypto boundary, including metadata needed by bounded codecs.
+3. **Separate replacement types.** A backend implementing identical semantics may
+   retain the profile ID after conformance/interoperability checks. A different
+   algorithm, parameterization, combiner or key schedule needs an explicitly
+   versioned profile/ID. Never silently redefine an existing ID.
+4. **Keep keys/context bound.** Key, issuer and active-session references must
+   identify the profile needed to interpret them. A default change must not
+   reinterpret existing key/certificate bytes or in-flight sessions.
+5. **Preserve ownership.** Active contexts retain their operation/provider
+   dependencies. Compiled startup registration is the initial direction;
+   dynamic loading/unloading needs its own ABI, lifecycle and drain contract.
+6. **Negotiate under policy.** Peer compatibility is constrained by explicit local
+   eligibility/deprecation policy. IDs are not a security ranking. Binding,
+   rejection and transition semantics need review before negotiation changes.
 
-## Third-Party Dependencies
+The current `uint16_t` C++ ID and one-byte packet ID are distinct representations.
+New IDs must fit the applicable wire version and be validated without truncation.
+A wider format needs explicit versioning/migration. This amendment changes no
+wire layout, enables no new ID in code and relaxes no parser or policy check.
 
-| Library | Version | License | Purpose |
-|---|---|---|---|
-| BLAKE3 C | 1.3.3 | CC0 | Blake3 hashing (Suite 2, 3) |
-| Monocypher | 4.0.2 | CC0 | Ed25519, X25519, XChaCha20-Poly1305 |
-| liboqs | 0.16.0 | MIT | ML-DSA, ML-KEM (Suite 3) |
+## Evolution and migration
 
-See `third_party/DEPS.md` for update instructions.
+A new profile proposal must state its purpose, reference specification, parameter
+set, backend versions, encodings, bounds and compatibility. It must define key
+creation, issuer/profile resolution, historical verification, new issuance and
+effects on existing sessions. Retirement and restart/interrupted migration need
+explicit behavior; ordinary key rotation is not algorithm migration evidence.
+Old verification and new issuance sets may differ during transition.
 
-## Files Changed
+Do not implement cryptography solely from an algorithm idea or compose a custom
+hybrid without a reviewed construction. Future profile support is a capability,
+not an instruction to select a new algorithm today.
 
-- `core/crypto/fwd.hpp` — HashSuite enum, is_crypto_hash(), is_performance_hash()
-- `core/crypto/suite.hpp` — HashSuiteID constants, SuiteInfo.hash_suite field
-- `core/crypto/impl.hpp` — PerformanceHashImpl struct
-- `core/crypto/hash/sha256.hpp/.cpp` — SHA-256 HashProvider (Suite 1)
-- `core/crypto/signer/ed25519_provider.hpp/.cpp` — Ed25519 via Monocypher
-- `core/crypto/signer/mldsa_provider.hpp/.cpp` — ML-DSA via liboqs
-- `core/crypto/kem/x25519_provider.hpp/.cpp` — X25519 via Monocypher
-- `core/crypto/kem/mlkem_provider.hpp/.cpp` — ML-KEM via liboqs
-- `core/crypto/aead/xchacha20_provider.hpp/.cpp` — XChaCha20-Poly1305 via Monocypher
-- `core/crypto/kdf/hkdf.hpp/.cpp` — HKDF (RFC 5869) via HashProvider
-- `core/crypto/random/getrandom.hpp/.cpp` — Linux getrandom() CSPRNG
-- `core/crypto/secure/zeroize.hpp/.cpp` — SecureBuffer + volatile memset
-- `core/crypto/secure/secure_compare.hpp/.cpp` — constant-time memcmp
-- `providers/suite1_classical/` — Suite 1 registration
-- `providers/suite2_modern/` — Suite 2 registration
-- `providers/suite3_purepqc/` — Suite 3 registration
-- `third_party/monocypher/` — Monocypher 4.0.2 (2 files)
-- `third_party/liboqs/CMakeLists.txt` — FetchContent for liboqs 0.16.0
-- `third_party/DEPS.md` — Dependency update guide
-- `SPEC.md` — §3, §6.4, §16.1–§16.7, §16.8 updated
-- `tests/unit/core/crypto/test_crypto.cpp` — 17 tests, all passing
+## Implementation work and acceptance
+
+At the reviewed source, provider tables and registered-suite tests exist, but
+packet crypto calls concrete primitives, codecs know signature sizes, daemon
+paths choose suite 3, the registry borrows pointers, and session/KDF assumptions
+remain fixed. These are implementation gaps against the restored goal, recorded
+in [AGL-01](../docs/project/crypto-agility.md).
+
+1. Characterize current bytes/call paths and establish the authoritative
+   profile/operation boundary before moving responsibilities.
+2. Remove concrete primitive imports from application/packet consumers through
+   that boundary. Preserve current profile meanings and wire output during
+   extraction; verify the selected context reaches the actual operations.
+3. Reconcile registry, selection, codec geometry, key lifetime and persistence.
+   Expanding a numeric registry limit does not complete algorithm agility.
+4. Verify real provider conformance/known-answer tests, same-profile cross-backend
+   operation, different-size profiles, unsupported-peer rejection, retained wire
+   fixtures and migration/restart on native Linux and Windows.
+5. Record source, CI and limitations. Test doubles characterize routing/lifetime;
+   they do not establish cryptographic security.
+
+## Primitive and dependency notes
+
+The baseline's shared XChaCha20-Poly1305 reduces integration variety. A longer
+nonce does not make nonce reuse safe: a key/nonce pair must not be reused.
+See the [construction documentation](https://libsodium.gitbook.io/doc/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction).
+The earlier blanket algorithm rankings and nonce-misuse-resistance claim are
+withdrawn; they do not justify excluding future profiles.
+
+Use the maintained [dependency/provenance register](../docs/project/third-party.md)
+and `third_party/dependencies.json` for actual versions/licenses. A historical
+RFC table does not replace source/build-specific attribution or security review.
+
+See [NIST's crypto-agility guidance](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final)
+for operational considerations. Acceptance restores design direction, not a
+claim of completed replacement or hot unloading.

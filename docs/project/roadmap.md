@@ -27,13 +27,26 @@ accept every future API or certify capability enforcement.
 | One execution graph | NodeRuntime and contract registration share one dispatcher, resolver, kernel and bridge; borrowed composition still works | Real composition tests and full Linux regressions pass at `d5500aa` |
 | Owned resources | Partial initialization releases listeners before returning failure; repeated cleanup is safe | Actual daemon socket rollback passes PQC-enabled Linux CI at `d5500aa`; the PQC-off positive case is explicitly unavailable |
 | Portable embedded library | Same implementation builds natively; installed `find_package` consumer executes a request and reads health/metrics without source-tree includes | At `e423e03`, six GCC/Clang Linux and MSVC Windows jobs pass, plus local LLVM-MinGW and native Kali component probes |
-| Existing I/O platform seam | Retain the existing protocol while separating POSIX and Winsock handle/I/O ownership | Low-level TCP/framing passes native Windows/Kali wire/resource checks and direct Windows-client/Kali-server traffic. Expanded CI pending; SecureSession/domain/daemon port still open |
+| Existing I/O platform seam | Retain the existing protocol while separating POSIX and Winsock handle/I/O ownership | At `d4fd81b`, native matrix/full Linux regressions pass, alongside Windows/Kali wire/resource checks and direct LAN traffic. SecureSession/domain/daemon port still open |
 | Native two-node MVP | Distinct Linux/Windows identities, enrollment/session, one allowed operation through canonical core, result plus audit/metrics, repeatable cleanup | Not demonstrated; local embedding and loopback are insufficient |
 
 Record exact source SHAs and runs in [CI evidence](./ci-status.md). API and
 telemetry support levels belong in [the API guide](../api/index.md). Do not close
 ARC/API/integration gaps based only on compilation. TST-01 remains open with the
 fixed 10% gate; core-first work does not create a benchmark baseline.
+
+Use the [core wiring investigation](./core-wiring-investigation.md) and its native
+reproductions for the next repairs. Correct truthful output/observation first,
+then dependency cycles and parallel ownership; characterize the full action path
+before consolidating consumers. Keep the repair tracker in the gap register.
+
+Future cryptographic replacement must also avoid rewriting application/runtime
+logic. [AGL-01](./crypto-agility.md) records current provider/wire/persistence
+coupling and distinguishes backend replacement, a new profile and live migration.
+The maintainer-amended RFC 0024 retains existing profiles as a compatibility
+baseline and restores extensibility. Implement its boundary before expanding profiles.
+Native session portability must preserve current cryptographic/wire semantics
+while the successor contract is reviewed.
 
 ## Phase 0: Repository and documentation foundation
 

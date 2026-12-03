@@ -1,5 +1,5 @@
 {
-  "statusSource": "RFC/README.md historical table; labels are not implementation evidence",
+  "statusSource": "RFC/README.md index, including recorded amendments; labels are not implementation evidence",
   "legacyDuplicateIds": [
     "0032"
   ],
@@ -168,8 +168,8 @@
     {
       "id": "0024",
       "filename": "0024-crypto-suite-freeze.md",
-      "title": "RFC 0024 — Crypto Suite Freeze",
-      "reportedStatus": "Accepted",
+      "title": "RFC 0024 — Crypto Suite Compatibility Baseline and Agility",
+      "reportedStatus": "Accepted (amended 2026-12-03)",
       "implementation": "Not audited by this register"
     },
     {
