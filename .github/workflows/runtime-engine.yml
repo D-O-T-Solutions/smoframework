@@ -12,6 +12,7 @@ on:
       - 'core/opcode/opcode.h'
       - 'core/network/listener_bindings.*'
       - 'core/transport/**'
+      - 'core/observability/**'
       - 'protocol/packet/packet.h'
       - 'runtime/workerpool/**'
       - 'examples/runtime_embedding.cpp'
@@ -22,6 +23,7 @@ on:
       - 'tests/integration/test_runtime_embedding.py'
       - 'tests/integration/test_tcp_portability.py'
       - 'tests/integration/runtime_package_consumer/**'
+      - 'tests/integration/observability_component/**'
       - '.github/workflows/runtime-engine.yml'
   pull_request:
     paths:
@@ -36,6 +38,7 @@ on:
       - 'tests/integration/test_runtime_embedding.py'
       - 'tests/integration/test_tcp_portability.py'
       - 'tests/integration/runtime_package_consumer/**'
+      - 'tests/integration/observability_component/**'
       - '.github/workflows/runtime-engine.yml'
   workflow_dispatch:
 
@@ -124,6 +127,22 @@ jobs:
         run: >-
           ctest --test-dir build/tcp -C ${{ matrix.configuration }}
           --output-on-failure --no-tests=error --output-junit tcp-tests.xml
+      - name: Configure isolated Linux observability adapter
+        if: runner.os == 'Linux'
+        run: >-
+          cmake -S tests/integration/observability_component -B build/observability -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.platform.compiler }}
+      - name: Build isolated Linux observability consumer
+        if: runner.os == 'Linux'
+        run: >-
+          cmake --build build/observability --config ${{ matrix.configuration }}
+          --target smo_test_observability_component --parallel 4
+      - name: Execute Linux observability component check
+        if: runner.os == 'Linux'
+        run: >-
+          ctest --test-dir build/observability -C ${{ matrix.configuration }}
+          --output-on-failure --no-tests=error --output-junit observability-tests.xml
       - name: Upload native verification evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -136,4 +155,6 @@ jobs:
             build/consumer/Testing/Temporary/LastTest.log
             build/tcp/tcp-tests.xml
             build/tcp/Testing/Temporary/LastTest.log
+            build/observability/observability-tests.xml
+            build/observability/Testing/Temporary/LastTest.log
           retention-days: 14

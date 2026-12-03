@@ -46,6 +46,8 @@ add_test(NAME tcp_wire_compatibility COMMAND ${Python3_EXECUTABLE}
     --binary $<TARGET_FILE:smo_test_tcp_portability>)
 set_tests_properties(tcp_portability_model tcp_wire_compatibility PROPERTIES TIMEOUT 45)
 
+add_subdirectory(integration/observability_component)
+
 # ── Protocol tests ────────────────────────────────────────────────────
 add_executable(smo_test_protocol
     unit/protocol/test_protocol.cpp

@@ -11,6 +11,7 @@
         "runtime_embedding_demo",
         "tcp_portability_model",
         "tcp_wire_compatibility",
+        "observability_component_model",
         "protocol_model",
         "packet_crypto_model",
         "replay_model",

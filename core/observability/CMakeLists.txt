@@ -10,8 +10,7 @@ target_include_directories(smo_observability PUBLIC
 )
 
 target_link_libraries(smo_observability PUBLIC
-    smo_core
-    smo_runtime
+    smo::telemetry
 )
 
 target_compile_features(smo_observability PUBLIC cxx_std_20)

@@ -47,8 +47,8 @@ source files and registrations have been withdrawn. Existing behavior suites suc
 as `protocol_model`, `identity_model` and `error_model` remain registered. This
 removal adds no compiler verification: compiler behavior remains unverified.
 
-The runtime profile in `tests/ctest-scopes.json` requires 44 SMO
-entries: 39 central registrations, three federation registrations and two platform
+The runtime profile in `tests/ctest-scopes.json` requires 45 SMO
+entries: 40 central/integration registrations, three federation registrations and two platform
 helper registrations. Additional correctly scoped entries are allowed. The
 `BUILD_BENCHMARKS=ON` configuration also labels its five additional project entries
 as `smo`; those entries do not validate the separate performance regression gate.
@@ -101,6 +101,15 @@ line. Both roles exchange four fixed payloads and exit. An explicit LAN bind
 allows a native cross-machine transport probe; use the reported port before the
 30-second watchdog expires. This fixture contains no daemon, contract endpoint,
 authentication or capability grants. Traffic alone is not the product MVP.
+
+## Isolated Linux observation adapter
+
+The Linux-only observability link boundary has a standalone harness at
+`tests/integration/observability_component`. It links the actual HTTP/metrics/OTLP
+adapter library to telemetry/foundation without either daemon/domain target.
+Its component check opens no socket and does not establish HTTP/trace delivery
+or a Windows HTTP port. Root Linux builds register it as
+`observability_component_model`.
 
 ## Verify the reporting mechanism
 

@@ -79,6 +79,14 @@ from two records to one without changing contract invocation/output.
 Broader outcome/status, per-node aggregation and observation contracts remain
 separate work; this result is not a full output-system closure.
 
+The first ARC-01 correction removes observability's links to both monolithic
+archives and links its actual telemetry/foundation dependency. A standalone
+harness configures with no `smo_core` or `smo_runtime` target; its actual five
+production translation units plus consumer compile/link/run on native Kali.
+This verifies component independence, response serialization and stopped adapter
+lifecycle, not network delivery. Fresh standalone Linux/full-root CI is pending.
+The separate core/BLAKE3-provider cycle remains open.
+
 ## Repair order and integration rule
 
 First correct truthful result/observation boundaries with focused reproductions.

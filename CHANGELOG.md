@@ -15,6 +15,9 @@ version alignment and release gates. No new tag or usable package is published.
   execution. Verify one real single-contract invocation produces one correlated
   output record and repeated invocations retain distinct execution IDs, including
   an installed-package consumer. Other wiring/outcome gaps remain tracked.
+- Link the observability adapter to the actual telemetry/foundation leaf rather
+  than the daemon/domain archives. Add an isolated production consumer and Linux
+  component CI; the BLAKE3-provider cycle and trace-production bridge remain open.
 
 - Replace the daemon's duplicate execution graph with one RuntimeKernelService;
   retain the borrowed constructor for custom plan resolvers.
