@@ -79,6 +79,15 @@ int main()
     smo::network::ListenerBindings bindings;
     if (!bindings.close() || bindings.udp() || bindings.tcp())
         return 4;
+    const auto summary = output.get_summary();
+    const auto all = output.drill_down({});
+    OutputManager::DrillFilter filter;
+    filter.contract_id = request.contract_id;
+    filter.execution_id = result.value().execution_id;
+    const auto correlated = output.drill_down(filter);
+    if (output.result_count() != 1 || summary.total != 1 || summary.success != 1 || all.results.size() != 1 ||
+        correlated.results.size() != 1 || correlated.results.front().status != "success")
+        return 5;
     std::cout << result.value().output->data << '\n' << metrics << health.to_json() << '\n';
     return 0;
 }

@@ -11,6 +11,11 @@ version alignment and release gates. No new tag or usable package is published.
 
 ### Core composition and native library boundary — 2026-12-03
 
+- Withdraw the synthetic `local/test/test` success record from synchronous
+  execution. Verify one real single-contract invocation produces one correlated
+  output record and repeated invocations retain distinct execution IDs, including
+  an installed-package consumer. Other wiring/outcome gaps remain tracked.
+
 - Replace the daemon's duplicate execution graph with one RuntimeKernelService;
   retain the borrowed constructor for custom plan resolvers.
 - Separate foundation, telemetry, runtime engine and listener ownership into

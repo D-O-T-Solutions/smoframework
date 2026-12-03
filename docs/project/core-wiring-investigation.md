@@ -68,6 +68,17 @@ concurrency or security probes. Exact commands, sources, hashes and results are
 retained in maintainer-local evidence. New regression checks must preserve these
 behavioral assertions rather than bless the placeholder outputs.
 
+### First repair in progress
+
+EXE-01's first change removes only the hardcoded synthetic success row from
+synchronous execute. A new real-engine regression checks single/repeated calls,
+actual contract/returned execution IDs and totals 1 → 2. It fails against the old
+kernel and passes after the correction. Local native Debug/Release engine and
+installed-consumer checks pass; fresh CI is pending. The original probe changes
+from two records to one without changing contract invocation/output.
+Broader outcome/status, per-node aggregation and observation contracts remain
+separate work; this result is not a full output-system closure.
+
 ## Repair order and integration rule
 
 First correct truthful result/observation boundaries with focused reproductions.

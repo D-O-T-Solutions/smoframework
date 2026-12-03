@@ -60,8 +60,6 @@ namespace smo::runtime {
         SMO_TRY(audit(ctx, true));
         SMO_TRY(complete(ctx));
 
-        output_mgr_.add_result("local", "test", "test", "success", "");
-
         auto elapsed =
             std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - start).count();
 

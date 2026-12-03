@@ -139,6 +139,63 @@ namespace {
         return true;
     }
 
+    bool single_and_repeated_execution_record_only_correlated_outputs()
+    {
+        EventBus bus;
+        OutputManager output;
+        InvocationLog log;
+        RuntimeKernelService service(bus, output);
+        const std::string contract_id = "test.output_accounting";
+        register_recording_contract(service.dispatcher(), contract_id, log);
+        CHECK(output.result_count() == 0);
+
+        auto check_records = [&](const std::vector<std::string>& execution_ids) {
+            CHECK(output.result_count() == execution_ids.size());
+            const auto summary = output.get_summary();
+            CHECK(summary.total == execution_ids.size());
+            CHECK(summary.success == execution_ids.size());
+            CHECK(summary.denied == 0);
+            CHECK(summary.timeout == 0);
+            CHECK(summary.offline == 0);
+            CHECK(summary.error == 0);
+            CHECK(summary.by_contract.size() == 1);
+            CHECK(summary.by_contract.at(contract_id) == execution_ids.size());
+            const auto all = output.drill_down({});
+            CHECK(all.results.size() == execution_ids.size());
+            for (const auto& execution_id : execution_ids)
+            {
+                OutputManager::DrillFilter filter;
+                filter.execution_id = execution_id;
+                const auto correlated = output.drill_down(filter);
+                CHECK(correlated.results.size() == 1);
+                const auto& row = correlated.results.front();
+                CHECK(row.contract_id == contract_id);
+                CHECK(row.execution_id == execution_id);
+                CHECK(row.status == "success");
+                CHECK(row.error_message.empty());
+            }
+            return true;
+        };
+
+        RuntimeRequest request;
+        request.contract_id = contract_id;
+        request.input = ContractInput::with_map("first", {{"message", "first execution"}});
+        auto first = service.kernel().execute(request);
+        CHECK(check_output(first, "first", contract_id));
+        CHECK(log.calls.size() == 1);
+        CHECK(check_invocation(log, 0, "first", {{"message", "first execution"}}));
+        CHECK(check_records({first.value().execution_id}));
+
+        request.input = ContractInput::with_map("second", {{"message", "second execution"}});
+        auto second = service.kernel().execute(request);
+        CHECK(check_output(second, "second", contract_id));
+        CHECK(log.calls.size() == 2);
+        CHECK(check_invocation(log, 1, "second", {{"message", "second execution"}}));
+        CHECK(first.value().execution_id != second.value().execution_id);
+        CHECK(check_records({first.value().execution_id, second.value().execution_id}));
+        return true;
+    }
+
     bool lifecycle_preserves_the_composed_graph()
     {
         EventBus bus;
@@ -270,6 +327,8 @@ int main()
         bool (*run)();
     } tests[] = {
         {"owned graph executes kernel and bridge", owned_graph_executes_kernel_and_bridge},
+        {"single and repeated executions record only correlated outputs",
+         single_and_repeated_execution_record_only_correlated_outputs},
         {"lifecycle preserves composed graph", lifecycle_preserves_the_composed_graph},
         {"borrowed graph uses external dispatcher and resolver", borrowed_graph_uses_external_dispatcher_and_resolver},
         {"unknown route does not invoke contract", unknown_route_does_not_invoke_a_contract},
