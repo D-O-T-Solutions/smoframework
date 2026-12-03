@@ -7,6 +7,14 @@
 | Date | 2026-07-16 |
 | Supersedes | RFC 0023 (Contract Architecture) |
 
+Implementation-path note, 2026-12-03: the inactive top-level `smo::Runtime`
+facades and their orphan executor/sandbox files listed below were retired during
+ARC-03 cleanup. Canonical execution now lives under `core/runtime/engine` and
+`RuntimeKernelService`; see the [wiring investigation](../docs/project/core-wiring-investigation.md).
+This is a pre-alpha API/archive-symbol retirement requiring consumer rebuild and
+migration, not a claim that every design goal in this historical RFC is implemented.
+The original design body and path table are preserved below for traceability.
+
 ## Summary
 
 This RFC defines the complete **Contract Runtime Layer**: the compiler pipeline,

@@ -117,6 +117,15 @@ This verifies component independence, response serialization and stopped adapter
 lifecycle, not network delivery. Fresh standalone Linux/full-root CI is pending.
 The separate core/BLAKE3-provider cycle remains open.
 
+ARC-03's minimal retirement removes the two incompatible unused Runtime facades
+and their otherwise unconsumed executor/sandbox implementations (11 files).
+Their archive additions/legacy target are withdrawn; active worker-pool files
+are unchanged. Remaining interface placeholders are explicitly deferred in
+`runtime/README.md`. Native Debug/Release engine and installed consumers pass
+against an isolated hash-pinned snapshot, but full Linux/package validation is
+still required. This pre-alpha source/archive-symbol retirement requires
+rebuilding/migrating external consumers; no stable binary compatibility is claimed.
+
 ## Repair order and integration rule
 
 First correct truthful result/observation boundaries with focused reproductions.

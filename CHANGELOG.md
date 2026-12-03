@@ -22,6 +22,10 @@ version alignment and release gates. No new tag or usable package is published.
 - Link the observability adapter to the actual telemetry/foundation leaf rather
   than the daemon/domain archives. Add an isolated production consumer and Linux
   component CI; the BLAKE3-provider cycle and trace-production bridge remain open.
+- Retire the two incompatible unused top-level Runtime facades and their orphan
+  executor/sandbox objects. Keep the actual worker pool and explicitly deferred
+  interface placeholders. This removes pre-alpha source/archive symbols;
+  consumers must rebuild and migrate to the canonical execution boundary.
 
 - Replace the daemon's duplicate execution graph with one RuntimeKernelService;
   retain the borrowed constructor for custom plan resolvers.
