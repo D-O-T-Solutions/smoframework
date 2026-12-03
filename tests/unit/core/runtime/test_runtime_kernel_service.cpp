@@ -62,6 +62,33 @@ namespace {
         InvocationLog& log_;
     };
 
+    class BusinessFailureContract final : public NativeContract
+    {
+    public:
+        explicit BusinessFailureContract(InvocationLog& log) : NativeContract(make_metadata()), log_(log) {}
+
+        smo::Result<ContractResult> execute(const ContractInput& input, const RuntimeContext&) override
+        {
+            log_.calls.push_back(input);
+            ContractResult result;
+            result.status = ContractResult::Status::Error;
+            result.data = "quantity must be positive";
+            return result;
+        }
+
+    private:
+        static ContractMetadata make_metadata()
+        {
+            ContractMetadata metadata;
+            metadata.id = "test.business_failure";
+            metadata.name = "Completed business failure";
+            metadata.version = "1.0.0";
+            return metadata;
+        }
+
+        InvocationLog& log_;
+    };
+
     smo::Packet make_packet(uint32_t opcode, const std::string& payload)
     {
         smo::Packet packet;
@@ -193,6 +220,48 @@ namespace {
         CHECK(check_invocation(log, 1, "second", {{"message", "second execution"}}));
         CHECK(first.value().execution_id != second.value().execution_id);
         CHECK(check_records({first.value().execution_id, second.value().execution_id}));
+        return true;
+    }
+
+    bool completed_business_failure_records_the_returned_error_outcome()
+    {
+        EventBus bus;
+        OutputManager output;
+        InvocationLog log;
+        RuntimeKernelService service(bus, output);
+        service.dispatcher().register_contract("test.business_failure", std::make_unique<BusinessFailureContract>(log));
+        RuntimeRequest request;
+        request.contract_id = "test.business_failure";
+        request.input = ContractInput::with_map("check_quantity", {{"quantity", "0"}});
+
+        auto result = service.kernel().execute(request);
+        CHECK(result);
+        CHECK(result.value().status == RuntimeResult::Status::Error);
+        CHECK(!result.value().is_success());
+        CHECK(!result.value().execution_id.empty());
+        CHECK(result.value().output.has_value());
+        CHECK(result.value().output->status == ContractResult::Status::Error);
+        CHECK(result.value().output->data == "quantity must be positive");
+        CHECK(log.calls.size() == 1);
+        CHECK(check_invocation(log, 0, "check_quantity", {{"quantity", "0"}}));
+
+        CHECK(output.result_count() == 1);
+        const auto summary = output.get_summary();
+        CHECK(summary.total == 1);
+        CHECK(summary.success == 0);
+        CHECK(summary.error == 1);
+        CHECK(summary.by_contract.size() == 1);
+        CHECK(summary.by_contract.at(request.contract_id) == 1);
+        CHECK(summary.error_samples == std::vector<std::string>({"quantity must be positive"}));
+        OutputManager::DrillFilter filter;
+        filter.execution_id = result.value().execution_id;
+        const auto correlated = output.drill_down(filter);
+        CHECK(correlated.results.size() == 1);
+        const auto& row = correlated.results.front();
+        CHECK(row.execution_id == result.value().execution_id);
+        CHECK(row.contract_id == request.contract_id);
+        CHECK(row.status == "error");
+        CHECK(row.error_message == result.value().output->data);
         return true;
     }
 
@@ -329,6 +398,8 @@ int main()
         {"owned graph executes kernel and bridge", owned_graph_executes_kernel_and_bridge},
         {"single and repeated executions record only correlated outputs",
          single_and_repeated_execution_record_only_correlated_outputs},
+        {"completed business failure records the returned error outcome",
+         completed_business_failure_records_the_returned_error_outcome},
         {"lifecycle preserves composed graph", lifecycle_preserves_the_composed_graph},
         {"borrowed graph uses external dispatcher and resolver", borrowed_graph_uses_external_dispatcher_and_resolver},
         {"unknown route does not invoke contract", unknown_route_does_not_invoke_a_contract},

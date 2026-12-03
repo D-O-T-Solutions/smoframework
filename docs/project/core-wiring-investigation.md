@@ -56,6 +56,30 @@ correct, but OutputManager reports total=2 and success=2, including a second
 correlated row originates in `aggregate()`, not an extra execute_plan record.
 This distinguishes a confirmed result-count defect from a broad execution failure.
 
+After the synthetic row is withdrawn, a second native probe returns a completed
+business-failure value from the actual contract. RuntimeResult reports Error but
+the remaining row still reports success. The next observation-only correction
+maps that row to the already returned outcome; its regression fails before and
+passes after. Ordinary Result errors still return the existing `plan compensated`
+error with no stored row; that early-return path is unchanged.
+
+**Actions:** a frozen native snapshot combines the actual kernel, plan executor,
+EventBus and ActionExecutor with their real implementation dependencies. One
+EmitEvent step produces one publication in the kernel and a second when its
+returned action reaches ActionExecutor. Two EmitEvent steps produce two kernel
+publications but return only the last action, which publishes again. Two Notify
+steps return only the last notification, losing the first. These discrepancy
+probes intentionally exit 2. The snapshot manifest records the base commit plus
+the working-tree kernel overlay; it is not represented as an immutable HEAD-only
+build or a full network/admission-handler test.
+
+Action ownership cannot be corrected by dropping the outer handler wholesale:
+production echo relies on its DispatchMessage response, while outer EmitEvent
+also has configured store/audit behavior absent from the inner publication.
+The repair needs explicit per-step action outcomes/lineage, retention across all
+steps, one intended effect invocation and preserved observation/persistence.
+This is an acceptance direction, not an implemented or accepted new action API.
+
 **Scheduler:** a native probe links real `scheduler.cpp` and `error.cpp`, registers
 a healthy capacity node and submits one eligible targeted task. It observes
 pending status, zero pending/running/completed counters, unchanged capacity and
@@ -78,6 +102,12 @@ installed-consumer checks pass; fresh CI is pending. The original probe changes
 from two records to one without changing contract invocation/output.
 Broader outcome/status, per-node aggregation and observation contracts remain
 separate work; this result is not a full output-system closure.
+
+The completed business-failure correction now passes the real native probe and
+Debug/Release engine/installed-consumer checks (eight composition cases within
+the same CTest entry). It preserves output data and actual IDs while matching the
+existing RuntimeResult success/error classification. Fresh CI remains required;
+broader status classification and early-error aggregation are unchanged.
 
 The first ARC-01 correction removes observability's links to both monolithic
 archives and links its actual telemetry/foundation dependency. A standalone

@@ -428,8 +428,9 @@ namespace smo::runtime {
 
     Result<RuntimeResult> RuntimeKernel::aggregate(RuntimeContext& ctx)
     {
-        output_mgr_.add_result(ctx.info.node_id, ctx.info.contract_id, std::to_string(ctx.info.execution_id), "success",
-                               "");
+        const bool success = !last_plan_output_ || last_plan_output_->status == ContractResult::Status::Success;
+        output_mgr_.add_result(ctx.info.node_id, ctx.info.contract_id, std::to_string(ctx.info.execution_id),
+                               success ? "success" : "error", success ? "" : last_plan_output_->data);
         return RuntimeResult{RuntimeResult::Status::Success};
     }
 
