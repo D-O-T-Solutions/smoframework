@@ -65,6 +65,12 @@ The [2026-12-03 core wiring investigation](./core-wiring-investigation.md)
 adds three source-based architecture reviews and native output/scheduler
 reproductions. It narrows repair priorities without declaring a complete audit.
 
+The [2026-12-04 Node/mesh execution source trace](../design/mesh-execution-source-trace.md)
+adds three read-only history/runtime/commit investigations. It preserves original
+certificate-qualified execution intent, separates local records from agreement
+domains and records unresolved ID/plan/witness mappings. Speculative R0 fields
+are held pending that reconstruction; no new runtime implementation is claimed.
+
 These entries seed the audit from existing evidence. They are not an exhaustive
 assessment of the repository. Status values are `Open`, `Investigating`,
 `Ready for repair`, `Verified`, or `Deferred with decision`.

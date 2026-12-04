@@ -1,0 +1,268 @@
+{
+  "limitations": "See REPORT.md coverage section. No full codebase certification.",
+  "mode": "public tracked source read only; no tests/code/SSH/install",
+  "pinned_head": "ef678bb31bfb00e031b0d675ff1acb5f7c9e2380",
+  "files": [
+    {
+      "path": "cmd/smo-cli/CMakeLists.txt",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "98d9027942376246441189776d351db971ee36e9"
+    },
+    {
+      "path": "cmd/smo-cli/cli_context.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "087584fae424e5f9ffca3ac601f8125994f71a1e"
+    },
+    {
+      "path": "cmd/smo-cli/cli_context.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "9b1fbd06dc8c2ebacb9b112b129ab08ad5a002e4"
+    },
+    {
+      "path": "cmd/smo-cli/intent_parser.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "cc4d5b7cc1da01f8e7959e2a4c1d36f722aa7515"
+    },
+    {
+      "path": "cmd/smo-node/main.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "a63d6b1520972d80d1fc6d45983aa57e21b714f9"
+    },
+    {
+      "path": "core/runtime/node_runtime.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "baa5d4bb3abe194c94061c389cb39eaef72c40d0"
+    },
+    {
+      "path": "core/network/packet_dispatcher.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "1ebe452c87b27c0c6bbe4346425198e0dc29f5dc"
+    },
+    {
+      "path": "core/runtime/contract_registry_service.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "ac875ec1d9b39d123a52ccf1d2e873bc3fcb5680"
+    },
+    {
+      "path": "core/runtime/runtime_bridge.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "f8fe9e07066ecaade315ff7ffc606c0cfeab1d07"
+    },
+    {
+      "path": "core/runtime/runtime_kernel.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "9a0d9b81544b45cc329874ed38944dd0a7d6554c"
+    },
+    {
+      "path": "core/runtime/runtime_types.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "a4437b4161cfb157699a7cac29270109235cb7d8"
+    },
+    {
+      "path": "core/runtime/runtime_context.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "52c1b011abafe6a3fa5b3aaf833599ebcd39014e"
+    },
+    {
+      "path": "core/runtime/plan_executor.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "79d9c5677c92e871bb61b35562e67aaaaf36bcff"
+    },
+    {
+      "path": "core/runtime/plan_executor.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "459fbe9861ca3a17269b5a1ca72cd72a66324d41"
+    },
+    {
+      "path": "core/runtime/action_executor.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "2914e91f1413e92bee35e2722a54070534944a0b"
+    },
+    {
+      "path": "core/runtime/dispatcher.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "4805417270d756f1f927e3d135b4c3e4b563b6d1"
+    },
+    {
+      "path": "core/runtime/scheduler.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "4d67ed66d491f758f932c2088b26793d08953629"
+    },
+    {
+      "path": "core/runtime/scheduler.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "e91af8488914d7b3f88d34faecf472bb55117390"
+    },
+    {
+      "path": "core/runtime/execution_engine.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "1c83889c2a5c96bdd767092546a2422f1a5eed4b"
+    },
+    {
+      "path": "core/runtime/execution_engine.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "b5ce37fa3c379f2f0ac0bbdd7d1e26f977e70a23"
+    },
+    {
+      "path": "core/runtime/event_store.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "b3c92577ee76c7cffb7fa3299ab721292c26e82b"
+    },
+    {
+      "path": "core/runtime/event_bus.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "e612f67b97cd71d2f0c4ae0a723ea1b3ac1454f5"
+    },
+    {
+      "path": "core/runtime/output_manager.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "f888a732c057e0667268780398f30e9c8ecfdf69"
+    },
+    {
+      "path": "core/runtime/telemetry_service.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "d3a4199915e2b0e5dd9db56a095f48e7e7a02c07"
+    },
+    {
+      "path": "core/runtime/contracts/deployment_contract.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "b2b7ad0f7dba5259860da9eff8f69095c7efa129"
+    },
+    {
+      "path": "core/intent/intent.h",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "8cbd741a6adc87bec197bc3d3b2526a30196d4a7"
+    },
+    {
+      "path": "compiler/CMakeLists.txt",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "ced8098821362068c0daa304d542e29d19baca8a"
+    },
+    {
+      "path": "compiler/compiler.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "10541575ca75edcadc9281906c71f12950a80cd8"
+    },
+    {
+      "path": "compiler/planner/planner.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "85f48d648897983364cefd78db22bbbdee9e8441"
+    },
+    {
+      "path": "compiler/planner/planner.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "fd3ab73422c53f3bbca41ee6665b291801363ad7"
+    },
+    {
+      "path": "compiler/graph/graph.h",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "b1cbb2bc3ad17cc54b9fd2ac0caebe0cccf7d3e2"
+    },
+    {
+      "path": "compiler/graph/builder.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "7c869718ea8c187b30d2cf62c948a135e0771654"
+    },
+    {
+      "path": "core/contract/contract_id.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "70b2ee19f64de690818d2f897e015f71f2dc398d"
+    },
+    {
+      "path": "core/contract/contract_interface.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "1c92641fe8827348410121e638c91027e62711ad"
+    },
+    {
+      "path": "core/identity/identity.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "7a0248578275be9fda75e82dc5f97a01fc010714"
+    },
+    {
+      "path": "core/identity/identity.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "1d3fc8139af5dc885ee99ff6b57ce4a8f10ea40e"
+    },
+    {
+      "path": "core/certificate/certificate.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "29f59174f8903aa89663c58590ad6772df7ef607"
+    },
+    {
+      "path": "core/session/session.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "c40f508dbe0f96076d2ad491c5d8f70cea7ac054"
+    },
+    {
+      "path": "core/session/session.h",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "5495fd1a7bba3f82d900868bb255565e5890acb1"
+    },
+    {
+      "path": "core/session/session_id.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "f4ca129e33bbc7a5f53e9f9f20b1de5d6652c4ee"
+    },
+    {
+      "path": "core/mesh/mesh_manager.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "eb1143c2cf08ac74321337ed391e662a32e92995"
+    },
+    {
+      "path": "core/mesh/mesh_manager.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "e2083ba3f04b1e42edc914ea5c5cb509b15e6114"
+    },
+    {
+      "path": "core/genesis/genesis.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "ae2db800aa5db5ee1ffc8881cc35707635b2107f"
+    },
+    {
+      "path": "core/discovery/discovery.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "db9d06d19e693fef43f14a343ccdcce8e6f5d3a2"
+    },
+    {
+      "path": "core/select/selector.hpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "8fdbb459db9250c46225a9c6d08a98f4a9373ff8"
+    },
+    {
+      "path": "core/select/selector.cpp",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "dbf25907eba586b28412e5435e671732ba2243bb"
+    },
+    {
+      "path": "protocol/packet/packet.h",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "0eedfeaa06245b98adb5936f2a9b07388813dc14"
+    },
+    {
+      "path": "sdk/client/client.h",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "4f1473c4be0c2c8718d1c69f6e9e80ba9eae7229"
+    },
+    {
+      "path": "sdk/client/CMakeLists.txt",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "0fdc12b733bec08131df1d789e247228f9b39187"
+    },
+    {
+      "path": "core/runtime/CMakeLists.txt",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "b34c0c0cae69794617bcc6a72a5df9dfbd885b9f"
+    },
+    {
+      "path": "core/runtime/engine/CMakeLists.txt",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "8dde6e3ea14c6b1294f94a73b4cbfff4ccdfb738"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "coverage": "bounded snippets or relevant field/caller search; not whole-file certification",
+      "blob": "69c3dd5f16b9c3a29fa6b1e8f9637de981c3482c"
+    }
+  ],
+  "checkout_head_observed": "9531c4e76ad0547b0cbc041a8b233cbf4ec8f3ae"
+}
