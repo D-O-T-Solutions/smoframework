@@ -325,6 +325,13 @@
       "title": "RFC 0045 — Core composition and embedding boundaries",
       "reportedStatus": "Review",
       "implementation": "Not audited by this register"
+    },
+    {
+      "id": "0046",
+      "filename": "0046-engine-integrity-and-automatic-fault-management.md",
+      "title": "RFC 0046 — Engine integrity and Automatic Fault Management",
+      "reportedStatus": "Review",
+      "implementation": "Not audited by this register"
     }
   ]
 }

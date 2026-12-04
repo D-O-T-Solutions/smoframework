@@ -6,7 +6,7 @@ or verify implementation. All implementation status needs separate source and
 CI evidence. Follow the [current RFC process](./process.md) for new proposals.
 
 Two historical files share ID **0032**; cite their full filename. Do not renumber
-history silently. New RFCs need unique IDs above the current maximum (`0045`).
+history silently. New RFCs need unique IDs above the current maximum (`0046`).
 
 | RFC file | Title | Reported index status |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ history silently. New RFCs need unique IDs above the current maximum (`0045`).
 | [0043-serialization-layer.md](https://github.com/diofteso/smoframework/blob/main/RFC/0043-serialization-layer.md) | RFC 0043 — Runtime Serialization Layer | DRAFT |
 | [0044-runtime-scheduler.md](https://github.com/diofteso/smoframework/blob/main/RFC/0044-runtime-scheduler.md) | RFC 0044 — Runtime Scheduler | DRAFT |
 | [0045-core-composition-and-embedding-boundaries.md](https://github.com/diofteso/smoframework/blob/main/RFC/0045-core-composition-and-embedding-boundaries.md) | RFC 0045 — Core composition and embedding boundaries | Review |
+| [0046-engine-integrity-and-automatic-fault-management.md](https://github.com/diofteso/smoframework/blob/main/RFC/0046-engine-integrity-and-automatic-fault-management.md) | RFC 0046 — Engine integrity and Automatic Fault Management | Review |
 
 Regenerate this register with `node scripts/update-rfc-register.mjs` after adding
 an RFC or changing its index label. Acceptance and implementation remain separate.

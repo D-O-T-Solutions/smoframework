@@ -67,3 +67,4 @@ RFCs record design intent and history; acceptance does not prove implementation.
 | 0043 | Runtime Serialization Layer | **DRAFT** | CBOR ↔ ContextValue ↔ Packet pipeline |
 | 0044 | Runtime Scheduler | **DRAFT** | Priority queue, delayed, cron, retry, worker pool |
 | 0045 | Core composition and embedding boundaries | **Review** | Canonical execution ownership, API/telemetry boundaries and MVP integration gates |
+| 0046 | Engine integrity and Automatic Fault Management | **Review** | Maintainer-confirmed intent, ordinary faults vs verified invariant violations, protected enforcement, independent re-entry; mechanisms unresolved |

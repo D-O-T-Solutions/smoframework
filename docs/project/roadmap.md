@@ -48,6 +48,14 @@ baseline and restores extensibility. Implement its boundary before expanding pro
 Native session portability must preserve current cryptographic/wire semantics
 while the successor contract is reviewed.
 
+[RFC 0046](../../RFC/0046-engine-integrity-and-automatic-fault-management.md)
+consolidates the maintainer's engine Automatic Fault Management intent on
+2026-12-04. Review its invariant/evidence, enforcement, persistence and independent
+re-entry decisions before AFM implementation. It adds no production protection
+claim and does not silently expand this MVP's release gates. At the maintainer's
+request, further local Linux runtime testing is deferred while that machine is
+off; documentation review can continue independently.
+
 ## Phase 0: Repository and documentation foundation
 
 - [x] Clone and confirm the GitHub account (`dotlinux26`).
