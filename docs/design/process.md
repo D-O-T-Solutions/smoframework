@@ -6,6 +6,12 @@ A discussion explores options. An RFC proposes a specific contract or design.
 An accepted decision records the chosen approach. Implementation evidence is
 source + tests/CI on an identified commit. None of these implies the others.
 
+Keep the ongoing [AFM design notes](./afm-design-notes.md) as the working record
+while invariant, authority and evidence details are being discussed. Separate
+maintainer-confirmed points, proposals and unresolved questions there. Promote
+mature reviewed decisions into an explicit RFC amendment; a working note does
+not silently change RFC status or authorize implementation.
+
 Use an RFC for protocol, ABI, security semantics, public API, platform boundaries
 or substantial source-layout changes. Routine documentation corrections and local
 implementation fixes can use a pull request directly.
