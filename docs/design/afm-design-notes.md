@@ -7,6 +7,18 @@
   [AFM-01 trong gap register](../project/quality-audit.md).
 - Phạm vi phiên này: bàn thiết kế và ghi chép; **chưa code, chưa chạy thử nghiệm runtime**.
 
+> **Làm rõ của maintainer, 2026-12-04 — ưu tiên hơn các đề xuất bên dưới:** Node
+> đại diện máy; mesh là phạm vi hợp tác có định danh và ngữ cảnh certificate/năng
+> lực riêng. Không thêm App/User Ownership hay IAM vào R0. Tuy nhiên, "job thuộc
+> Node khởi tạo" chưa phải định nghĩa đầy đủ cho đối tượng thực thi phân tán:
+> phải truy nguyên Mesh Certificate, intent/contract/plan, quyền, input/output,
+> điểm và đồng thuận theo discussion/RFC/SPEC cũ và code. Log/audit không mặc
+> nhiên là commit toàn mạng. **Tạm dừng dùng các schema/view R0, TTL và ownership
+> record đã tự đề xuất ở mục 6–9 làm cơ sở đặc tả.** Chúng được giữ để truy vết,
+> chưa được duyệt; không triển khai theo chúng trước khi hoàn tất đối chiếu.
+
+Đợt truy nguyên được ghi tại [Node, Mesh Certificate và thực thi phân tán](./mesh-execution-source-trace.md).
+
 ## Cách sử dụng ghi chú
 
 Trang này giữ các kết luận và đề xuất trong lúc thiết kế chưa đủ chín. Khi một
@@ -26,6 +38,11 @@ Gap register vẫn là nơi quản lý công việc sửa chữa; đây không p
 | C02 | Authority cũng phải bị ràng buộc; chữ ký hoặc danh tính Authority không làm mọi hành động cấp quyền trở thành hợp lệ | AFM-Q01/Q06 |
 | C03 | Phải làm rõ quyền nào được cấp đơn phương, quyền nào cần nhiều bên, đồng thời ràng buộc đối tượng/phạm vi của quyền cấp | AFM-Q01/Q06 |
 | C04 | Tiếp tục bàn kỹ trước khi code; ghi trao đổi vào docs, khi đủ rõ mới đưa vào RFC | Quy trình, AFM-Q10 |
+| C05 | Node đại diện máy; một máy có thể tham gia nhiều mesh với các ngữ cảnh mesh/certificate riêng. App là nguồn hoạt động để kiểm soát, không phải account/principal ownership bắt buộc của SMO | Làm rõ mô hình, 2026-12-04 |
+| C06 | Khả năng kỹ thuật của node không tạo quyền; thực thi phải theo năng lực được cấp trong ngữ cảnh Mesh Certificate liên quan. Quan hệ certificate/session phải trace, không tự đồng nhất | Truy nguyên execution/capability |
+| C07 | Ghi log không đồng nghĩa commit toàn mạng. Chỉ xác định các loại trạng thái cần commit/đồng thuận bằng nguồn thiết kế và code; mapping/thông tin mạng là ví dụ cần kiểm tra, chưa phải danh sách đã xác minh | Truy nguyên commit/persistence |
+| C08 | Không tự đặt Job ID, field, trạng thái, điểm/cost hay ngưỡng đồng thuận từ một read projection. Phải trace toàn bộ dòng thiết kế và implementation, dùng subagents và ghi docs ngay | Ưu tiên hiện tại |
+| C09 | Giá trị kiến trúc nằm ở phân chia năng lực thực thi giữa các máy trong mesh; phục dựng liên kết Job với chuỗi certificate/contract/runtime, không tăng lớp quản lý danh tính không cần thiết | Ý định kiến trúc được nhắc lại |
 
 Các bảng cơ chế bên dưới là **đề xuất để duyệt**. Không suy từ việc đồng ý hướng
 chung thành phê duyệt mọi loại quyền, thời hạn, quorum hoặc cơ chế bảo vệ bằng chứng.
@@ -141,6 +158,9 @@ quorum. Cách chứng minh độc lập/xung đột lợi ích vẫn cần thi�
 
 ## 6. Quyền nghiệp vụ thông thường — phân loại mới để thảo luận
 
+**Đề xuất trước đợt làm rõ; chưa đủ căn cứ để đặc tả SMO.** Cần đối chiếu cơ chế
+capability/certificate và nghiệp vụ thực thi gốc trước khi duyệt bất kỳ nhóm nào.
+
 Phân loại theo **khả năng tác động thực tế**, không chỉ tên opcode, role hay vị
 trí thư mục. "Thông thường" chỉ phù hợp khi giữ được mọi điều kiện: đã có nghiệp
 vụ được phê chuẩn; đối tượng/phạm vi hữu hạn; không sửa ranh giới bảo vệ; không
@@ -199,7 +219,13 @@ Các ví dụ là phân tích thiết kế, không phải báo cáo đã tái hi
 tổng quyền hiệu lực, dữ liệu và đường tác động thực tế; không thể chỉ cấm từng
 cặp tên capability. Nhiều chữ ký cũng không cho phép phá invariant cứng.
 
-## 9. Ủy nhiệm đơn phương đầu tiên — ứng viên R0
+## 9. R0 — đề xuất trước đây đang chờ truy nguyên lại
+
+**Không phải đặc tả đã duyệt.** Cách tiếp cận đã đi quá sớm từ ownership/read
+projection sang tự đặt field, bỏ qua đối tượng thực thi và ngữ cảnh Mesh
+Certificate. Không dùng các bảng dưới đây để quyết định mô hình Job của SMO.
+Mốc 15 phút, ba view, envelope, phase/outcome và admission record đều chưa có
+quyết định thiết kế hoặc implementation evidence; chưa được đưa vào RFC.
 
 **Đề xuất để duyệt: cấp quyền đọc các projection quan sát đã lọc, trong một mesh
 và trên một tập worker node hữu hạn.** Chưa đưa đọc/ghi file, arbitrary exec hay
@@ -309,11 +335,11 @@ không được đổi bởi status update, plugin, retry hay dữ liệu caller
 đổi vận hành hợp lệ dùng bản ghi/version có kiểm soát, không đổi âm thầm scope
 ban đầu. Chưa chọn storage format, chữ ký, hash, khóa hoặc isolation bảo vệ record.
 
-`principal` phải được định nghĩa theo mức danh tính hệ thống thực sự xác minh.
-Nếu chỉ xác thực NodeID thì "của mình" chỉ ở mức principal-node trong mesh, không
-thể tuyên bố đã phân tách user/app/plugin trên cùng máy. Username, process ID hay
-app ID tự gửi lên không tạo thêm mức danh tính. Phân tách user/app cần admission
-và ràng buộc danh tính riêng trước khi hỗ trợ.
+**Đính chính:** không mở quyết định Node-vs-user/app IAM nữa. Maintainer xác nhận
+Node/máy và ngữ cảnh mesh/certificate là mô hình cần theo. App/source metadata
+không thành owner account. Binding vừa nêu chỉ là đề xuất trước đây; cần trace
+ngữ nghĩa đầy đủ của đối tượng thực thi và bằng chứng ngữ cảnh certificate,
+không mặc định chỉ ghép NodeID với Job.id là đủ.
 
 R0 đầu tiên đề xuất chỉ hỗ trợ job gốc có initiator trực tiếp đã xác minh. Không
 hỗ trợ impersonation, tự đổi owner hay proxy khai hộ bằng header. Một future
@@ -367,7 +393,7 @@ có đủ bằng chứng cho invariant bị engine vi phạm theo hợp đồng 
 | Cùng owner nhưng R0 không bao phủ node hoặc scope gốc của job | Không trả dữ liệu; metrics cũng không đếm |
 | Tráo job ID/owner header hoặc endpoint/node nguồn | Không mở rộng quyền; không xác nhận tồn tại job của người khác |
 | Caller là worker/service thực thi nhưng không phải initiator được phép | Không suy thành chủ sở hữu |
-| Hai app cùng một NodeID mà không có app identity được xác minh | Không tuyên bố cách ly user/app; cần quyết định principal trước khi hỗ trợ yêu cầu đó |
+| Hai app trên cùng node | Không tạo ownership IAM mới; kiểm soát nguồn hoạt động theo thiết kế gốc cần trace, không hứa cách ly account |
 | Grant execution cũ hết hạn, grant metadata hiện tại hợp lệ và đủ binding | Có thể đọc metadata được cấp; không được thực thi lại |
 | Re-entry/rotate identity hoặc record legacy thiếu bằng chứng continuity | Không tự chuyển ownership; chờ hợp đồng continuity/migration được duyệt |
 | Nguồn mất dữ liệu hoặc trạng thái chưa map | Unknown/null/unavailable phù hợp; không fake success/healthy/zero |
@@ -382,10 +408,15 @@ surface đó thành R0 chỉ vì chúng compile được.
 
 ## 10. Những điểm cần chốt tiếp trước khi đưa vào RFC
 
+**Ưu tiên mới:** hoàn tất đối chiếu discussion/RFC/SPEC/code cho mô hình
+Node/mesh/certificate, đối tượng và ID thực thi, quyền/điểm/đồng thuận, cùng
+local record vs state commit trước. Danh sách R0 cũ dưới đây chưa phải thứ tự
+triển khai; không tiếp tục mở schema từ các giả định chưa được trace.
+
 1. Duyệt hoặc điều chỉnh phân loại nghiệp vụ, đối tượng bảo vệ và phạm vi R0.
-2. Duyệt các view/field và principal/admission binding trong 9.1–9.5; chốt mức
-   node hay user/app, context continuity, window/freshness/clock và thay đổi quyền
-   trong lúc đọc. Chốt nhóm động, hard bounds và thẩm quyền phân loại tài nguyên.
+2. Chỉ xét lại view/field sau khi trace được mô hình thực thi; không yêu cầu
+   user/app ownership. Làm rõ certificate/session/context continuity và quyền
+   đọc/trạng thái theo nguồn cũ; chưa chốt window/freshness hay binding tự đặt.
 3. Chốt thời hạn, freshness, clock assumptions, hạn mức tổng và điều kiện gia hạn;
    15 phút hiện chỉ là một đề xuất cụ thể để thảo luận.
 4. Chốt xung đột lợi ích/độc lập của approver và quorum floor theo profile; không
