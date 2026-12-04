@@ -227,11 +227,165 @@ Các health/metrics hiện tại còn gap OBS-01; R0 không quảng bá chúng l
 thật đã được kiểm chứng. Có schema và permission cũng chưa chứng minh read model
 đúng với domain state.
 
+### 9.1. Ba view độc lập và envelope đóng — đề xuất ngày 2026-12-04
+
+Maintainer yêu cầu làm rõ field và cách xác minh "job của mình", tiếp tục ghi
+docs và chưa code. Các tên field dưới đây là nhãn thiết kế để duyệt, **không phải
+API/ABI đã có**. Chưa coi allowlist này đã được maintainer chấp thuận từng field.
+
+Tách `node_health_summary`, `owned_job_metrics`, `owned_job_status`. Grant phải
+nêu view nào được đọc và trên node/scope nào; biết job ID không cấp quyền đọc
+node, quyền đọc health không cấp quyền đọc job, quyền xem một job không mặc nhiên
+cho phép đếm/tìm toàn bộ job của chủ thể. Có thể cấp từng view riêng, không bắt
+buộc đóng gói cả ba thành một quyền.
+
+Envelope dùng đúng allowlist sau, không có map/extension field tự do:
+
+| Field đề xuất | Ý nghĩa và giới hạn |
+| --- | --- |
+| `view_version`, `view` | Phiên bản schema và một trong ba view đã duyệt; không phải phiên bản binary/build |
+| `mesh_id`, `node_id` | Đúng mesh và node nguồn của projection được xác minh; phải nằm trong target grant, không chỉ echo tham số caller |
+| `snapshot_id` | Nhận diện snapshot để đối chiếu; không phải token cấp quyền hoặc session ID |
+| `observed_at` | Thời điểm nguồn thực sự quan sát dữ liệu, UTC độ phân giải giây hoặc null nếu không xác định; không thay bằng thời điểm gửi response để làm dữ liệu có vẻ mới |
+| `freshness` | `fresh`, `stale`, `unavailable`, theo điều kiện freshness được profile định nghĩa |
+| `coverage` | `complete`, `partial`, `unavailable`; không diễn giải nguồn thiếu thành trạng thái tốt hoặc số 0 |
+
+`node_id` phải gắn với node nguồn của dữ liệu, danh tính endpoint được xác minh
+và scope được cấp. R0 chưa có quyền truy vấn collector tùy ý hay tự đổi route tới
+node ngoài target. Binding của gateway/forwarder cần thiết kế riêng trước khi hỗ
+trợ; header/URL tự khai không chứng minh node nguồn.
+
+### 9.2. Allowlist dữ liệu của từng view
+
+Ngoài envelope chỉ cho phép các field trong bảng tương ứng. Field mới cần thay
+schema/profile có review; serialize toàn bộ object nội bộ rồi cố xóa field nhạy
+cảm không phải hợp đồng thiết kế. Không có wildcard, raw JSON hoặc query tùy ý.
+
+| View | Field dữ liệu đề xuất | Quy tắc |
+| --- | --- | --- |
+| `node_health_summary` | `availability` | `available`, `degraded`, `unavailable`, `unknown`; trạng thái vận hành tổng hợp có nguồn thật, không phải kết luận trusted/AFM |
+| `owned_job_metrics` | `window_start`, `window_end` | Cửa sổ UTC do profile cố định; không cho caller tự chọn khoảng thời gian/nhóm/filter tùy ý. Độ dài cửa sổ còn cần chốt |
+| `owned_job_metrics` | `accepted_count`, `terminal_count`, `succeeded_count`, `failed_count`, `cancelled_count` | Đếm job gốc thuộc tập được đọc; accepted theo thời điểm nhận, terminal/outcome theo thời điểm kết thúc trong cửa sổ. Không đếm lại event/retry attempt; thiếu dữ liệu đủ phạm vi thì field liên quan null |
+| `owned_job_metrics` | `running_count` | Số job gốc đang chạy tại snapshot, chỉ trong tập được đọc; không phải tổng worker load |
+| `owned_job_status` | `job_id`, `record_version` | ID logic do admission owner tạo, không tái sử dụng cho job khác; version để nhận diện bản ghi, không có quyền sửa owner/scope |
+| `owned_job_status` | `phase` | Projection `accepted`, `running`, `terminal`, `unknown`; cần mapping kiểm chứng từ trạng thái thật, không tạo FSM mới |
+| `owned_job_status` | `outcome` | Null khi chưa terminal; khi có kết quả thật: `succeeded`, `failed`, `cancelled`, hoặc `unknown` nếu chưa map đủ. Không suy success từ việc không thấy lỗi |
+| `owned_job_status` | `accepted_at`, `started_at`, `finished_at` | Timestamp từ nguồn engine, UTC độ phân giải giây; giá trị chưa có/không xác minh được là null |
+
+Metrics được tính trên tập job qua **toàn bộ phép kiểm tra quyền đọc hiện hành**
+trong 9.4, không chỉ lọc bằng subject. Counts có thể giảm khi scope bị thu hẹp hoặc
+thu hồi; đây là thống kê của tập hiện được đọc, không phải counter lifetime toàn
+node. Các count dùng snapshot/cửa sổ nhất quán và nói rõ phạm vi; không giả rằng
+accepted trong cửa sổ phải bằng terminal trong cửa sổ. R0 ban đầu chưa cộng job con
+hoặc mở API traversal cây job; mapping retry/job con còn phải đặc tả ở nguồn.
+
+Các field/tập dữ liệu **không thuộc R0 ban đầu**:
+
+- Params, input, stdout/stderr, output/result payload, exception/error message,
+  stack trace, đường dẫn, tên file, command, tên contract do người dùng đặt.
+- Owner khác, danh sách người dùng/peer, topology, IP/MAC/hostname, PID, key/cert,
+  grant/session/credential ID, ngữ cảnh quyền, rule và bằng chứng/reason AFM.
+- Raw log/event/span/trace, trace ID, metric name/label tự do, endpoint Prometheus
+  toàn node, CPU/RAM/uptime/queue toàn node và số lượng job của người khác.
+- Parent/child job IDs, vị trí queue, tiến độ/duration suy đoán, build/OS/runtime
+  version hoặc chi tiết check/component tùy ý.
+
+Owner nội bộ và scope vẫn cần để kiểm tra quyền, nhưng không vì vậy tự xuất chúng
+trong response. Health tổng hợp vẫn có thể lộ thông tin vận hành gián tiếp: phải
+cấp rõ view này, không tuyên bố zero information leakage. AFM và dữ liệu chẩn đoán
+chi tiết cần quyền/profile riêng.
+
+### 9.3. Admission record làm căn cứ ownership — đề xuất
+
+"Job của mình" nghĩa là job được admission owner liên kết với **effective
+initiator đã xác minh**, không phải máy đang thực thi hoặc service giữ bản ghi.
+Client-supplied job/request ID là correlation input, không phải bằng chứng sở hữu.
+
+Admission record cần giữ binding có owner/lifetime/integrity rõ, tối thiểu về mặt
+ngữ nghĩa: mesh; principal của initiator đã xác minh; ngữ cảnh admission/trust;
+job ID do engine tạo; target node(s); đối tượng/phạm vi thao tác được chấp thuận;
+căn cứ quyết định admission/grant; lineage nếu có. Phần owner/nguồn admission
+không được đổi bởi status update, plugin, retry hay dữ liệu caller. Những thay
+đổi vận hành hợp lệ dùng bản ghi/version có kiểm soát, không đổi âm thầm scope
+ban đầu. Chưa chọn storage format, chữ ký, hash, khóa hoặc isolation bảo vệ record.
+
+`principal` phải được định nghĩa theo mức danh tính hệ thống thực sự xác minh.
+Nếu chỉ xác thực NodeID thì "của mình" chỉ ở mức principal-node trong mesh, không
+thể tuyên bố đã phân tách user/app/plugin trên cùng máy. Username, process ID hay
+app ID tự gửi lên không tạo thêm mức danh tính. Phân tách user/app cần admission
+và ràng buộc danh tính riêng trước khi hỗ trợ.
+
+R0 đầu tiên đề xuất chỉ hỗ trợ job gốc có initiator trực tiếp đã xác minh. Không
+hỗ trợ impersonation, tự đổi owner hay proxy khai hộ bằng header. Một future
+gateway cần bằng chứng on-behalf được xác minh riêng; không tự coi nó là owner
+hay tin chủ thể nó tự ghi. Job nội bộ/system hoặc legacy thiếu binding không
+mặc nhiên thuộc người đang đọc; chưa có bằng chứng thì không phục vụ qua R0.
+
+### 9.4. Điều kiện trả một job — tất cả phải cùng đúng
+
+1. Phiên/người gọi và grant R0 được xác minh, còn hiệu lực theo trạng thái
+   governance/revocation/freshness được profile chấp nhận tại điểm quyết định đọc.
+2. Grant ràng buộc đúng caller principal, mesh, loại view và node nguồn thực tế;
+   possession của một chuỗi job ID không thay thế bước này.
+3. Admission record có provenance/integrity kiểm chứng được; mesh và effective
+   initiator khớp caller. Không lấy owner do caller đưa vào hoặc role `admin`
+   làm điều kiện thay thế.
+4. Job thuộc admission/trust context được phép truy cập. Session mới không tự
+   đổi owner: reconnect thông thường có thể đọc lịch sử nếu grant hiện tại và
+   context cho phép; re-entry sau AFM không tự thừa hưởng lịch sử context cũ.
+   Quy tắc continuity/key rotation/re-entry cụ thể còn phải chốt.
+5. Node nguồn/target và scope gốc được ghi nhận của job nằm trong phạm vi đọc
+   metadata R0 hiện hành. Cùng owner nhưng khác mesh, node hoặc resource scope
+   vẫn không được trả. Grant đọc metadata là quyết định riêng; không tự dùng
+   lại quyền thực thi cũ và không cấp lại quyền thực thi qua việc đọc lịch sử.
+6. Tạo projection allowlist từ snapshot phù hợp với quyết định đọc, không ghép
+   record của job khác hoặc thêm field từ request. Phải chốt điểm kiểm tra và
+   xử lý thay đổi quyền/record trong lúc đọc; không hứa thu hồi tức thì toàn mesh
+   khi partition hoặc phiên bản governance chưa được xác minh đủ.
+
+`owned_job_metrics` áp dụng cùng phép kiểm tra **trước** khi đếm. Nếu sau này có
+list/pagination, phải lọc trước count/page/cursor; cursor cần binding với caller,
+mesh, scope, view và snapshot cùng điều kiện hiệu lực. R0 ban đầu chỉ đề xuất
+lookup một job đã biết và summary cố định, chưa có list/search/cursor API.
+
+Không phân biệt công khai "job của người khác tồn tại" với "không có job đó";
+đề xuất một kết quả object-level `not_available` cùng cấu trúc response. Lỗi
+xác thực phiên vẫn theo protocol riêng. Không trả owner, topology, lý do từ chối
+chi tiết hoặc row count không được phép. Đây không phải lời hứa timing bằng nhau
+hay đã chống được mọi kênh suy đoán; resource limits và lookup behavior cần test.
+
+Thiếu hoặc không khớp binding thì không trả dữ liệu. Một lookup bị từ chối là
+enforcement bình thường, không tự kích hoạt AFM. Chỉ chuyển sang kết luận AFM khi
+có đủ bằng chứng cho invariant bị engine vi phạm theo hợp đồng đã duyệt.
+
+### 9.5. Kiểm tra hành vi cần thiết — chưa thực thi
+
+| Trường hợp thiết kế | Kết quả yêu cầu |
+| --- | --- |
+| Owner đúng, mesh/node/view/scope/context/grant hợp lệ | Chỉ trả field allowlist, nguồn trạng thái thật |
+| Cùng NodeID nhưng mesh khác | Không trả dữ liệu |
+| Cùng owner nhưng R0 không bao phủ node hoặc scope gốc của job | Không trả dữ liệu; metrics cũng không đếm |
+| Tráo job ID/owner header hoặc endpoint/node nguồn | Không mở rộng quyền; không xác nhận tồn tại job của người khác |
+| Caller là worker/service thực thi nhưng không phải initiator được phép | Không suy thành chủ sở hữu |
+| Hai app cùng một NodeID mà không có app identity được xác minh | Không tuyên bố cách ly user/app; cần quyết định principal trước khi hỗ trợ yêu cầu đó |
+| Grant execution cũ hết hạn, grant metadata hiện tại hợp lệ và đủ binding | Có thể đọc metadata được cấp; không được thực thi lại |
+| Re-entry/rotate identity hoặc record legacy thiếu bằng chứng continuity | Không tự chuyển ownership; chờ hợp đồng continuity/migration được duyệt |
+| Nguồn mất dữ liệu hoặc trạng thái chưa map | Unknown/null/unavailable phù hợp; không fake success/healthy/zero |
+| Cố yêu cầu raw log, label, payload hoặc field ngoài schema | Không xuất field đó, không fallback sang object nội bộ |
+
+Đối chiếu nguồn hiện tại: `OutputManager::StoredResult` mới có node/contract/
+execution/status/error/timestamp, chưa tự cung cấp admission ownership nêu trên;
+API Telemetry tổng quát nhận metric/label tự do và xuất snapshot, không tự thành
+R0 projection. Đây là giới hạn của các surface đã đọc, không phải audit toàn bộ
+admission hay một kết luận đã có/đã vá lỗi phân quyền. Không expose trực tiếp các
+surface đó thành R0 chỉ vì chúng compile được.
+
 ## 10. Những điểm cần chốt tiếp trước khi đưa vào RFC
 
 1. Duyệt hoặc điều chỉnh phân loại nghiệp vụ, đối tượng bảo vệ và phạm vi R0.
-2. Chốt subject/target/data allowlist; nhóm động được phép thay đổi thế nào mà
-   không làm quyền rộng ngầm, và ai có thẩm quyền phân loại tài nguyên.
+2. Duyệt các view/field và principal/admission binding trong 9.1–9.5; chốt mức
+   node hay user/app, context continuity, window/freshness/clock và thay đổi quyền
+   trong lúc đọc. Chốt nhóm động, hard bounds và thẩm quyền phân loại tài nguyên.
 3. Chốt thời hạn, freshness, clock assumptions, hạn mức tổng và điều kiện gia hạn;
    15 phút hiện chỉ là một đề xuất cụ thể để thảo luận.
 4. Chốt xung đột lợi ích/độc lập của approver và quorum floor theo profile; không
